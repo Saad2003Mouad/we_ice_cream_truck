@@ -7,9 +7,9 @@ export const metadata = {
 
 export default function TermsOfServicePage() {
   return (
-    <div className="py-20 min-h-screen">
+    <div className="pt-28 pb-28 md:py-24 min-h-screen">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-10 md:p-16 shadow-xl shadow-navy/5 border border-gray-100">
+        <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-6 sm:p-10 md:p-16 shadow-xl shadow-navy/5 border border-gray-100">
           <h1 className="font-display font-black text-4xl md:text-5xl text-navy mb-4">
             Terms of Service
           </h1>
@@ -84,7 +84,7 @@ export default function TermsOfServicePage() {
 
             <section>
               <h2 className="text-2xl font-bold text-navy mb-4">
-                5. Liability
+                6. Liability
               </h2>
               <p className="text-gray-600 leading-relaxed">
                 While we strive to provide excellent service, we are not liable
@@ -97,7 +97,7 @@ export default function TermsOfServicePage() {
 
             <section>
               <h2 className="text-2xl font-bold text-navy mb-4">
-                6. Contact Us
+                7. Contact Us
               </h2>
               <p className="text-gray-600 leading-relaxed">
                 If you have any questions about these Terms, please contact us

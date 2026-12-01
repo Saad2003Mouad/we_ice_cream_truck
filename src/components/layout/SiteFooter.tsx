@@ -2,6 +2,7 @@ import Link from "next/link";
 import { MapPin, Phone, Mail } from "lucide-react";
 import Logo from "@/components/shared/Logo";
 import { BUSINESS_CONFIG } from "@/lib/config";
+import { InstallAppButton } from "@/components/shared/PwaInstallControl";
 
 export interface SiteFooterProps {
   companyName?: string;
@@ -30,7 +31,7 @@ export default function SiteFooter({
   const igUrl = instagramUrl || "";
 
   return (
-    <footer className="relative z-10 bg-navy text-cream pt-16 pb-8 border-t border-white/10">
+    <footer className="relative z-10 bg-navy text-cream pt-16 pb-24 md:pb-8 border-t border-white/10">
       <div className="container mx-auto px-6 max-w-7xl">
         {/* Main Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
@@ -270,20 +271,12 @@ export default function SiteFooter({
                   className="text-coral shrink-0 mt-0.5 group-hover:scale-110 transition-transform"
                   size={18}
                 />
-                <div className="space-y-1">
-                  <a
-                    href={`tel:${phone.replace(/[^0-9+]/g, "")}`}
-                    className="block hover:text-white transition-colors"
-                  >
-                    {phone}
-                  </a>
-                  <a
-                    href={`tel:${BUSINESS_CONFIG.contact.phone2Formatted}`}
-                    className="block hover:text-white transition-colors text-xs opacity-75"
-                  >
-                    {BUSINESS_CONFIG.contact.phone2} (Reservations)
-                  </a>
-                </div>
+                <a
+                  href={`tel:${phone.replace(/[^0-9+]/g, "")}`}
+                  className="hover:text-white transition-colors"
+                >
+                  {phone}
+                </a>
               </li>
               <li className="flex items-center gap-3 group">
                 <Mail
@@ -315,7 +308,8 @@ export default function SiteFooter({
           <p>
             &copy; {currentYear} {name}. All rights reserved.
           </p>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-6">
+            <InstallAppButton />
             <Link
               href="/privacy-policy"
               className="hover:text-white transition-colors"

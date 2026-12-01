@@ -19,11 +19,12 @@ export const authOptions: NextAuthOptions = {
           const { prisma } = await import("@/lib/prisma");
 
           // 1. Check Admin/Driver User table
+          const normalizedEmail = credentials.email.trim().toLowerCase();
           const user = await prisma.user.findUnique({
-            where: { email: credentials.email.toLowerCase() },
+            where: { email: normalizedEmail },
           });
 
-          if (user && user.active) {
+          if (user && user.active && !user.deletedAt) {
             const isPasswordValid = await bcrypt.compare(
               credentials.password,
               user.passwordHash,
@@ -52,10 +53,10 @@ export const authOptions: NextAuthOptions = {
 
           // 2. If no admin found or password invalid, check Customer table
           const customer = await prisma.customer.findUnique({
-            where: { email: credentials.email.toLowerCase() },
+            where: { email: normalizedEmail },
           });
 
-          if (customer && customer.passwordHash) {
+          if (customer && !customer.deletedAt && customer.passwordHash) {
             const isCustomerPasswordValid = await bcrypt.compare(
               credentials.password,
               customer.passwordHash,
@@ -103,6 +104,7 @@ export const authOptions: NextAuthOptions = {
   },
   session: {
     strategy: "jwt",
+    maxAge: 7 * 24 * 60 * 60, // 7 days
   },
   secret: process.env.NEXTAUTH_SECRET,
 };

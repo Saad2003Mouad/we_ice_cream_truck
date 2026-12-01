@@ -12,6 +12,7 @@ import {
   getLocalBusinessSchema,
   getCityPageSchema,
   getFAQSchema,
+  safeJsonLd,
 } from "@/lib/schema";
 import { constructMetadata } from "@/lib/seo";
 import {
@@ -280,7 +281,7 @@ export default async function CityPage({ params }: Props) {
           },
           {
             question: `How much does it cost to rent an ice cream truck in ${city.name}?`,
-            answer: `Our packages in ${city.name} start at $190. The final price depends on your guest count and package selection. Request a quote for exact pricing.`,
+            answer: `Our catering packages in ${city.name} start at $210 for our Quick Scoop Sprinter Van (30 servings) and $270 for our Sweet Star Ice Cream Truck (30 servings), plus $2.00 per actual driving mile from Boston (02108). Request a quote for exact pricing.`,
           },
           {
             question: `Are you licensed and insured to operate in ${city.name}?`,
@@ -300,16 +301,16 @@ export default async function CityPage({ params }: Props) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(localBusinessSchema),
+          __html: safeJsonLd(localBusinessSchema),
         }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(serviceSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema) }}
       />
 
       {/* ── HERO ──────────────────────────────────────────────────── */}

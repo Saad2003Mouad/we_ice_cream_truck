@@ -5,7 +5,7 @@ import {
   unauthorized,
   hasPermission,
 } from "@/lib/rbac";
-import { sendEmail } from "@/lib/email";
+import { sendEmail, escapeHtml } from "@/lib/email";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +18,9 @@ export async function POST(req: NextRequest) {
   try {
     const user = await getSessionUser(req);
     if (!user) return unauthenticated();
-    if (!hasPermission(user.role, "settings.manage")) return unauthorized();
+    if (!hasPermission(user.role, "settings.update", user.permissions)) {
+      return unauthorized();
+    }
 
     const body = await req.json().catch(() => ({}));
     const to: string = body.to || process.env.SMTP_USER || "";
@@ -46,8 +48,8 @@ export async function POST(req: NextRequest) {
       <h2 style="color:#000223;font-size:24px;font-weight:900;">Test Email ✅</h2>
       <p style="color:#4B5563;font-size:16px;">This is a test email sent from the WE Ice Cream Truck admin panel to verify SMTP configuration.</p>
       <table style="margin-top:16px;font-size:14px;" cellpadding="8">
-        <tr><td style="font-weight:bold;color:#6B7280;">Sent to</td><td>${to}</td></tr>
-        <tr><td style="font-weight:bold;color:#6B7280;">SMTP User</td><td>${process.env.SMTP_USER || "NOT SET"}</td></tr>
+        <tr><td style="font-weight:bold;color:#6B7280;">Sent to</td><td>${escapeHtml(to)}</td></tr>
+        <tr><td style="font-weight:bold;color:#6B7280;">SMTP User</td><td>${escapeHtml(process.env.SMTP_USER || "NOT SET")}</td></tr>
         <tr><td style="font-weight:bold;color:#6B7280;">Timestamp</td><td>${new Date().toISOString()}</td></tr>
       </table>
       <p style="margin-top:24px;color:#10B981;font-weight:700;">✓ If you received this email, SMTP is working correctly.</p>

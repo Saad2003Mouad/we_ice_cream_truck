@@ -37,4 +37,5 @@ export const BookingSchema = z.object({
 
 export const OtpSchema = z.object({
   email: z.string().email("Invalid email address"),
+  purpose: z.string().optional(),
 });

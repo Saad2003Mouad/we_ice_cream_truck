@@ -65,18 +65,33 @@ async function handleCreate(req: NextRequest) {
       );
 
     const { email, role = "SUPPORT" } = await req.json();
-    if (!email?.includes("@"))
+    const cleanEmail = typeof email === "string" ? email.trim().toLowerCase() : "";
+    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail))
       return NextResponse.json(
         { error: "Valid email required" },
         { status: 400 },
       );
 
+    const INVITABLE_ROLES = ["ADMIN", "DISPATCHER", "DRIVER", "SUPPORT", "VIEWER"];
+    if (!INVITABLE_ROLES.includes(role)) {
+      return NextResponse.json(
+        { error: "Invalid staff role selected" },
+        { status: 400 },
+      );
+    }
+    if (role === "ADMIN" && auth.user?.role !== "OWNER") {
+      return NextResponse.json(
+        { error: "Only the OWNER can invite ADMIN users" },
+        { status: 403 },
+      );
+    }
+
     // Check if user already exists
-    const allUsers = await prisma.user.findMany({ select: { email: true } });
-    const exists = allUsers.some(
-      (u) => u.email.toLowerCase() === email.toLowerCase(),
-    );
-    if (exists)
+    const existingUser = await prisma.user.findUnique({
+      where: { email: cleanEmail },
+      select: { id: true },
+    });
+    if (existingUser)
       return NextResponse.json(
         { error: "A user with this email already exists" },
         { status: 400 },
@@ -84,7 +99,7 @@ async function handleCreate(req: NextRequest) {
 
     // Revoke old invites for this email
     await prisma.staffInvite.deleteMany({
-      where: { email: email.toLowerCase() },
+      where: { email: cleanEmail },
     });
 
     const token = randomBytes(32).toString("hex");
@@ -92,7 +107,7 @@ async function handleCreate(req: NextRequest) {
 
     await prisma.staffInvite.create({
       data: {
-        email: email.toLowerCase(),
+        email: cleanEmail,
         role,
         token,
         invitedById: auth.user?.id,
@@ -103,8 +118,8 @@ async function handleCreate(req: NextRequest) {
     const inviterName =
       auth.user?.role === "OWNER"
         ? "the WE Ice Cream Truck Owner"
-        : (auth.user as any)?.name || "Admin";
-    await sendStaffInviteEmail(email.toLowerCase(), inviterName, token, role);
+        : auth.user?.email || "Admin";
+    await sendStaffInviteEmail(cleanEmail, inviterName, token, role);
 
     await prisma.auditLog.create({
       data: {

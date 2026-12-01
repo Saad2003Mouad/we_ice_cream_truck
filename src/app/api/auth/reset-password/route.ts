@@ -1,51 +1,77 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
+import { z } from "zod";
 import { sendForgotPasswordEmail } from "@/lib/email";
-import crypto from "crypto";
+import {
+  checkIpRateLimit,
+  getClientIp,
+  issueOtpCode,
+  verifyAndConsumeOtp,
+} from "@/lib/otp-guard";
+
+const SendResetSchema = z.object({
+  action: z.literal("SEND_RESET_OTP"),
+  email: z.string().trim().email(),
+});
+
+const VerifyResetSchema = z.object({
+  action: z.literal("VERIFY_AND_RESET"),
+  email: z.string().trim().email(),
+  otp: z.string().trim().regex(/^\d{6}$/, "Verification code must be 6 digits"),
+  newPassword: z
+    .string()
+    .min(8, "Password must be at least 8 characters")
+    .max(128),
+});
 
 export async function POST(req: Request) {
   try {
+    const ip = getClientIp(req);
+    const rate = checkIpRateLimit(`reset-pw:${ip}`, 10, 15 * 60 * 1000);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: "Too many password reset requests. Please try again later." },
+        { status: 429 },
+      );
+    }
+
     const body = await req.json();
-    const { action, email, otp, newPassword } = body;
 
-    if (!email)
-      return NextResponse.json({ error: "Email is required" }, { status: 400 });
+    if (body?.action === "SEND_RESET_OTP") {
+      const parsed = SendResetSchema.safeParse(body);
+      if (!parsed.success) {
+        return NextResponse.json(
+          { error: "Valid email is required" },
+          { status: 400 },
+        );
+      }
 
-    if (action === "SEND_RESET_OTP") {
-      // 1. Check if user/customer exists
-      const customer = await prisma.customer.findUnique({
-        where: { email: email.toLowerCase() },
-      });
-      const user = await prisma.user.findUnique({
-        where: { email: email.toLowerCase() },
-      });
+      const normalizedEmail = parsed.data.email.toLowerCase();
+      const [customer, user] = await Promise.all([
+        prisma.customer.findUnique({ where: { email: normalizedEmail } }),
+        prisma.user.findUnique({ where: { email: normalizedEmail } }),
+      ]);
 
       const accountName = customer?.firstName || user?.name || "there";
 
       if (!customer && !user) {
-        // We still return success to prevent email enumeration, but we don't send an email
+        // Prevent account enumeration
         return NextResponse.json({
           success: true,
           message: "If an account exists, a reset code was sent.",
         });
       }
 
-      // 2. Generate and store OTP
-      const code = crypto.randomInt(100000, 999999).toString();
-      const expiresAt = new Date(Date.now() + 10 * 60 * 1000); // 10 mins
+      const issued = await issueOtpCode(normalizedEmail, "PASSWORD_RESET");
+      if (!issued.ok) {
+        return NextResponse.json(
+          { error: issued.error },
+          { status: issued.status },
+        );
+      }
 
-      await prisma.otpCode.create({
-        data: {
-          email: email.toLowerCase(),
-          code,
-          expiresAt,
-          purpose: "PASSWORD_RESET",
-        },
-      });
-
-      // 3. Send email
-      await sendForgotPasswordEmail(email, code, accountName);
+      await sendForgotPasswordEmail(normalizedEmail, issued.code, accountName);
 
       return NextResponse.json({
         success: true,
@@ -53,42 +79,36 @@ export async function POST(req: Request) {
       });
     }
 
-    if (action === "VERIFY_AND_RESET") {
-      if (!otp || !newPassword) {
+    if (body?.action === "VERIFY_AND_RESET") {
+      const parsed = VerifyResetSchema.safeParse(body);
+      if (!parsed.success) {
         return NextResponse.json(
-          { error: "Missing required fields" },
+          { error: parsed.error.issues[0]?.message || "Invalid input" },
           { status: 400 },
         );
       }
 
-      // 1. Verify OTP
-      const validOtp = await prisma.otpCode.findFirst({
-        where: {
-          email: email.toLowerCase(),
-          code: otp,
-          purpose: "PASSWORD_RESET",
-          expiresAt: { gt: new Date() },
-          verified: false,
-        },
-        orderBy: { createdAt: "desc" },
-      });
-
-      if (!validOtp) {
+      const normalizedEmail = parsed.data.email.toLowerCase();
+      const verification = await verifyAndConsumeOtp(
+        normalizedEmail,
+        parsed.data.otp,
+        ["PASSWORD_RESET"],
+      );
+      if (!verification.ok) {
         return NextResponse.json(
-          { error: "Invalid or expired reset code." },
-          { status: 400 },
+          { error: verification.error },
+          { status: verification.status },
         );
       }
 
-      // 2. Hash Password
-      const salt = await bcrypt.genSalt(10);
-      const passwordHash = await bcrypt.hash(newPassword, salt);
+      const passwordHash = await bcrypt.hash(parsed.data.newPassword, 12);
 
-      // 3. Update Password for Customer and/or User
       let updated = false;
-      const customer = await prisma.customer.findUnique({
-        where: { email: email.toLowerCase() },
-      });
+      const [customer, user] = await Promise.all([
+        prisma.customer.findUnique({ where: { email: normalizedEmail } }),
+        prisma.user.findUnique({ where: { email: normalizedEmail } }),
+      ]);
+
       if (customer) {
         await prisma.customer.update({
           where: { id: customer.id },
@@ -96,9 +116,7 @@ export async function POST(req: Request) {
         });
         updated = true;
       }
-      const user = await prisma.user.findUnique({
-        where: { email: email.toLowerCase() },
-      });
+
       if (user) {
         await prisma.user.update({
           where: { id: user.id },
@@ -107,26 +125,18 @@ export async function POST(req: Request) {
         updated = true;
       }
 
-      if (updated) {
-        // Mark verified
-        await prisma.otpCode.update({
-          where: { id: validOtp.id },
-          data: { verified: true },
-        });
-        return NextResponse.json({
-          success: true,
-          message: "Password has been reset successfully",
-        });
-      } else {
-        return NextResponse.json(
-          { error: "Account not found" },
-          { status: 404 },
-        );
+      if (!updated) {
+        return NextResponse.json({ error: "Account not found" }, { status: 404 });
       }
+
+      return NextResponse.json({
+        success: true,
+        message: "Password has been reset successfully",
+      });
     }
 
     return NextResponse.json({ error: "Invalid action" }, { status: 400 });
-  } catch (error: any) {
+  } catch (error) {
     console.error("Reset Password API error:", error);
     return NextResponse.json(
       { error: "Internal server error" },

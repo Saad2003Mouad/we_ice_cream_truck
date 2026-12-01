@@ -16,8 +16,18 @@ export async function GET(req: NextRequest) {
   const categoryId = searchParams.get("category");
   const isPublic = searchParams.get("public") === "1";
 
+  if (!isPublic) {
+    const auth = await requirePermission(req, "settings.view");
+    if (!auth.success) {
+      return NextResponse.json(
+        { success: false, error: auth.error },
+        { status: auth.status },
+      );
+    }
+  }
+
   try {
-    const where: any = { deletedAt: null };
+    const where: Record<string, unknown> = { deletedAt: null };
     if (status && status !== "ALL") where.status = status;
     if (isPublic) where.status = "PUBLISHED";
     if (categoryId) where.categoryId = categoryId;

@@ -14,8 +14,16 @@ export async function GET(req: Request) {
     const user = await getSessionUser(req);
     if (!user) return unauthenticated();
 
-    const canViewFull = hasPermission(user.role, "dashboard.view");
-    const canViewLimited = hasPermission(user.role, "dashboard.view.limited");
+    const canViewFull = hasPermission(
+      user.role,
+      "dashboard.view",
+      user.permissions,
+    );
+    const canViewLimited = hasPermission(
+      user.role,
+      "dashboard.view.limited",
+      user.permissions,
+    );
 
     if (!canViewFull && !canViewLimited) return unauthorized();
 
@@ -45,7 +53,7 @@ export async function GET(req: Request) {
       prisma.booking.count({ where: { status: "CONFIRMED" } }),
       prisma.booking.count({ where: { status: "COMPLETED" } }),
       prisma.booking.count({ where: { status: "CANCELLED" } }),
-      prisma.customer.count(),
+      prisma.customer.count({ where: { deletedAt: null } }),
       prisma.booking.aggregate({
         where: {
           status: { in: ["COMPLETED", "CONFIRMED"] },
@@ -92,6 +100,7 @@ export async function GET(req: Request) {
 
     // ── 5. VEHICLES ───────────────────────────────────────────────────────
     const vehicles = await prisma.vehicle.findMany({
+      where: { deletedAt: null },
       orderBy: { code: "asc" },
     });
 

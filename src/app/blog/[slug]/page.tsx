@@ -6,6 +6,12 @@ import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import rehypeSanitize from "rehype-sanitize";
 import { Metadata } from "next";
+import { BUSINESS_CONFIG } from "@/lib/config";
+import {
+  getBlogPostSchema,
+  getBreadcrumbSchema,
+  safeJsonLd,
+} from "@/lib/schema";
 
 export const revalidate = 300;
 
@@ -24,10 +30,20 @@ export async function generateMetadata({
     return { title: "Post Not Found" };
   }
 
+  const canonical = `${BUSINESS_CONFIG.domain}/blog/${post.slug}`;
+
   return {
-    title: `${post.seoTitle || post.title} | WE Ice Cream Truck`,
+    title: `${post.seoTitle || post.title} | ${BUSINESS_CONFIG.name}`,
     description: post.seoDesc || post.excerpt || "",
+    alternates: { canonical },
     openGraph: {
+      title: post.seoTitle || post.title,
+      description: post.seoDesc || post.excerpt || "",
+      url: canonical,
+      type: "article",
+      publishedTime: post.publishedAt
+        ? new Date(post.publishedAt).toISOString()
+        : undefined,
       images: post.featuredImage ? [post.featuredImage] : [],
     },
   };
@@ -53,8 +69,33 @@ export default async function BlogPostPage({
     notFound();
   }
 
+  const blogSchema = getBlogPostSchema({
+    title: post.title,
+    slug: post.slug,
+    excerpt: post.excerpt,
+    seoDesc: post.seoDesc,
+    featuredImage: post.featuredImage,
+    publishedAt: post.publishedAt,
+    updatedAt: post.updatedAt,
+    authorName: post.author?.name,
+    categoryName: post.category?.name,
+  });
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Stories", url: "/blog" },
+    { name: post.title, url: `/blog/${post.slug}` },
+  ]);
+
   return (
-    <div className="bg-transparent min-h-screen pt-24 pb-20">
+    <div className="bg-transparent min-h-screen pt-24 pb-28 md:pb-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(blogSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema) }}
+      />
       {/* Hero Header */}
       <div className="max-w-4xl mx-auto px-6 mb-12 text-center pt-8">
         {post.category && (

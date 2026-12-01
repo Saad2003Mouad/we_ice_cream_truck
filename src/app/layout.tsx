@@ -3,11 +3,16 @@ import { Playfair_Display, Outfit } from "next/font/google";
 import "./globals.css";
 import "leaflet/dist/leaflet.css";
 
-import { BUSINESS_CONFIG } from "@/lib/config";
 import { getSettings } from "@/lib/settings";
 import { constructMetadata } from "@/lib/seo";
+import {
+  getLocalBusinessSchema,
+  getWebSiteSchema,
+  safeJsonLd,
+} from "@/lib/schema";
 import { Providers } from "./providers";
 import PublicLayout from "@/components/layout/PublicLayout";
+import { PwaRegistrar } from "@/components/shared/PwaInstallControl";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/react";
 
@@ -33,10 +38,11 @@ const outfit = Outfit({
 export const metadata: Metadata = constructMetadata();
 
 export const viewport: Viewport = {
-  themeColor: "#FFFBF5",
+  themeColor: "#0A1128",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
+  viewportFit: "cover",
 };
 
 // ─── LAYOUT ─────────────────────────────────────────────────────────
@@ -65,33 +71,7 @@ export default async function RootLayout({
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "IceCreamShop",
-    name: BUSINESS_CONFIG.name,
-    image: `${BUSINESS_CONFIG.domain}/images/og-default.jpg`,
-    "@id": BUSINESS_CONFIG.domain,
-    url: BUSINESS_CONFIG.domain,
-    telephone: BUSINESS_CONFIG.contact.phone1,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: BUSINESS_CONFIG.address.street,
-      addressLocality: BUSINESS_CONFIG.address.city,
-      addressRegion: BUSINESS_CONFIG.address.state,
-      postalCode: BUSINESS_CONFIG.address.zip,
-      addressCountry: BUSINESS_CONFIG.address.country,
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: BUSINESS_CONFIG.geo.lat,
-      longitude: BUSINESS_CONFIG.geo.lng,
-    },
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: BUSINESS_CONFIG.hours.days,
-      opens: BUSINESS_CONFIG.hours.opens,
-      closes: BUSINESS_CONFIG.hours.closes,
-    },
-    priceRange: BUSINESS_CONFIG.priceRange,
-    servesCuisine: BUSINESS_CONFIG.cuisine,
+    "@graph": [getLocalBusinessSchema(), getWebSiteSchema()],
   };
 
   return (
@@ -110,8 +90,9 @@ export default async function RootLayout({
       >
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
         />
+        <PwaRegistrar />
         <Providers>
           <PublicLayout footerConfig={footerConfig}>{children}</PublicLayout>
         </Providers>

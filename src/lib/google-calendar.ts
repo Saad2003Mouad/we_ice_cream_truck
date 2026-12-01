@@ -1,5 +1,6 @@
 import { google, calendar_v3 } from "googleapis";
 import { prisma } from "@/lib/prisma";
+import { getEventStartUtc } from "@/lib/event-time";
 
 export function getOAuth2Client() {
   const clientId = process.env.GOOGLE_CLIENT_ID;
@@ -66,15 +67,12 @@ export const googleCalendarService = {
     if (!client) return null;
 
     try {
-      const eventDate = new Date(booking.eventDate);
-      const [hours, minutes] = (booking.startTime || "12:00").split(":");
-
-      const startDateTime = new Date(eventDate);
-      startDateTime.setHours(parseInt(hours, 10), parseInt(minutes, 10), 0, 0);
-
-      const endDateTime = new Date(startDateTime);
-      endDateTime.setMinutes(
-        endDateTime.getMinutes() + (booking.durationMins || 60),
+      const startDateTime = getEventStartUtc(
+        booking.eventDate,
+        booking.startTime,
+      );
+      const endDateTime = new Date(
+        startDateTime.getTime() + (booking.durationMins || 60) * 60 * 1000,
       );
 
       const eventBody: calendar_v3.Schema$Event = {
@@ -123,15 +121,12 @@ export const googleCalendarService = {
     if (!client) return null;
 
     try {
-      const eventDate = new Date(booking.eventDate);
-      const [hours, minutes] = (booking.startTime || "12:00").split(":");
-
-      const startDateTime = new Date(eventDate);
-      startDateTime.setHours(parseInt(hours, 10), parseInt(minutes, 10), 0, 0);
-
-      const endDateTime = new Date(startDateTime);
-      endDateTime.setMinutes(
-        endDateTime.getMinutes() + (booking.durationMins || 60),
+      const startDateTime = getEventStartUtc(
+        booking.eventDate,
+        booking.startTime,
+      );
+      const endDateTime = new Date(
+        startDateTime.getTime() + (booking.durationMins || 60) * 60 * 1000,
       );
 
       const eventBody: calendar_v3.Schema$Event = {

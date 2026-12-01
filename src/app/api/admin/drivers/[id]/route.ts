@@ -17,26 +17,54 @@ export async function PATCH(
     );
   }
 
+  const { id } = await params;
+  const targetUser = await prisma.user.findUnique({ where: { id } });
+  if (!targetUser || targetUser.deletedAt || targetUser.role !== "DRIVER") {
+    return NextResponse.json(
+      { success: false, error: "Driver account not found" },
+      { status: 404 },
+    );
+  }
+
   const { name, email, password, phone, active } = await req.json();
 
+  if (password && (typeof password !== "string" || password.length < 8)) {
+    return NextResponse.json(
+      { success: false, error: "Password must be at least 8 characters" },
+      { status: 400 },
+    );
+  }
+
   const userUpdate: Record<string, unknown> = {};
-  if (email) userUpdate.email = email;
-  if (name) userUpdate.name = name;
-  if (password) userUpdate.passwordHash = await bcrypt.hash(password, 12);
+  if (typeof email === "string" && email.trim()) {
+    userUpdate.email = email.trim().toLowerCase();
+  }
+  if (typeof name === "string" && name.trim()) {
+    userUpdate.name = name.trim();
+  }
+  if (password) {
+    userUpdate.passwordHash = await bcrypt.hash(password, 12);
+  }
+  if (typeof active === "boolean") {
+    userUpdate.active = active;
+  }
+
   if (Object.keys(userUpdate).length > 0) {
     await prisma.user.update({
-      where: { id: (await params).id },
+      where: { id },
       data: userUpdate,
     });
   }
 
   const driverUpdate: Record<string, unknown> = {};
-  if (active !== undefined) driverUpdate.active = active;
+  if (typeof active === "boolean") driverUpdate.active = active;
   if (phone !== undefined) driverUpdate.phone = phone;
-  if (name) driverUpdate.displayName = name;
+  if (typeof name === "string" && name.trim()) {
+    driverUpdate.displayName = name.trim();
+  }
   if (Object.keys(driverUpdate).length > 0) {
     await prisma.driver.updateMany({
-      where: { userId: (await params).id },
+      where: { userId: id },
       data: driverUpdate,
     });
   }
@@ -56,7 +84,19 @@ export async function DELETE(
     );
   }
 
-  await prisma.driver.deleteMany({ where: { userId: (await params).id } });
-  await prisma.user.delete({ where: { id: (await params).id } });
+  const { id } = await params;
+  const targetUser = await prisma.user.findUnique({ where: { id } });
+  if (!targetUser || targetUser.role !== "DRIVER") {
+    return NextResponse.json(
+      { success: false, error: "Driver account not found" },
+      { status: 404 },
+    );
+  }
+
+  await prisma.driver.deleteMany({ where: { userId: id } });
+  await prisma.user.update({
+    where: { id },
+    data: { deletedAt: new Date(), active: false },
+  });
   return NextResponse.json({ success: true });
 }

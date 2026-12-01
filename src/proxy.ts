@@ -27,6 +27,11 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 308);
   }
 
+  // Allow unauthenticated staff invitation acceptance page
+  if (path === "/admin/accept-invite") {
+    return NextResponse.next();
+  }
+
   // SECURITY: Protect /admin and /portal routes
   if (path.startsWith("/admin") || path.startsWith("/portal")) {
     // We use getToken from next-auth/jwt to check the session token
@@ -39,8 +44,8 @@ export async function proxy(request: NextRequest) {
       return NextResponse.redirect(url);
     }
     
-    // Customers cannot access /admin
-    if (path.startsWith("/admin") && token.role === "CUSTOMER") {
+    // Customers or unprivileged roles cannot access /admin
+    if (path.startsWith("/admin") && (!token.role || token.role === "CUSTOMER")) {
       url.pathname = "/portal";
       return NextResponse.redirect(url);
     }

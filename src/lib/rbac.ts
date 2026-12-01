@@ -11,11 +11,54 @@ export async function getSessionUser(req: NextRequest | Request) {
 
   if (!session?.user) return null;
 
+  const sessionUser = session.user as {
+    id?: string;
+    email?: string | null;
+    role?: string;
+    permissions?: string[];
+  };
+
+  if (!sessionUser.id || !sessionUser.role) return null;
+
+  // Enforce live DB checks so deactivated/deleted staff or changed roles take effect immediately
+  if (sessionUser.role !== "CUSTOMER") {
+    const { prisma } = await import("@/lib/prisma");
+    const dbUser = await prisma.user.findUnique({
+      where: { id: sessionUser.id },
+      select: {
+        id: true,
+        email: true,
+        role: true,
+        permissions: true,
+        active: true,
+        deletedAt: true,
+      },
+    });
+    if (!dbUser || !dbUser.active || dbUser.deletedAt) return null;
+
+    let parsedPermissions: string[] = [];
+    try {
+      parsedPermissions =
+        typeof dbUser.permissions === "string"
+          ? JSON.parse(dbUser.permissions)
+          : [];
+    } catch {
+      parsedPermissions = [];
+    }
+
+    return {
+      id: dbUser.id,
+      email: dbUser.email,
+      role: dbUser.role,
+      permissions: parsedPermissions,
+    };
+  }
+
   return {
-    id: (session.user as any).id as string,
-    email: session.user.email as string,
-    role: (session.user as any).role as string,
-    permissions: ((session.user as any).permissions as string[]) || [],
+    id: sessionUser.id,
+    email: (sessionUser.email || "") as string,
+    role: sessionUser.role,
+    permissions: sessionUser.permissions || [],
   };
 }
 

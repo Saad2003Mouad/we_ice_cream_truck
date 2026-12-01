@@ -3,6 +3,34 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requirePermission } from "@/lib/rbac";
 import bcrypt from "bcryptjs";
+import { z } from "zod";
+
+const VALID_ROLES = [
+  "OWNER",
+  "ADMIN",
+  "DISPATCHER",
+  "DRIVER",
+  "SUPPORT",
+  "VIEWER",
+] as const;
+
+const CreateUserSchema = z.object({
+  name: z.string().trim().min(2, "Name is required").max(100),
+  email: z.string().trim().email("Valid email required"),
+  password: z.string().min(8, "Password must be at least 8 characters").max(128),
+  role: z.enum(VALID_ROLES),
+  permissions: z.array(z.string()).optional(),
+});
+
+function parsePermissions(raw: string | null | undefined): string[] {
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
 
 export async function GET(req: NextRequest) {
   try {
@@ -15,6 +43,7 @@ export async function GET(req: NextRequest) {
     }
 
     const users = await prisma.user.findMany({
+      where: { deletedAt: null },
       orderBy: { createdAt: "desc" },
       select: {
         id: true,
@@ -27,7 +56,12 @@ export async function GET(req: NextRequest) {
       },
     });
 
-    return NextResponse.json({ success: true, data: users });
+    const formatted = users.map((u) => ({
+      ...u,
+      permissions: parsePermissions(u.permissions),
+    }));
+
+    return NextResponse.json({ success: true, data: formatted });
   } catch (error) {
     console.error("Failed to fetch users", error);
     return NextResponse.json(
@@ -48,18 +82,21 @@ export async function POST(req: NextRequest) {
     }
     const loggedInUser = auth.user!;
 
-    const body = await req.json();
-    const { name, email, role, permissions, password } = body;
-
-    // Validate inputs
-    if (!name || !email || !password || !role) {
+    const rawBody = await req.json();
+    const parsed = CreateUserSchema.safeParse(rawBody);
+    if (!parsed.success) {
       return NextResponse.json(
-        { success: false, error: "Missing required fields" },
+        {
+          success: false,
+          error: parsed.error.issues[0]?.message || "Invalid input fields",
+        },
         { status: 400 },
       );
     }
 
-    // Double check that only OWNER can create an OWNER or ADMIN user
+    const { name, email, role, permissions = [], password } = parsed.data;
+    const normalizedEmail = email.toLowerCase();
+
     if (
       (role === "OWNER" || role === "ADMIN") &&
       loggedInUser.role !== "OWNER"
@@ -78,10 +115,10 @@ export async function POST(req: NextRequest) {
     const user = await prisma.user.create({
       data: {
         name,
-        email,
+        email: normalizedEmail,
         passwordHash,
         role,
-        permissions: permissions || [],
+        permissions: JSON.stringify(permissions),
       },
       select: {
         id: true,
@@ -89,6 +126,8 @@ export async function POST(req: NextRequest) {
         email: true,
         role: true,
         permissions: true,
+        active: true,
+        createdAt: true,
       },
     });
 
@@ -97,15 +136,28 @@ export async function POST(req: NextRequest) {
         entityType: "USER",
         entityId: user.id,
         action: "USER_CREATED",
-        metadataJson: JSON.stringify({ name, email, role, permissions }),
+        metadataJson: JSON.stringify({
+          name,
+          email: normalizedEmail,
+          role,
+          permissions,
+        }),
         actorId: loggedInUser.id,
       },
     });
 
-    return NextResponse.json({ success: true, data: user });
-  } catch (error: any) {
+    return NextResponse.json({
+      success: true,
+      data: { ...user, permissions: parsePermissions(user.permissions) },
+    });
+  } catch (error: unknown) {
     console.error("Failed to create user", error);
-    if (error.code === "P2002") {
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "code" in error &&
+      (error as { code?: string }).code === "P2002"
+    ) {
       return NextResponse.json(
         { success: false, error: "Email already exists" },
         { status: 400 },

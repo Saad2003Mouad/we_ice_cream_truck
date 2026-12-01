@@ -14,10 +14,15 @@ export async function GET(req: NextRequest) {
     const user = await getSessionUser(req);
     if (!user) return unauthenticated();
 
-    const canViewAll = hasPermission(user.role, "bookings.view");
+    const canViewAll = hasPermission(
+      user.role,
+      "bookings.view",
+      user.permissions,
+    );
     const canViewAssigned = hasPermission(
       user.role,
       "bookings.view.assignedOnly",
+      user.permissions,
     );
 
     if (!canViewAll && !canViewAssigned) {

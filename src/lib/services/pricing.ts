@@ -1,5 +1,7 @@
 import { prisma } from "@/lib/prisma";
-import { DEFAULT_SETTINGS } from "@/lib/settings";
+import { getSettings } from "@/lib/settings";
+import { BASE_LOCATION, routingProvider, isValidMACoordinate } from "@/lib/maps";
+import zipcodes from "zipcodes";
 
 export interface CalculatePriceParams {
   packageSlug: string;
@@ -11,75 +13,38 @@ export interface CalculatePriceParams {
 export const PricingService = {
   async calculatePrice(params: CalculatePriceParams) {
     try {
-      // 1. Fetch Package
       const pkg = await prisma.package.findUnique({
         where: { slug: params.packageSlug },
       });
       if (!pkg) throw new Error("Package not found");
 
-      // 2. Fetch pricing settings from DB (with fallbacks to DEFAULT_SETTINGS)
-      const settingRecords = await prisma.setting.findMany({
-        where: { key: { in: ["serviceRadius", "travelFeePerMile"] } },
-      });
-      const settingsMap = settingRecords.reduce(
-        (acc, r) => {
-          acc[r.key] = r.value;
-          return acc;
-        },
-        {} as Record<string, string>,
-      );
+      const settings = await getSettings();
+      const FREE_MILES = 0; // No free miles: $2.00 per driving mile from dispatch
+      const COST_PER_MILE = parseFloat(settings.travelFeePerMile || "2.00") || 2.0;
 
-      const FREE_MILES = parseFloat(
-        settingsMap["serviceRadius"] ?? DEFAULT_SETTINGS.serviceRadius,
-      );
-      const COST_PER_MILE = parseFloat(
-        settingsMap["travelFeePerMile"] ?? DEFAULT_SETTINGS.travelFeePerMile,
-      );
-
-      // 3. Fetch Company ZIP Code from settings
-      const companyZipSetting = await prisma.setting.findUnique({
-        where: { key: "COMPANY_ZIP_CODE" },
-      });
-      // Default to Georgetown, MA ZIP
-      const originZip = companyZipSetting?.value || "01833";
-
-      // 4. Calculate Distance using Google Maps Distance Matrix API
       let distanceMiles = 0;
-      if (process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY) {
-        try {
-          const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
-          const url = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${encodeURIComponent(originZip)}&destinations=${encodeURIComponent(params.eventZipCode)}&units=imperial&key=${apiKey}`;
-          const res = await fetch(url);
-          const data = await res.json();
-          const element = data?.rows?.[0]?.elements?.[0];
-          if (element?.status === "OK") {
-            distanceMiles = element.distance.value / 1609.34;
-          }
-        } catch (e) {
-          console.error("Google Maps API failed:", e);
-        }
+      const lookup = zipcodes.lookup(params.eventZipCode);
+      if (lookup && isValidMACoordinate(lookup.latitude, lookup.longitude)) {
+        distanceMiles = await routingProvider.getDrivingDistanceMiles(
+          BASE_LOCATION.lat,
+          BASE_LOCATION.lng,
+          lookup.latitude,
+          lookup.longitude,
+        );
       }
 
-      // 5. Calculate Costs
       const basePrice = pkg.price;
+      const extraGuestsCost =
+        params.guestCount > pkg.servings
+          ? (params.guestCount - pkg.servings) * pkg.extraGuestPrice
+          : 0;
 
-      // Extra guests cost
-      let extraGuestsCost = 0;
-      if (params.guestCount > pkg.servings) {
-        extraGuestsCost =
-          (params.guestCount - pkg.servings) * pkg.extraGuestPrice;
-      }
+      const safeMiles = Math.round(Math.min(distanceMiles, 200) * 10) / 10;
+      const travelFee =
+        safeMiles > FREE_MILES ? (safeMiles - FREE_MILES) * COST_PER_MILE : 0;
 
-      // Distance cost: First FREE_MILES are free, then COST_PER_MILE per mile
-      let travelFee = 0;
-      if (distanceMiles > FREE_MILES) {
-        travelFee = (distanceMiles - FREE_MILES) * COST_PER_MILE;
-      }
-
-      // Overtime cost: $100 per extra hour
-      const overtimeFee = params.extraHours * 100;
-
-      // No tax applied (taxRate = 0)
+      // $35 per 30-minute block ($70/hr) consistent with platform pricing
+      const overtimeFee = Math.max(0, params.extraHours) * 70;
       const subtotal = basePrice + extraGuestsCost + travelFee + overtimeFee;
 
       return {
@@ -90,14 +55,15 @@ export const PricingService = {
           travelFee: Math.round(travelFee * 100) / 100,
           overtimeFee,
           subtotal: Math.round(subtotal * 100) / 100,
-          distanceMiles: Math.round(distanceMiles * 10) / 10,
+          distanceMiles: safeMiles,
           freeMiles: FREE_MILES,
           costPerMile: COST_PER_MILE,
         },
       };
-    } catch (error: any) {
+    } catch (error: unknown) {
+      const msg = error instanceof Error ? error.message : "Pricing failed";
       console.error("[PricingService] Error:", error);
-      return { success: false, error: error.message };
+      return { success: false, error: msg };
     }
   },
 };

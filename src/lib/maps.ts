@@ -199,7 +199,7 @@ export async function geocodeAddress(
       countrycodes: "us",
     });
     const res = await fetch(`${NOMINATIM_BASE}/search?${params}`, {
-      headers: { "User-Agent": "BostonLegendIceCreamTruck/1.0" },
+      headers: { "User-Agent": "WEIceCreamTruck/1.0 (info@weicecreamtruck.com)" },
     });
     if (!res.ok) return null;
     const data = await res.json();
@@ -243,7 +243,7 @@ export async function searchAddresses(
       countrycodes: "us",
     });
     const res = await fetch(`${NOMINATIM_BASE}/search?${params}`, {
-      headers: { "User-Agent": "BostonLegendIceCreamTruck/1.0" },
+      headers: { "User-Agent": "WEIceCreamTruck/1.0 (info@weicecreamtruck.com)" },
     });
     if (!res.ok) return [];
     const data = await res.json();
@@ -298,7 +298,7 @@ export interface RoutingProvider {
  * MA bounding box roughly: lat 41.0–43.0, lng -73.5–-69.5
  * We use a generous buffer to allow nearby states.
  */
-function isValidMACoordinate(lat: number, lng: number): boolean {
+export function isValidMACoordinate(lat: number, lng: number): boolean {
   if (!lat || !lng) return false;
   if (lat === 0 && lng === 0) return false; // Null Island
   if (Math.abs(lat) < 1 && Math.abs(lng) < 1) return false; // Near 0,0
@@ -328,56 +328,58 @@ export class OSRMRoutingProvider implements RoutingProvider {
       );
     }
 
-    try {
-      // Use HTTPS to avoid mixed-content blocking in serverless environments
-      const url = `https://router.project-osrm.org/route/v1/driving/${originLng},${originLat};${destLng},${destLat}?overview=false`;
-      const res = await fetch(url, {
-        headers: {
-          "User-Agent": "WEIceCreamTruck/1.0 (info@weicecreamtruck.com)",
-        },
-        signal: AbortSignal.timeout(8000), // 8 second timeout
-        cache: "no-store",
-      });
-      if (!res.ok) throw new Error(`OSRM HTTP ${res.status}`);
-      const data = await res.json();
-      if (data.code === "Ok" && data.routes && data.routes.length > 0) {
-        const meters = data.routes[0].distance;
-        const miles = meters * 0.000621371;
-        // Sanity check: driving distance should never be more than 3× straight-line
-        const straight = haversineDistanceMiles(
-          originLat,
-          originLng,
-          destLat,
-          destLng,
-        );
-        if (miles > straight * 3 && miles > 100) {
-          console.warn(
-            `OSRM returned suspicious distance: ${miles.toFixed(1)} miles (straight=${straight.toFixed(1)}). Using fallback.`,
-          );
-          return straight * 1.35;
+    const endpoints = [
+      `https://router.project-osrm.org/route/v1/driving/${originLng},${originLat};${destLng},${destLat}?overview=false`,
+      `https://routing.openstreetmap.de/routed-car/route/v1/driving/${originLng},${originLat};${destLng},${destLat}?overview=false`,
+    ];
+
+    const straight = haversineDistanceMiles(
+      originLat,
+      originLng,
+      destLat,
+      destLng,
+    );
+
+    for (const url of endpoints) {
+      try {
+        const res = await fetch(url, {
+          headers: {
+            "User-Agent": "WEIceCreamTruck/1.0 (info@weicecreamtruck.com)",
+          },
+          signal: AbortSignal.timeout(7000),
+          cache: "no-store",
+        });
+        if (!res.ok) continue;
+        const data = await res.json();
+        if (data.code === "Ok" && data.routes && data.routes.length > 0) {
+          const miles = data.routes[0].distance * 0.000621371;
+          if (miles > straight * 3 && miles > 100) {
+            console.warn(
+              `OSRM returned suspicious distance: ${miles.toFixed(1)} miles (straight=${straight.toFixed(1)}). Trying next router.`,
+            );
+            continue;
+          }
+          return miles;
         }
-        return miles;
+      } catch (e) {
+        console.warn(`Routing endpoint failed (${url}):`, (e as Error).message);
       }
-      throw new Error("No route found in OSRM response");
-    } catch (e) {
-      console.warn("OSRM Warning (using fallback):", (e as Error).message);
-      // Fallback: use haversine * 1.35 as a rough driving estimate
-      return (
-        haversineDistanceMiles(originLat, originLng, destLat, destLng) * 1.35
-      );
     }
+
+    console.warn("All road-routing endpoints failed; falling back to 1.35x road estimate.");
+    return straight * 1.35;
   }
 }
 
 // Current Active Provider
 export const routingProvider: RoutingProvider = new OSRMRoutingProvider();
 
-/** Calculate travel distance and fee from base to destination */
+/** Calculate travel distance and fee from base to destination ($2.00/mi, 0 free miles) */
 export async function calcDistance(
   destLat: number,
   destLng: number,
-  freeMiles = 10,
-  ratePerMile = 2.5,
+  freeMiles = 0,
+  ratePerMile = 2.0,
   originLat = BASE_LOCATION.lat,
   originLng = BASE_LOCATION.lng,
 ): Promise<DistanceResult> {
@@ -432,7 +434,7 @@ export async function reverseGeocode(
       addressdetails: "1",
     });
     const res = await fetch(`${NOMINATIM_BASE}/reverse?${params}`, {
-      headers: { "User-Agent": "BostonLegendIceCreamTruck/1.0" },
+      headers: { "User-Agent": "WEIceCreamTruck/1.0 (info@weicecreamtruck.com)" },
     });
     if (!res.ok) return null;
     const item = await res.json();

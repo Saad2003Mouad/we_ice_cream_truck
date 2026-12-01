@@ -51,10 +51,19 @@ export async function PATCH(
 
   const { id } = await params;
   try {
+    const existing = await prisma.conversation.findFirst({
+      where: { id, userId: auth.user!.id, deletedAt: null },
+    });
+    if (!existing) {
+      return NextResponse.json(
+        { success: false, error: "Conversation not found" },
+        { status: 404 },
+      );
+    }
     const { title } = await req.json();
     const conv = await prisma.conversation.update({
       where: { id },
-      data: { title, updatedAt: new Date() },
+      data: { title: typeof title === "string" ? title.slice(0, 200) : existing.title, updatedAt: new Date() },
       select: { id: true, title: true },
     });
     return NextResponse.json({ success: true, data: conv });

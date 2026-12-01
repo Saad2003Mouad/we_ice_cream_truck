@@ -12,6 +12,7 @@ export async function GET(req: NextRequest) {
     }
 
     const vehicles = await prisma.vehicle.findMany({
+      where: { deletedAt: null },
       orderBy: { code: "asc" },
       include: {
         assignments: {

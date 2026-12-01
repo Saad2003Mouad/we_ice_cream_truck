@@ -4,9 +4,13 @@ import { requirePermission } from "@/lib/rbac";
 
 export const dynamic = "force-dynamic";
 
-function escapeCSV(val: any) {
+function escapeCSV(val: unknown): string {
   if (val === null || val === undefined) return "";
-  const str = String(val);
+  let str = String(val);
+  // Mitigate spreadsheet formula injection (=, +, -, @, tab, CR)
+  if (/^[=+\-@\t\r]/.test(str)) {
+    str = `'${str}`;
+  }
   if (
     str.includes(",") ||
     str.includes('"') ||
@@ -19,7 +23,12 @@ function escapeCSV(val: any) {
 }
 
 export async function GET(req: NextRequest) {
-  const auth = await requirePermission(req, "bookings.view");
+  const { searchParams } = new URL(req.url);
+  const type = searchParams.get("type");
+
+  const requiredPerm =
+    type === "customers" ? "customers.view" : "bookings.view";
+  const auth = await requirePermission(req, requiredPerm);
   if (!auth.success) {
     return NextResponse.json(
       { success: false, error: auth.error },
@@ -27,15 +36,13 @@ export async function GET(req: NextRequest) {
     );
   }
 
-  const { searchParams } = new URL(req.url);
-  const type = searchParams.get("type");
-
   let csvContent = "";
   let filename = "export.csv";
 
   if (type === "customers") {
     filename = "customers_export.csv";
     const customers = await prisma.customer.findMany({
+      where: { deletedAt: null },
       include: { bookings: true },
       orderBy: { firstName: "asc" },
     });

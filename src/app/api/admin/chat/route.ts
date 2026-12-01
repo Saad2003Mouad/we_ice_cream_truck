@@ -286,10 +286,17 @@ ${JSON.stringify(latestCustomers, null, 2)}`;
         dbContext += `\n\n━━━ LIVE PACKAGES DATA ━━━\n${JSON.stringify(packages, null, 2)}`;
       }
 
-      // ── Settings ───────────────────────────────────────────────────────────
+      // ── Settings (scrubbed of OAuth secrets/tokens) ────────────────────────
       if (matches(fullContext, SETTINGS_KEYS)) {
         const settings = await prisma.setting.findMany();
-        const dict = settings.reduce((acc: any, s) => {
+        const dict = settings.reduce((acc: Record<string, string>, s) => {
+          if (
+            s.key.startsWith("google_calendar_") ||
+            s.key.toLowerCase().includes("token") ||
+            s.key.toLowerCase().includes("secret")
+          ) {
+            return acc;
+          }
           acc[s.key] = s.value;
           return acc;
         }, {});
@@ -319,11 +326,18 @@ ${JSON.stringify(latestCustomers, null, 2)}`;
         const [totalBookings, totalCustomers, pendingCount, confirmedCount] =
           await Promise.all([
             prisma.booking.count(),
-            prisma.customer.count(),
-            prisma.booking.count({ where: { status: "PENDING" } }),
-            prisma.booking.count({ where: { status: "CONFIRMED" } }),
+            prisma.customer.count({ where: { deletedAt: null } }),
+            prisma.booking.count({
+              where: {
+                status: { in: ["PENDING", "PENDING_REVIEW", "PENDING_PAYMENT"] },
+              },
+            }),
+            prisma.booking.count({
+              where: { status: "CONFIRMED" },
+            }),
           ]);
         const allBookings = await prisma.booking.findMany({
+          where: { status: { notIn: ["CANCELLED", "REJECTED"] } },
           select: { totalAmount: true },
         });
         const totalRevenue = allBookings.reduce(
@@ -333,9 +347,9 @@ ${JSON.stringify(latestCustomers, null, 2)}`;
         dbContext += `\n\n━━━ DASHBOARD OVERVIEW ━━━
 Total Bookings (all time): ${totalBookings}
 Total Customers: ${totalCustomers}
-Pending Bookings: ${pendingCount}
+Pending / Review Bookings: ${pendingCount}
 Confirmed Bookings: ${confirmedCount}
-Total Revenue (all time): $${totalRevenue.toFixed(2)}`;
+Total Active Revenue: $${totalRevenue.toFixed(2)}`;
       }
     } catch (dbErr) {
       console.warn("DB context fetch error:", dbErr);
@@ -349,48 +363,67 @@ Total Revenue (all time): $${totalRevenue.toFixed(2)}`;
         now.toLocaleString("en-US", { timeZone: "America/New_York" }),
       ) + dbContext;
 
-    let apiUrl = "";
-    let apiKey = "";
-    let apiModel = "";
-
-    if (process.env.GOOGLE_AI_KEY) {
-      apiUrl =
-        "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
-      apiKey = process.env.GOOGLE_AI_KEY;
-      apiModel = "gemini-3.6-flash";
-    } else if (process.env.GROQ_API_KEY) {
-      apiUrl = "https://api.groq.com/openai/v1/chat/completions";
-      apiKey = process.env.GROQ_API_KEY;
-      apiModel = "openai/gpt-oss-20b";
-    } else if (process.env.OPENROUTER_API_KEY) {
-      apiUrl = "https://openrouter.ai/api/v1/chat/completions";
-      apiKey = process.env.OPENROUTER_API_KEY;
-      apiModel = "openai/gpt-4o";
-    } else if (process.env.OPENAI_API_KEY) {
-      apiUrl = "https://api.openai.com/v1/chat/completions";
-      apiKey = process.env.OPENAI_API_KEY;
-      apiModel = "gpt-4o-mini";
-    } else if (process.env.GROQ_API_KEY) {
-      apiUrl = "https://api.groq.com/openai/v1/chat/completions";
-      apiKey = process.env.GROQ_API_KEY;
-      apiModel = "openai/gpt-oss-20b";
-    } else {
+    const providers: { url: string; key: string; model: string }[] = [];
+    if (process.env.GROQ_API_KEY) {
+      providers.push({
+        url: "https://api.groq.com/openai/v1/chat/completions",
+        key: process.env.GROQ_API_KEY,
+        model: "openai/gpt-oss-120b",
+      });
+    }
+    if (process.env.OPENROUTER_API_KEY) {
+      providers.push({
+        url: "https://openrouter.ai/api/v1/chat/completions",
+        key: process.env.OPENROUTER_API_KEY,
+        model: "openai/gpt-4o-mini",
+      });
+    }
+    const geminiKey =
+      process.env.GOOGLE_GENERATIVE_AI_API_KEY || process.env.GOOGLE_AI_KEY;
+    if (geminiKey) {
+      providers.push({
+        url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        key: geminiKey,
+        model: "gemini-3-flash-preview",
+      });
+    }
+    if (process.env.OPENAI_API_KEY) {
+      providers.push({
+        url: "https://api.openai.com/v1/chat/completions",
+        key: process.env.OPENAI_API_KEY,
+        model: "gpt-4o-mini",
+      });
+    }
+    if (providers.length === 0) {
       return Response.json({ reply: "No AI service configured." });
     }
 
-    const aiRes = await fetch(apiUrl, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: apiModel,
-        messages: [{ role: "system", content: systemPrompt }, ...messages],
-        temperature: 0.1, // Very low — precision over creativity
-        max_tokens: 1000,
-      }),
-    });
+    let aiRes: Response | null = null;
+    for (const p of providers) {
+      const candidate = await fetch(p.url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${p.key}`,
+        },
+        body: JSON.stringify({
+          model: p.model,
+          messages: [{ role: "system", content: systemPrompt }, ...messages],
+          temperature: 0.1,
+          max_tokens: 1000,
+        }),
+      });
+      if (candidate.ok) {
+        aiRes = candidate;
+        break;
+      }
+    }
+    if (!aiRes) {
+      return Response.json(
+        { reply: "AI service is temporarily unavailable. Please try again shortly." },
+        { status: 503 },
+      );
+    }
 
     if (!aiRes.ok) {
       const errText = await aiRes.text();

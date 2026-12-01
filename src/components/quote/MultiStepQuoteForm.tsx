@@ -309,11 +309,15 @@ export default function MultiStepQuoteForm({
         address: effectiveAddress,
         city: effectiveCity,
         zip,
+        lat: lat || undefined,
+        lng: lng || undefined,
         distance,
         distanceFee,
         address2,
         city2,
         zip2,
+        lat2: lat2 || undefined,
+        lng2: lng2 || undefined,
         distance2,
         distanceFee2,
         packageId: selectedPackage?.id,
@@ -1131,14 +1135,6 @@ export default function MultiStepQuoteForm({
                         ready!
                       </p>
                       <div className="flex flex-col gap-4">
-                        <a
-                          href={`https://wa.me/17818247000?text=${encodeURIComponent(`Hi WE Ice Cream Truck! I'd like to book a Custom Event.\n\nName: ${name}\nDate: ${date}\nTime: ${time}\nEvent: ${eventType}\nGuests: ${customGuests}\nDuration: ${customDuration}\nLocation: ${address}, ${city} ${zip}\nDistance: ${distance} miles (Base travel fee: $${distanceFee.toFixed(2)})\nRouting: ${routingMode}\n\nPlease let me know the custom quote!`)}`}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="w-full py-4 rounded-xl font-black bg-[#25D366] text-white hover:bg-[#128C7E] hover:scale-105 transition-all shadow-xl flex items-center justify-center gap-2"
-                        >
-                          WhatsApp 781-824-7000
-                        </a>
                         <a
                           href={`https://wa.me/17818247000?text=${encodeURIComponent(`Hi WE Ice Cream Truck! I'd like to book a Custom Event.\n\nName: ${name}\nDate: ${date}\nTime: ${time}\nEvent: ${eventType}\nGuests: ${customGuests}\nDuration: ${customDuration}\nLocation: ${address}, ${city} ${zip}\nDistance: ${distance} miles (Base travel fee: $${distanceFee.toFixed(2)})\nRouting: ${routingMode}\n\nPlease let me know the custom quote!`)}`}
                           target="_blank"

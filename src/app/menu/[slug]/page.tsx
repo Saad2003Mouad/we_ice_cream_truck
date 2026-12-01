@@ -2,7 +2,9 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
+import { BUSINESS_CONFIG } from "@/lib/config";
 import { constructMetadata } from "@/lib/seo";
+import { getBreadcrumbSchema, safeJsonLd } from "@/lib/schema";
 import { menuItems } from "@/data/menu";
 import FinalCTA from "@/components/home/FinalCTA";
 import BrandCarousel from "@/components/shared/BrandCarousel";
@@ -112,62 +114,44 @@ export default async function MenuItemPage({ params }: PageProps) {
     console.error("[Menu Item] Failed to fetch blog posts:", err);
   }
 
-  // JSON-LD structured data for the product
+  // JSON-LD structured data for the menu novelty item
   const jsonLd = {
     "@context": "https://schema.org/",
     "@type": "Product",
     name: item.name,
-    image: `https://www.weicecreamtruck.com${item.image}`,
+    image: `${BUSINESS_CONFIG.domain}${item.image}`,
     description: item.description,
     brand: {
       "@type": "Brand",
       name: item.brand,
     },
     category: item.category,
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      bestRating: "5",
-      worstRating: "1",
-      ratingCount: "127",
-      reviewCount: "127",
-    },
-    review: [
-      {
-        "@type": "Review",
-        reviewRating: {
-          "@type": "Rating",
-          ratingValue: "5",
-          bestRating: "5",
-        },
-        author: {
-          "@type": "Person",
-          name: "Sarah M.",
-        },
-        reviewBody:
-          "Having the WE Ice Cream Truck at our wedding was the highlight of the night! The ice cream was premium and the staff was so professional.",
-      },
-    ],
     offers: {
-      "@type": "AggregateOffer",
+      "@type": "Offer",
       priceCurrency: "USD",
-      lowPrice: "3.00",
-      highPrice: "9.00",
-      offerCount: "20",
       availability: "https://schema.org/InStock",
-      url: `https://www.weicecreamtruck.com/menu/${item.slug}`,
+      url: `${BUSINESS_CONFIG.domain}/menu/${item.slug}`,
       seller: {
-        "@type": "Organization",
-        name: "WE Ice Cream Truck",
+        "@id": `${BUSINESS_CONFIG.domain}/#organization`,
       },
     },
   };
 
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Menu", url: "/menu" },
+    { name: item.name, url: `/menu/${item.slug}` },
+  ]);
+
   return (
-    <div className="min-h-screen pt-24 pb-0">
+    <div className="min-h-screen pt-24 pb-28 md:pb-0">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema) }}
       />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl pb-16 sm:pb-24">
         {/* Breadcrumb / Back Link */}

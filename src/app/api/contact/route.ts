@@ -2,98 +2,108 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { sendContactMessageNotification } from "@/lib/email";
 import { isHuman } from "@/lib/recaptcha";
+import { checkIpRateLimit, getClientIp } from "@/lib/otp-guard";
+import { z } from "zod";
 
-// Simple name sanity check — rejects obvious bot-generated strings
-// (all-consonants, random char sequences, etc.)
+const ContactSchema = z.object({
+  firstName: z.string().trim().min(1, "First name is required").max(80),
+  lastName: z.string().trim().max(80).optional().default(""),
+  email: z.string().trim().email("Valid email is required"),
+  phone: z.string().trim().max(25).optional(),
+  message: z.string().trim().min(2, "Message is required").max(3000),
+  _gotcha: z.string().optional(),
+  recaptchaToken: z.string().optional(),
+});
+
 function looksLikeRealName(name: string): boolean {
-  if (!name || name.length < 2 || name.length > 80) return false;
-  // Reject if more than 60% are consecutive consonants (bot pattern)
-  const consonants = (name.match(/[bcdfghjklmnpqrstvwxyz]/gi) || []).length;
-  if (consonants / name.length > 0.75) return false;
-  // Reject if it contains numbers or special characters mixed oddly
+  const trimmed = name.trim();
+  if (trimmed.length < 2 || trimmed.length > 60) return false;
+  if (!trimmed.includes(" ") && trimmed.length > 16 && /^[a-zA-Z]+$/.test(trimmed)) {
+    return false;
+  }
   if (/\d/.test(name) && /[a-z]/i.test(name) && name.length > 12) return false;
   return true;
 }
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-
-    // ── Honeypot check ──────────────────────────────────────────
-    // Bots fill every field; real users never see/fill this hidden field.
-    if (body._gotcha) {
-      console.warn("[Contact] Honeypot triggered — rejecting bot submission");
-      // Return 200 so bots think it worked
-      return NextResponse.json({
-        success: true,
-        messageId: "msg-" + Date.now(),
-      });
-    }
-
-    // ── reCAPTCHA Enterprise verification ───────────────────────
-    const recaptchaToken = body.recaptchaToken;
-    const human = await isHuman(recaptchaToken || "", "CONTACT_FORM");
-    if (!human) {
-      console.warn("[Contact] reCAPTCHA score too low — rejected");
-      return NextResponse.json(
-        { error: "Security check failed. Please try again." },
-        { status: 400 },
-      );
-    }
-
-    // ── Field validation ────────────────────────────────────────
-    if (!body.firstName || !body.email || !body.message) {
-      return NextResponse.json(
-        { error: "Missing required fields" },
-        { status: 400 },
-      );
-    }
-
-    // Reject suspiciously bot-like names
-    const fullName = `${body.firstName} ${body.lastName || ""}`.trim();
-    if (!looksLikeRealName(body.firstName)) {
-      console.warn(`[Contact] Suspicious name rejected: "${body.firstName}"`);
-      return NextResponse.json({
-        success: true,
-        messageId: "msg-" + Date.now(),
-      }); // Silent reject
-    }
-
-    // ── Rate limit: max 3 messages per email per hour ────────────
-    const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000);
-    const recentCount = await prisma.inquiry.count({
-      where: {
-        email: body.email,
-        createdAt: { gte: oneHourAgo },
-        source: "CONTACT_FORM",
-      },
-    });
-    if (recentCount >= 3) {
-      console.warn(`[Contact] Rate limit hit for ${body.email}`);
+    const ip = getClientIp(request);
+    const rate = checkIpRateLimit(`contact:${ip}`, 8, 15 * 60 * 1000);
+    if (!rate.allowed) {
       return NextResponse.json(
         { error: "Too many messages. Please try again later." },
         { status: 429 },
       );
     }
 
-    // ── Save to database ────────────────────────────────────────
+    const body = await request.json();
+
+    if (body?._gotcha) {
+      return NextResponse.json({
+        success: true,
+        messageId: "msg-" + Date.now(),
+      });
+    }
+
+    const recaptchaToken = body?.recaptchaToken;
+    const human = await isHuman(recaptchaToken || "", "CONTACT_FORM");
+    if (!human) {
+      return NextResponse.json(
+        { error: "Security check failed. Please try again." },
+        { status: 400 },
+      );
+    }
+
+    const parsed = ContactSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: parsed.error.issues[0]?.message || "Missing required fields" },
+        { status: 400 },
+      );
+    }
+
+    const { firstName, lastName, email, phone, message } = parsed.data;
+    const normalizedEmail = email.toLowerCase();
+    const fullName = `${firstName} ${lastName}`.trim();
+
+    if (!looksLikeRealName(firstName)) {
+      return NextResponse.json({
+        success: true,
+        messageId: "msg-" + Date.now(),
+      });
+    }
+
+    const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000);
+    const recentCount = await prisma.inquiry.count({
+      where: {
+        email: normalizedEmail,
+        createdAt: { gte: oneHourAgo },
+        source: "CONTACT_FORM",
+      },
+    });
+    if (recentCount >= 3) {
+      return NextResponse.json(
+        { error: "Too many messages. Please try again later." },
+        { status: 429 },
+      );
+    }
+
     await prisma.inquiry.create({
       data: {
         name: fullName,
-        email: body.email,
-        phone: body.phone || null,
+        email: normalizedEmail,
+        phone: phone || null,
         eventType: "General Inquiry",
-        notes: body.message,
+        notes: message,
         source: "CONTACT_FORM",
         status: "OPEN",
       },
     });
 
-    // ── Send admin notification ─────────────────────────────────
     await sendContactMessageNotification({
       name: fullName,
-      email: body.email,
-      message: body.message,
+      email: normalizedEmail,
+      message,
     });
 
     return NextResponse.json({ success: true, messageId: "msg-" + Date.now() });

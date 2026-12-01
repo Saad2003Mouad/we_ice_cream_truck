@@ -2,7 +2,9 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+import { BUSINESS_CONFIG } from "@/lib/config";
 import { constructMetadata } from "@/lib/seo";
+import { getBreadcrumbSchema, safeJsonLd } from "@/lib/schema";
 import { getServiceBySlug, getAllServices } from "@/lib/services-data";
 import AnimatedSection from "@/components/shared/AnimatedSection";
 import { fadeUp } from "@/lib/animations";
@@ -50,8 +52,39 @@ export default async function ServicePage({ params }: ServicePageProps) {
     notFound();
   }
 
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: `${service.name} — WE Ice Cream Truck Catering`,
+    description: service.longDescription || service.shortDescription,
+    serviceType: service.name,
+    url: `${BUSINESS_CONFIG.domain}/occasions/${service.slug}`,
+    image: `${BUSINESS_CONFIG.domain}${service.imagePath}`,
+    provider: {
+      "@id": `${BUSINESS_CONFIG.domain}/#organization`,
+    },
+    areaServed: {
+      "@type": "State",
+      name: "Massachusetts",
+    },
+  };
+
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Occasions", url: "/occasions" },
+    { name: service.name, url: `/occasions/${service.slug}` },
+  ]);
+
   return (
-    <div className="min-h-screen pt-28 md:pt-32 pb-24">
+    <div className="min-h-screen pt-28 md:pt-32 pb-28 md:pb-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(serviceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema) }}
+      />
       <div className="container mx-auto px-4">
         {/* Breadcrumb */}
         <nav className="mb-8 text-sm text-charcoal/60">

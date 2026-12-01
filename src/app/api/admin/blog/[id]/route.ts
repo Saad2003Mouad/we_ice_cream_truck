@@ -7,10 +7,15 @@ export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  const auth = await requirePermission(req, "settings.view");
   const { id } = await params;
   try {
     const post = await prisma.post.findFirst({
-      where: { id, deletedAt: null },
+      where: {
+        id,
+        deletedAt: null,
+        ...(auth.success ? {} : { status: "PUBLISHED" }),
+      },
       include: {
         category: { select: { id: true, name: true, slug: true } },
         author: { select: { id: true, name: true } },

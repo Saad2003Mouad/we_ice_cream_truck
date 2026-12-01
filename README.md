@@ -1,110 +1,114 @@
-# WE Ice Cream Truck 🍦
+# WE Ice Cream Truck
 
-Welcome to the **WE Ice Cream Truck** platform! This is a comprehensive, full-stack Next.js web application designed to manage ice cream truck bookings, view service locations, provide AI assistance, and orchestrate scheduling for an ice cream truck business.
+Production full-stack catering, booking, fleet dispatch, and AI concierge platform for **WE Ice Cream Truck LLC** across Massachusetts & Greater Boston.
 
-![Tech Stack](https://img.shields.io/badge/Next.js-15-black?style=flat&logo=next.js)
-![React](https://img.shields.io/badge/React-19-blue?style=flat&logo=react)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue?style=flat&logo=typescript)
-![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3.x-38B2AC?style=flat&logo=tailwind-css)
-![Prisma](https://img.shields.io/badge/Prisma-ORM-2D3748?style=flat&logo=prisma)
+- **Live Website:** [https://weicecreamtruck.com](https://weicecreamtruck.com)
+- **Repository:** [https://github.com/Saad2003Mouad/we_ice_cream_truck](https://github.com/Saad2003Mouad/we_ice_cream_truck)
+
+![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat&logo=next.js)
+![React](https://img.shields.io/badge/React-19-20232A?style=flat&logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat&logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat&logo=tailwindcss)
+![Prisma](https://img.shields.io/badge/Prisma-7-2D3748?style=flat&logo=prisma)
 ![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E?style=flat&logo=supabase)
 
-## 🌟 Key Features
+---
 
-### 🛒 Customer Experience
-- **Interactive Booking System**: Customers can browse packages, view pricing, and securely book a truck for their event.
-- **Dynamic Pricing**: Custom price quotation calculator based on location and event duration.
-- **Interactive Map**: View service areas and locations using MapTiler integration.
-- **Customer Portal**: A secure dashboard where customers can manage and view their bookings. modifications are locked out if the event is less than 48 hours away.
+## Key Capabilities
 
-### 💼 Admin & Management
-- **Admin Dashboard**: Comprehensive overview of revenue, recent bookings, and business activity.
-- **Role-Based Access Control (RBAC)**: Secure access restricted by roles (`OWNER`, `ADMIN`, `DISPATCHER`, `SUPPORT`, `CUSTOMER`).
-- **Booking Management**: Approve, reject, cancel, or modify bookings.
-- **Calendar View**: A visual calendar to track all upcoming events and manage fleet dispatch.
-- **AI Assistant**: Built-in Google Gemini AI widget for the admin to quickly query data, write emails, or get business insights.
+### Customer Booking & Self-Service Portal
+- **13 Catering Packages (`$210`–`$970` + Custom Events):** Classic Ice Cream Trucks (`$270`–`$970`), Sprinter Vans (`$210`–`$845`), and Custom Event quotes (`200+` guests).
+- **Road-Distance Pricing Engine:** Server-side real driving mileage calculated via OSRM / OpenStreetMap road routing from **Boston, MA 02108** at **`$2.00` per driving mile** from mile 1 (`0` free miles). Supports Single-Location, Sequential (`+$50`), and Simultaneous 2-Vehicle (`+$200`) routing.
+- **Email OTP Checkout Verification:** Secure 6-digit one-time verification codes stored with expiry and brute-force attempt locking (`5` attempts), plus strict 24-hour advance booking validation (`America/New_York`).
+- **Customer Portal (`/portal`):** Password and OTP login for customers to track reservations, modify time/address, or cancel up to **48 hours** before the event start time.
+- **AI Concierge:** Context-aware bilingual chat assistant synchronized with live database packages, driving distance routing, and Massachusetts service rules.
 
-## 🏗️ Project Structure
+### Admin Dashboard & Operations (`/admin`)
+- **Role-Based Access Control (RBAC):** Fine-grained permissions for `OWNER`, `ADMIN`, `DISPATCHER`, `SUPPORT`, and `DRIVER` accounts enforced by Next.js middleware (`src/proxy.ts`) and API route guards.
+- **Fleet & Availability Management:** Vehicle tracking, maintenance scheduling, `AvailabilityBlock` blackout ranges, and automated capacity checks across `CONFIRMED`, `PENDING_REVIEW`, and `PENDING_PAYMENT` states.
+- **Google Calendar Two-Way Sync:** OAuth integration automatically pushes `CONFIRMED` events, updates edited bookings, and removes cancelled bookings in `America/New_York` time.
+- **Automated Email & Cron Workflows:** Branded transactional emails (`nodemailer` SMTP) for OTPs, booking confirmations, pending review notifications, owner alerts, 24-hour dispatch reminders (`/api/cron/reminders`), auto-completion & 24-hour post-event Google Review invites (`/api/cron/auto-complete`).
 
-The project follows a standard Next.js App Router structure with a focus on modularity and security:
+### PWA, SEO, GEO & AEO
+- **Installable Web App (PWA):** Custom `site.webmanifest`, Service Worker (`public/sw.js`), and cross-browser install controls (`src/components/shared/PwaInstallControl.tsx`).
+- **Structured Data & AI Discovery:** `LocalBusiness` / `IceCreamShop`, `WebSite`, `OfferCatalog`, `Service`, `FAQPage`, `BlogPosting`, and `BreadcrumbList` JSON-LD schemas alongside `/sitemap.xml`, `/image-sitemap.xml`, `/robots.txt`, `/llms.txt`, and `/llms-full.txt`.
+
+---
+
+## Project Structure
 
 ```text
-📦 WE-Ice-Cream-Truck
-├── 📂 prisma                  # Database schema (schema.prisma), seed data, and migrations
-├── 📂 public                  # Static assets (images, icons, etc.)
-├── 📂 src
-│   ├── 📂 app                 # Next.js App Router (Pages & API Routes)
-│   │   ├── 📂 (auth)          # Authentication pages (Login, Register)
-│   │   ├── 📂 admin           # Secure admin dashboard routes
-│   │   ├── 📂 api             # Backend API endpoints
-│   │   ├── 📂 portal          # Customer portal routes
-│   │   └── ...                # Public pages (Home, About, Book, Terms)
-│   ├── 📂 components          # Reusable React components
-│   │   ├── 📂 admin           # Components specific to the admin dashboard
-│   │   ├── 📂 layout          # Global layout components (Navbar, Footer)
-│   │   ├── 📂 quote           # Quotation and map components
-│   │   └── ...                # Shared UI components
-│   ├── 📂 lib                 # Utility functions and core configuration
-│   │   ├── auth.ts            # NextAuth configuration
-│   │   ├── rbac.ts            # Role-Based Access Control logic
-│   │   ├── prisma.ts          # Prisma client instantiation
-│   │   ├── email.ts           # Resend email integration
-│   │   └── config.ts          # Application constants
-├── .env                       # Environment variables (do not commit)
-├── middleware.ts              # Edge middleware for route protection & security
-└── package.json               # Dependencies and scripts
+we_ice_cream_truck/
+├── prisma/
+│   ├── schema.prisma          # PostgreSQL / Supabase relational schema
+│   └── seed.js                # CLI-only idempotent production catalog & owner seed
+├── public/
+│   ├── images/                # Local optimized visual assets
+│   ├── llms.txt               # Structured LLM / AI engine overview
+│   ├── llms-full.txt          # Complete catalog & policy reference for AI search
+│   ├── site.webmanifest       # PWA manifest + app icons
+│   └── sw.js                  # Service worker (offline cache for safe public routes)
+├── scripts/
+│   └── seed-settings.ts       # Syncs default business settings via Prisma
+├── src/
+│   ├── proxy.ts               # Edge auth & security guard for /admin and /portal
+│   ├── app/
+│   │   ├── admin/             # Admin dashboard pages
+│   │   ├── api/               # REST & webhook endpoints (bookings, otp, cron, ai, admin)
+│   │   ├── blog/              # Event stories & dynamic MDX/Markdown articles
+│   │   ├── book/              # Interactive multi-step quote & OTP booking flow
+│   │   ├── cities/            # Massachusetts city/town local landing pages
+│   │   ├── menu/              # Ice cream novelty catalog & item detail pages
+│   │   ├── occasions/         # Event category pages (birthdays, corporate, etc.)
+│   │   ├── packages/          # Catering packages comparison & pricing FAQs
+│   │   └── portal/            # Customer reservation portal
+│   ├── components/            # Modular UI, layout, map, quote & PWA components
+│   ├── data/                  # Static novelty menu definitions
+│   └── lib/                   # Auth, RBAC, OTP guard, OSRM routing, pricing, SEO, email & AI
+├── .env.local.example         # Environment variable template (safe to commit)
+├── next.config.ts             # Security headers (CSP/HSTS) & Supabase image remotePatterns
+└── vercel.json                # Cron schedule configuration
 ```
 
-## 🚀 Getting Started
+---
+
+## Local Development Setup
 
 ### Prerequisites
-- Node.js (v18+)
-- PostgreSQL Database (Supabase recommended)
-- A Resend API Key (for emails)
-- Google OAuth credentials (for Calendar/Auth if enabled)
+- **Node.js 20+** and **npm**
+- **PostgreSQL / Supabase** database (`DATABASE_URL` & `DIRECT_URL`)
+- **SMTP Credentials** (Google Workspace / Gmail App Password)
 
-### Local Development
+### Installation
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/saadalmikhlafi-program/WE-Ice-Cream-Truck.git
-   cd WE-Ice-Cream-Truck
-   ```
+```bash
+git clone https://github.com/Saad2003Mouad/we_ice_cream_truck.git
+cd we_ice_cream_truck
+npm install
+```
 
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+Create `.env.local` from the template:
 
-3. **Configure Environment Variables:**
-   Duplicate `.env.local.example` (or create a new `.env.local` file) and fill in the required keys:
-   - `DATABASE_URL` / `DIRECT_URL`
-   - `NEXTAUTH_SECRET`
-   - `SMTP_...` credentials
-   - MapTiler and AI keys
+```bash
+cp .env.local.example .env.local
+```
 
-4. **Initialize Database:**
-   ```bash
-   npx prisma generate
-   npx prisma db push
-   npx prisma db seed
-   ```
+Populate `.env.local`, then push schema and run CLI seed (database is never re-seeded automatically at app startup):
 
-5. **Start the Development Server:**
-   ```bash
-   npm run dev
-   ```
+```bash
+npx prisma generate
+npx prisma db push
+ADMIN_SEED_PASSWORD="your-secure-owner-password" node prisma/seed.js
+npm run dev
+```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-## 🔐 Security Information
-- **Middleware**: Critical routes (`/admin`, `/portal`) are protected at the Edge via Next.js Middleware.
-- **RBAC**: API routes implement strict `requirePermission` checks to prevent unauthorized data access.
-- **Env Secrets**: Ensure `NEXTAUTH_SECRET` is strong and randomized in production.
+---
 
-## 🚢 Deployment on Vercel
-This project is optimized for deployment on Vercel. Ensure all environment variables from `.env` are added to the Vercel project settings before deploying.
+## Production Deployment (Vercel)
 
-1. Connect your GitHub repository to Vercel.
-2. Add the environment variables in the Vercel Dashboard.
-3. Deploy!
+1. Connect `Saad2003Mouad/we_ice_cream_truck` (`main`) to Vercel.
+2. Add all production keys from `.env.local.example` under **Project Settings -> Environment Variables** (`NEXT_PUBLIC_SITE_URL="https://weicecreamtruck.com"`, `GOOGLE_REDIRECT_URI="https://weicecreamtruck.com/api/auth/google/callback"`, Supabase URLs, `NEXTAUTH_SECRET`, `CRON_SECRET`, `SMTP_*`, AI keys, MapTiler key, and `RECAPTCHA_API_KEY`).
+3. Ensure Vercel Cron is active (`vercel.json`) to run `/api/cron/auto-complete` and `/api/cron/reminders` with `Authorization: Bearer $CRON_SECRET`.
+4. After deployment, connect Google Calendar once from `/admin/settings` and link GitHub **About** website URL to `https://weicecreamtruck.com`.

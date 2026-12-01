@@ -6,6 +6,7 @@ import {
   unauthorized,
   hasPermission,
 } from "@/lib/rbac";
+import { getEventStartUtc } from "@/lib/event-time";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +16,7 @@ export async function GET(req: NextRequest) {
     if (!user) return unauthenticated();
 
     // Check permissions if applicable
-    if (!hasPermission(user.role, "bookings.view")) {
+    if (!hasPermission(user.role, "bookings.view", user.permissions)) {
       return unauthorized();
     }
 
@@ -51,14 +52,13 @@ export async function GET(req: NextRequest) {
     });
 
     const events = bookings.map((b: any) => {
-      const eventDate = new Date(b.eventDate);
-      const [hours, minutes] = (b.startTime || "12:00").split(":");
-
-      const startDateTime = new Date(eventDate);
-      startDateTime.setHours(parseInt(hours, 10), parseInt(minutes, 10), 0, 0);
-
-      const endDateTime = new Date(startDateTime);
-      endDateTime.setMinutes(endDateTime.getMinutes() + (b.durationMins || 60));
+      const startDateTime = getEventStartUtc(
+        b.eventDate,
+        b.startTime || "12:00",
+      );
+      const endDateTime = new Date(
+        startDateTime.getTime() + (b.durationMins || 60) * 60 * 1000,
+      );
 
       let color = "#3B82F6"; // default blue
       if (b.status === "CONFIRMED")

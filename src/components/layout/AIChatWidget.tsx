@@ -350,7 +350,7 @@ export default function AIChatWidget() {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         transition={{ type: "spring", stiffness: 260, damping: 20 }}
-        className="fixed bottom-20 sm:bottom-8 right-4 sm:right-6 md:bottom-10 md:right-10 z-40 group flex items-center gap-3 bg-white/90 backdrop-blur-xl p-2 sm:p-2.5 pr-4 sm:pr-5 rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-white/50 hover:border-coral/50 hover:shadow-[0_10px_40px_rgb(255,107,107,0.2)] transition-colors"
+        className="fixed bottom-20 md:bottom-10 right-4 sm:right-6 md:right-10 z-40 group flex items-center gap-3 bg-white/90 backdrop-blur-xl p-2 sm:p-2.5 pr-4 sm:pr-5 rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-white/50 hover:border-coral/50 hover:shadow-[0_10px_40px_rgb(255,107,107,0.2)] transition-colors"
         aria-label="Open AI Chat"
       >
         <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden shadow-sm border-2 border-white">

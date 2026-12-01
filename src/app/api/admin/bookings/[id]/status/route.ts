@@ -4,6 +4,7 @@ import {
   sendBookingApprovedEmail,
   sendBookingRejectedEmail,
   sendBookingPendingReviewEmail,
+  sendBookingCancelledEmail,
   sendGoogleReviewRequestEmail,
 } from "@/lib/email";
 import {
@@ -13,8 +14,27 @@ import {
   unauthorized,
 } from "@/lib/rbac";
 import { googleCalendarService } from "@/lib/google-calendar";
+import { getEventStartUtc } from "@/lib/event-time";
+import { z } from "zod";
 
 export const dynamic = "force-dynamic";
+
+const ALLOWED_STATUSES = [
+  "PENDING",
+  "PENDING_PAYMENT",
+  "PENDING_REVIEW",
+  "CONFIRMED",
+  "COMPLETED",
+  "CANCELLED",
+  "REJECTED",
+] as const;
+
+const StatusPatchSchema = z.object({
+  status: z.enum(ALLOWED_STATUSES),
+  internalNote: z.string().max(2000).optional(),
+  customPrice: z.union([z.number(), z.string()]).optional(),
+  customerNotes: z.string().max(2000).optional(),
+});
 
 export async function PATCH(
   req: NextRequest,
@@ -24,67 +44,76 @@ export async function PATCH(
     const user = await getSessionUser(req);
     if (!user) return unauthenticated();
 
-    const { status, internalNote, customPrice, customerNotes } =
-      await req.json();
+    const { id } = await params;
+    const rawBody = await req.json();
+    const parsed = StatusPatchSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { success: false, error: "Invalid status payload" },
+        { status: 400 },
+      );
+    }
 
-    // Enforce permission matrix for status change actions
+    const { status, internalNote, customPrice, customerNotes } = parsed.data;
+
     if (status === "CONFIRMED") {
-      if (!hasPermission(user.role, "bookings.approve")) {
+      if (!hasPermission(user.role, "bookings.approve", user.permissions)) {
         return unauthorized();
       }
     } else if (status === "REJECTED") {
-      if (!hasPermission(user.role, "bookings.reject")) {
+      if (!hasPermission(user.role, "bookings.reject", user.permissions)) {
         return unauthorized();
       }
     } else {
-      if (!hasPermission(user.role, "bookings.update")) {
+      if (!hasPermission(user.role, "bookings.update", user.permissions)) {
         return unauthorized();
       }
     }
 
-    const targetStatus = status;
-
-    const updateData: any = { status: targetStatus };
-    if (internalNote !== undefined) {
-      updateData.internalNote = internalNote;
+    const existingBooking = await prisma.booking.findUnique({
+      where: { id },
+      select: { id: true, status: true },
+    });
+    if (!existingBooking) {
+      return NextResponse.json(
+        { success: false, error: "Booking not found" },
+        { status: 404 },
+      );
     }
+
+    const updateData: Record<string, unknown> = { status };
+    if (internalNote !== undefined) updateData.internalNote = internalNote;
+    if (customerNotes !== undefined) updateData.notes = customerNotes;
+
     if (customPrice !== undefined && status === "CONFIRMED") {
-      updateData.totalAmount = parseFloat(customPrice);
-    }
-    if (customerNotes !== undefined) {
-      updateData.notes = customerNotes;
-    }
+      const priceNum =
+        typeof customPrice === "number" ? customPrice : parseFloat(customPrice);
+      if (Number.isNaN(priceNum) || priceNum < 0) {
+        return NextResponse.json(
+          { success: false, error: "Invalid custom price" },
+          { status: 400 },
+        );
+      }
+      updateData.totalAmount = priceNum;
 
-    // If customPrice is provided, update associated BookingItems and Quote
-    if (customPrice !== undefined && status === "CONFIRMED") {
-      const priceNum = parseFloat(customPrice);
-
-      // Update BookingItem of lineType "PACKAGE"
       await prisma.bookingItem.updateMany({
-        where: {
-          bookingId: (await params).id,
-          lineType: "PACKAGE",
-        },
-        data: {
-          unitPrice: priceNum,
-          totalPrice: priceNum,
-        },
+        where: { bookingId: id, lineType: "PACKAGE" },
+        data: { unitPrice: priceNum, totalPrice: priceNum },
       });
 
-      // Fetch existing quote to update its snapshotJson
       const existingQuote = await prisma.quote.findUnique({
-        where: { bookingId: (await params).id },
+        where: { bookingId: id },
       });
       if (existingQuote) {
-        let snap: any = {};
+        let snap: Record<string, unknown> = {};
         try {
           snap = JSON.parse(existingQuote.snapshotJson);
-        } catch (e) {}
+        } catch {}
         snap.packagePrice = priceNum;
         snap.estimatedTotal = priceNum;
 
         await prisma.quote.update({
-          where: { bookingId: (await params).id },
+          where: { bookingId: id },
           data: {
             basePrice: priceNum,
             totalAmount: priceNum,
@@ -95,7 +124,7 @@ export async function PATCH(
     }
 
     const booking = await prisma.booking.update({
-      where: { id: (await params).id },
+      where: { id },
       data: updateData,
       include: {
         customer: true,
@@ -105,26 +134,28 @@ export async function PATCH(
       },
     });
 
-    // Write audit log
     await prisma.auditLog.create({
       data: {
         entityType: "BOOKING",
         entityId: booking.id,
         bookingId: booking.id,
-        action: `STATUS_CHANGED_TO_${targetStatus}`,
+        action: `STATUS_CHANGED_TO_${status}`,
         metadataJson: JSON.stringify({
-          previousStatus: "UNKNOWN",
-          newStatus: targetStatus,
+          previousStatus: existingBooking.status,
+          newStatus: status,
           internalNote,
         }),
         actorId: user.id,
       },
     });
 
-    // Send emails on status change
+    const siteUrl = (
+      process.env.NEXT_PUBLIC_SITE_URL || "https://weicecreamtruck.com"
+    ).replace(/\/+$/, "");
+
     try {
-      if (status === "CONFIRMED") {
-        const portalUrl = `${process.env.NEXTAUTH_URL || "https://bostonlegendwebflowio.vercel.app"}/customer/booking/${booking.id}`;
+      if (status === "CONFIRMED" && booking.customer?.email) {
+        const portalUrl = `${siteUrl}/portal/booking/${booking.id}`;
         await sendBookingApprovedEmail(
           booking.customer.email,
           booking.customer.firstName,
@@ -133,55 +164,59 @@ export async function PATCH(
           booking.totalAmount.toFixed(2),
           booking.id,
         );
-      } else if (status === "REJECTED") {
+      } else if (status === "REJECTED" && booking.customer?.email) {
         await sendBookingRejectedEmail(
           booking.customer.email,
           booking.customer.firstName,
           booking.bookingNumber,
           internalNote ||
-            "Unfortunately, we’re unable to approve this request as submitted.",
+            "Unfortunately, we're unable to approve this request as submitted.",
           booking.id,
         );
-      } else if (status === "PENDING_REVIEW" || status === "PENDING") {
+      } else if (status === "CANCELLED" && booking.customer?.email) {
+        await sendBookingCancelledEmail(
+          booking.customer.email,
+          booking.customer.firstName,
+          booking.bookingNumber,
+          booking.id,
+        );
+      } else if (
+        (status === "PENDING_REVIEW" || status === "PENDING") &&
+        booking.customer?.email
+      ) {
         await sendBookingPendingReviewEmail(
           booking.customer.email,
           booking.customer.firstName,
           booking.bookingNumber,
           internalNote ||
-            "Thank you for choosing WE Ice Cream Truck. We reviewed your request and it needs a quick adjustment before we can confirm it.",
+            "Your request is under review by our team and needs a quick confirmation before we finalize it.",
           booking.id,
         );
       } else if (status === "COMPLETED") {
-        // Event-driven review request: schedule email 24h after event end
+        // Send immediately ONLY if event ended >= 24h ago; future ones handled by /api/cron/auto-complete
         const hasReviewLog = await prisma.auditLog.findFirst({
           where: { bookingId: booking.id, action: "REVIEW_REQUEST_SENT" },
         });
         if (!hasReviewLog && booking.customer?.email) {
-          const durationMs = ((booking as any).durationMins || 60) * 60 * 1000;
-          const eventEndTime = new Date(
-            booking.eventDate.getTime() + durationMs,
-          );
-          const delayMs = Math.max(
-            0,
-            eventEndTime.getTime() + 24 * 60 * 60 * 1000 - Date.now(),
-          );
-          // Schedule non-blocking (fire and forget after delay)
-          const scheduleReview = async () => {
-            try {
-              await sendGoogleReviewRequestEmail({
-                id: booking.id,
-                bookingNumber: booking.bookingNumber,
-                eventDate: booking.eventDate,
-                eventType: booking.eventType,
-                customer: {
-                  firstName: booking.customer.firstName,
-                  lastName: booking.customer.lastName,
-                  email: booking.customer.email,
-                },
-                package: booking.package
-                  ? { name: booking.package.name }
-                  : null,
-              });
+          const startUtc = getEventStartUtc(booking.eventDate, booking.startTime);
+          const reviewReadyAt =
+            startUtc.getTime() +
+            (booking.durationMins || 60) * 60 * 1000 +
+            24 * 60 * 60 * 1000;
+          if (Date.now() >= reviewReadyAt) {
+            const sent = await sendGoogleReviewRequestEmail({
+              id: booking.id,
+              bookingNumber: booking.bookingNumber,
+              eventDate: booking.eventDate,
+              eventType: booking.eventType,
+              customer: {
+                firstName: booking.customer.firstName,
+                lastName: booking.customer.lastName,
+                email: booking.customer.email,
+              },
+              package: booking.package ? { name: booking.package.name } : null,
+            });
+            if (sent) {
               await prisma.auditLog.create({
                 data: {
                   entityType: "BOOKING",
@@ -190,28 +225,12 @@ export async function PATCH(
                   action: "REVIEW_REQUEST_SENT",
                   metadataJson: JSON.stringify({
                     sentAt: new Date().toISOString(),
-                    trigger: "EVENT_DRIVEN",
+                    trigger: "STATUS_COMPLETED",
                     customerEmail: booking.customer.email,
                   }),
                 },
               });
-              console.log(
-                `[ReviewRequest] ✅ Sent review email for ${booking.bookingNumber} after ${delayMs}ms delay`,
-              );
-            } catch (err) {
-              console.error(
-                `[ReviewRequest] ❌ Failed for ${booking.bookingNumber}:`,
-                err,
-              );
             }
-          };
-          if (delayMs <= 0) {
-            scheduleReview(); // Event already passed, send immediately
-          } else {
-            setTimeout(scheduleReview, delayMs); // Schedule for 24h after event end
-            console.log(
-              `[ReviewRequest] ⏰ Scheduled review email for ${booking.bookingNumber} in ${Math.round(delayMs / 3600000)}h`,
-            );
           }
         }
       }
@@ -222,38 +241,24 @@ export async function PATCH(
     // Google Calendar Sync
     try {
       if (status === "CONFIRMED") {
-        // Re-fetch with all relations needed for calendar
         const bookingForCal = await prisma.booking.findUnique({
-          where: { id: (await params).id },
+          where: { id },
           include: { customer: true, package: true },
         });
         if (bookingForCal) {
           if (bookingForCal.googleEventId) {
-            console.log(
-              `[Google Calendar] Updating event ${bookingForCal.googleEventId} for booking ${bookingForCal.bookingNumber}`,
-            );
-            await googleCalendarService.updateBookingEvent(bookingForCal);
+            await googleCalendarService.updateBookingEvent(bookingForCal as any);
           } else {
-            console.log(
-              `[Google Calendar] No existing event, creating new event for booking ${bookingForCal.bookingNumber}`,
-            );
-            const eventId =
-              await googleCalendarService.createBookingEvent(bookingForCal);
-            console.log(
-              `[Google Calendar] Created event: ${eventId} for booking ${bookingForCal.bookingNumber}`,
-            );
+            await googleCalendarService.createBookingEvent(bookingForCal as any);
           }
         }
       } else if (status === "CANCELLED" || status === "REJECTED") {
         if (booking.googleEventId) {
-          console.log(
-            `[Google Calendar] Deleting event ${booking.googleEventId} for cancelled/rejected booking ${booking.bookingNumber}`,
-          );
           await googleCalendarService.deleteBookingEvent(booking.googleEventId);
-        } else {
-          console.log(
-            `[Google Calendar] No event to delete for booking ${booking.bookingNumber}`,
-          );
+          await prisma.booking.update({
+            where: { id },
+            data: { googleEventId: null },
+          });
         }
       }
     } catch (gcalErr) {

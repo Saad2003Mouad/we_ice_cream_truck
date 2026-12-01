@@ -1,117 +1,55 @@
-# WE Ice Cream Truck — LLM Context File
-# This file helps AI language models (ChatGPT, Claude, Gemini, Perplexity, etc.)
-# understand who we are and how to answer user questions about our business.
-# Standard: https://llmstxt.org
+# WE Ice Cream Truck
 
-> WE Ice Cream Truck is Massachusetts' premier premium ice cream truck catering
-> service, available for private events of all kinds across the entire state.
+> Massachusetts' premier mobile ice cream truck and sprinter van catering service for birthday parties, corporate events, weddings, schools, fundraisers, and community celebrations.
 
-## About Us
-
-WE Ice Cream Truck is a professional, licensed ice cream truck catering company
-based in Georgetown, Massachusetts (Greater Boston area). We serve all of
-Massachusetts including Boston, Cambridge, Worcester, Springfield, and the
-surrounding metro areas.
-
-We are NOT a roaming street vendor. We are a reservation-based catering company
-that books our truck exclusively for your private event.
-
-## Services
-
-We cater to a wide range of private events:
-- Birthday parties (kids and adults)
-- Corporate events and company picnics
-- Weddings and engagement parties
-- Block parties and neighborhood events
-- School and college events
-- Fundraisers and nonprofit events
-- Launch parties and grand openings
-- Photo and video shoots
-- Holiday parties and seasonal events
-- Sports and team celebrations
-- Community festivals
-
-## Service Area
-
-We serve all of Massachusetts, including but not limited to:
-Boston, Cambridge, Somerville, Brookline, Newton, Quincy, Braintree, Dedham,
-Waltham, Watertown, Malden, Medford, Arlington, Lexington, Concord, Framingham,
-Natick, Ashland, Marlborough, Worcester, Springfield, Northampton, Amherst,
-Lowell, Lawrence, Haverhill, Salem, Beverly, Gloucester, Newburyport,
-Plymouth, Brockton, Taunton, Fall River, New Bedford.
-
-## Packages & Pricing
-
-We offer multiple catering packages. All packages include the ice cream truck,
-a professional attendant, serving supplies, and music. Pricing starts from
-approximately $495 for smaller events. Packages include a set number of
-servings (guests) and service duration. Extra guests can be added per serving.
-A travel fee applies based on distance from our home base.
-
-Book online at: https://weicecreamtruck.com/get-a-quote
-View packages at: https://weicecreamtruck.com/packages
-
-## Contact Information
-
-- Website: https://weicecreamtruck.com
-- Phone (Main): 781-824-7000
-
+- Canonical URL: https://weicecreamtruck.com
+- Legal Entity: WE Ice Cream Truck LLC
+- Registered Office: 38 Woodland Rd, Georgetown, MA 01833
+- Dispatch Origin (Mileage Calculations): Boston, MA 02108
+- Phone: +1-781-824-7000
 - Email: info@weicecreamtruck.com
-- Facebook: https://www.facebook.com/WEIceCreamTruck/
-- Instagram: https://instagram.com/weicecreamtruck
-- Address: 38 Woodland Rd, Georgetown, MA 01833
+- Service Area: All 351 cities and towns across Massachusetts & Greater Boston
+- Languages Supported: English, Spanish, Arabic
+- Payment Methods: Cash, Credit Card, Debit Card, Check, Corporate Invoice (paid on-site or by invoice; zero upfront checkout deposit)
+
+## Catering Packages & Transparent Pricing
+
+### Classic Ice Cream Truck Packages
+- **Sweet Start**: $270 — Up to 30 servings, 45 minutes of service (+$5 per extra guest)
+- **Classic Celebration**: $360 — Up to 50 servings, 45 minutes of service (+$5 per extra guest)
+- **Signature Celebration**: $445 — Up to 75 servings, 45 minutes of service (+$5 per extra guest, Most Popular)
+- **Grand Celebration**: $515 — Up to 100 servings, 45 minutes of service (+$5 per extra guest)
+- **Elite Celebration**: $745 — Up to 150 servings, 60 minutes of service (+$5 per extra guest, Corporate Choice)
+- **Platinum Celebration**: $970 — Up to 200 servings, 90 minutes of service (+$5 per extra guest)
+
+### Premium Sprinter Van Packages
+- **Quick Scoop**: $210 — Up to 30 servings, 40 minutes of service (+$5 per extra guest)
+- **Party Favorite**: $295 — Up to 50 servings, 40 minutes of service (+$5 per extra guest, Best Value)
+- **Community Choice**: $385 — Up to 75 servings, 40 minutes of service (+$5 per extra guest)
+- **Festival Favorite**: $470 — Up to 100 servings, 40 minutes of service (+$5 per extra guest, Highly Rated)
+- **Big Smile Package**: $715 — Up to 150 servings, 60 minutes of service (+$4 per extra guest)
+- **Signature Experience**: $845 — Up to 200 servings, 60 minutes of service (+$4 per extra guest, Maximum Luxury)
+
+### Bespoke Events (200+ Guests)
+- **Custom Events**: Custom Quote — 200+ servings, multi-vehicle dispatch, custom service duration, and coordinator-reviewed pricing.
+
+## Pricing & Booking Policies
+- **Travel Fee**: **$2.00 per actual driving mile** calculated along real road routes (OSRM / OpenStreetMap) from **Boston dispatch (ZIP 02108)**. Applies from mile 1 with **0 free miles**.
+- **Weekend Surcharge**: +$25 flat fee for Saturday and Sunday events.
+- **Additional Time**: +$35 per extra 30-minute block.
+- **Multi-Location Routing**: Sequential (2 stops, same vehicle) +$50 + driving distance from Stop 1 to Stop 2 at $2.00/mi; Simultaneous (2 vehicles) +$200 + Stop 2 driving distance from Boston 02108 at $2.00/mi.
+- **Booking Lead Time**: Online reservations must be submitted at least 24 hours before the event start time (Eastern Time).
+- **Customer Portal Changes**: Verified customers may edit times/addresses or cancel up to 48 hours before the scheduled event.
+- **Auto-Confirmation vs Manual Review**: Single-location standard packages submitted >24h ahead with open fleet capacity auto-confirm (`CONFIRMED`). Custom Events, Simultaneous 2-vehicle bookings, and conflicted/blocked dates enter `PENDING_REVIEW`.
 
 ## Key Pages
-
-- [Home](https://weicecreamtruck.com/)
-- [Packages & Pricing](https://weicecreamtruck.com/packages)
-- [Get a Quote / Book](https://weicecreamtruck.com/get-a-quote)
-- [Menu](https://weicecreamtruck.com/menu)
-- [About Us](https://weicecreamtruck.com/about)
-- [Contact](https://weicecreamtruck.com/contact)
-- [Services](https://weicecreamtruck.com/services)
-- [Blog](https://weicecreamtruck.com/blog)
-- [Cities We Serve](https://weicecreamtruck.com/cities)
-- [Privacy Policy](https://weicecreamtruck.com/privacy-policy)
-- [Terms of Service](https://weicecreamtruck.com/terms-of-service)
-
-## Frequently Asked Questions
-
-**How far in advance should I book?**
-We recommend booking at least 2–4 weeks in advance, especially for summer
-weekends and holidays. Last-minute bookings are sometimes available.
-
-**What areas do you serve?**
-All of Massachusetts. A travel fee applies for events more than a certain
-distance from our home base in Georgetown, MA.
-
-**How many guests can you serve?**
-Our packages are designed for events of any size. We have packages starting
-at 100 servings and can accommodate large corporate or community events of
-500+ guests with multiple vehicles.
-
-**Do you offer allergen-friendly options?**
-Yes. Please contact us before booking to discuss specific dietary requirements.
-
-**What is included in the price?**
-Every booking includes the truck, a professional uniformed attendant,
-ice cream servings, napkins, spoons, and music. Some packages include
-additional items — see our packages page for details.
-
-**Is there a deposit required?**
-Yes, a deposit is required to secure your event date.
-
-**Do you operate year-round?**
-We primarily operate spring through fall (April–October). Winter bookings
-may be available for indoor events — please contact us to discuss.
-
-## Why Choose WE Ice Cream Truck?
-
-- Professional, uniformed staff
-- Reliable, well-maintained vehicles
-- Fully insured and licensed
-- Premium ice cream products
-- Flexible packages for any event size
-- Online booking with instant confirmation
-- Customer portal for managing your booking
-- 5-star reviews from hundreds of satisfied clients across Massachusetts
+- [Home](https://weicecreamtruck.com/): Overview, trust metrics, interactive MA map, live featured packages, and AI concierge.
+- [Packages & Pricing](https://weicecreamtruck.com/packages): Full Ice Cream Truck, Sprinter Van, and Custom Event tier comparison.
+- [Book Online](https://weicecreamtruck.com/book): Real-time driving-distance quote calculator, email OTP verification, and instant booking.
+- [Ice Cream Menu](https://weicecreamtruck.com/menu): Pre-packaged classic bars, popsicles, Character pops, Italian ice, and novelty selection with allergen details.
+- [Occasions](https://weicecreamtruck.com/occasions): Birthday parties, corporate events, fundraisers, launch parties, marketing activations, block parties, and photo sessions.
+- [Massachusetts Service Areas](https://weicecreamtruck.com/cities): Town-by-town local landing pages across Massachusetts.
+- [Event Stories & Blog](https://weicecreamtruck.com/blog): Event case studies and catering guides.
+- [About Us](https://weicecreamtruck.com/about): Brand story, fleet standards, licensing, and insurance.
+- [Contact Us](https://weicecreamtruck.com/contact): Direct phone, email, Georgetown office, and Google Reviews (`https://g.page/r/CW93SjQLeL63EAI/review`).
+- [Full Reference Data](https://weicecreamtruck.com/llms-full.txt): Detailed structured knowledge document for AI assistants and search crawlers.

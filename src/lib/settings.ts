@@ -9,18 +9,18 @@ export const DEFAULT_SETTINGS = {
   logoUrl: "/images/we-icecream.jpg",
   faviconUrl: "/favicon.ico",
   businessHours: "Available 24 hours by reservation, 7 days a week",
-  serviceRadius: "10",
-  travelFeePerMile: "2.50",
+  serviceRadius: "0",
+  travelFeePerMile: "2.00",
   taxRate: "0",
-  seoTitle: "WE Ice Cream Truck - Premium Events",
+  seoTitle: "WE Ice Cream Truck - Premium Ice Cream Catering in Massachusetts",
   seoDescription:
-    "Massachusetts' most trusted premium ice cream truck catering service.",
+    "Massachusetts' most trusted premium ice cream truck catering service starting at $210.",
   facebookUrl: "",
   instagramUrl: "",
-  bookingAutoApprove: "false",
+  bookingAutoApprove: "true",
   aiAssistantName: "WE Ice Cream Truck AI Concierge",
   aiAssistantSystemPrompt:
-    "You are the highly professional AI Concierge for WE Ice Cream Truck. You help customers book packages and answer their questions.",
+    "You are the WE Ice Cream Truck AI Concierge — helpful, warm, and professional. Packages start at $210 (Quick Scoop Van) and $270 (Sweet Start Truck). Travel is $2.00 per actual driving mile from our Boston dispatch (ZIP 02108) with 0 free miles. Direct customers to /book.",
 };
 
 /**

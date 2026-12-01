@@ -325,10 +325,7 @@ function DriverView() {
 // ─── Main Dashboard ─────────────────────────────────────────────────────────
 export default function AdminDashboard() {
   const { data: session } = useSession();
-  const userRole =
-    session?.user?.email === "saadmoad2004@gmail.com"
-      ? "OWNER"
-      : (session?.user as any)?.role || "OWNER";
+  const userRole = ((session?.user as { role?: string } | undefined)?.role || "VIEWER").toUpperCase();
   const userName =
     session?.user?.name || session?.user?.email?.split("@")[0] || "Admin";
   const [data, setData] = useState<any>(null);

@@ -245,7 +245,7 @@ export default function ContactPage() {
                 {/* Google Reviews CTA */}
                 <div className="mt-8 pt-8 border-t border-navy/10">
                   <a
-                    href="https://g.page/r/CW93SjQLeL73EAI/review"
+                    href="https://g.page/r/CW93SjQLeL63EAI/review"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-4 p-5 rounded-2xl bg-gradient-to-r from-[#FBBC05]/10 via-[#EA4335]/5 to-[#4285F4]/10 border border-[#FBBC05]/20 hover:shadow-lg hover:scale-[1.02] transition-all duration-300 group"

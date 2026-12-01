@@ -47,8 +47,15 @@ export default async function PortalPage() {
   const upcomingCount = bookings.filter(
     (b) => new Date(b.eventDate) >= new Date(),
   ).length;
-  const approvedCount = bookings.filter((b) => b.status === "APPROVED").length;
-  const pendingCount = bookings.filter((b) => b.status === "PENDING").length;
+  const approvedCount = bookings.filter(
+    (b) => b.status === "APPROVED" || b.status === "CONFIRMED",
+  ).length;
+  const pendingCount = bookings.filter(
+    (b) =>
+      b.status === "PENDING" ||
+      b.status === "PENDING_REVIEW" ||
+      b.status === "PENDING_PAYMENT",
+  ).length;
 
   return (
     <div className="min-h-screen bg-cream pt-28 pb-20 font-sans">
@@ -171,10 +178,30 @@ export default async function PortalPage() {
                   string,
                   { bg: string; text: string; dot: string }
                 > = {
+                  CONFIRMED: {
+                    bg: "bg-green-50",
+                    text: "text-green-700",
+                    dot: "bg-green-500",
+                  },
                   APPROVED: {
                     bg: "bg-green-50",
                     text: "text-green-700",
                     dot: "bg-green-500",
+                  },
+                  COMPLETED: {
+                    bg: "bg-blue-50",
+                    text: "text-blue-700",
+                    dot: "bg-blue-500",
+                  },
+                  PENDING_REVIEW: {
+                    bg: "bg-yellow-50",
+                    text: "text-yellow-700",
+                    dot: "bg-yellow-500",
+                  },
+                  PENDING_PAYMENT: {
+                    bg: "bg-yellow-50",
+                    text: "text-yellow-700",
+                    dot: "bg-yellow-500",
                   },
                   PENDING: {
                     bg: "bg-yellow-50",

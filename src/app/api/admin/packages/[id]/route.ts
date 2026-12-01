@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requirePermission } from "@/lib/rbac";
 
@@ -47,6 +48,10 @@ export async function PATCH(
       data: updateData,
     });
 
+    revalidatePath("/");
+    revalidatePath("/packages");
+    revalidatePath("/book");
+
     return NextResponse.json({ success: true, data: updated });
   } catch (error: any) {
     console.error("Update package error:", error);
@@ -85,6 +90,10 @@ export async function DELETE(
         actorId: auth.user!.id,
       },
     });
+
+    revalidatePath("/");
+    revalidatePath("/packages");
+    revalidatePath("/book");
 
     return NextResponse.json({ success: true });
   } catch (error: any) {

@@ -131,6 +131,7 @@ export default function BookingsPage() {
     { key: "CONFIRMED", label: "Confirmed" },
     { key: "COMPLETED", label: "Completed" },
     { key: "CANCELLED", label: "Cancelled" },
+    { key: "REJECTED", label: "Rejected" },
   ];
 
   return (

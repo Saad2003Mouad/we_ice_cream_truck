@@ -13,7 +13,7 @@ type SEOProps = {
 export function constructMetadata({
   title,
   description,
-  image = "/images/we-icecream.jpg",
+  image = "/images/hero-cinematic.jpg",
   url = "",
   noIndex = false,
   keywords = [],
@@ -30,7 +30,10 @@ export function constructMetadata({
   return {
     title: fullTitle,
     description: fullDescription,
+    applicationName: BUSINESS_CONFIG.name,
     authors: [{ name: BUSINESS_CONFIG.name }],
+    creator: BUSINESS_CONFIG.name,
+    publisher: BUSINESS_CONFIG.legalName,
     keywords: allKeywords,
     metadataBase: new URL(BUSINESS_CONFIG.domain),
     alternates: {
@@ -59,9 +62,18 @@ export function constructMetadata({
       images: [image],
     },
     icons: {
-      icon: "/images/we-icecream.jpg",
-      shortcut: "/images/we-icecream.jpg",
-      apple: "/images/we-icecream.jpg",
+      icon: [
+        { url: "/favicon.ico", sizes: "any" },
+        { url: "/icon-192x192.png", sizes: "192x192", type: "image/png" },
+        { url: "/android-chrome-512x512.png", sizes: "512x512", type: "image/png" },
+      ],
+      shortcut: "/favicon.ico",
+      apple: "/apple-touch-icon.png",
+    },
+    appleWebApp: {
+      capable: true,
+      statusBarStyle: "default",
+      title: "WE Ice Cream",
     },
     robots: {
       index: !noIndex,

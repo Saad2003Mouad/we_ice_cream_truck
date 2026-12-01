@@ -8,9 +8,9 @@ export const metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="py-20 min-h-screen">
+    <div className="pt-28 pb-28 md:py-24 min-h-screen">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-10 md:p-16 shadow-xl shadow-navy/5 border border-gray-100">
+        <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-6 sm:p-10 md:p-16 shadow-xl shadow-navy/5 border border-gray-100">
           <h1 className="font-display font-black text-4xl md:text-5xl text-navy mb-4">
             Privacy Policy
           </h1>

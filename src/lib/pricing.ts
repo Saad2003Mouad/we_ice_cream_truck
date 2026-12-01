@@ -47,7 +47,7 @@ export function calculateQuote(params: PricingParams) {
     additionalStops = 0,
     extraServiceMins = 0,
     freeMiles = 0,
-    ratePerMile = 2.5,
+    ratePerMile = 2.0,
     locationMode = "SINGLE_LOCATION",
     eventDate,
     vehiclesRequired,

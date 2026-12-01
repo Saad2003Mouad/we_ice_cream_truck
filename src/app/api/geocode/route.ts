@@ -1,6 +1,13 @@
 import { NextResponse } from "next/server";
+import { checkIpRateLimit, getClientIp } from "@/lib/otp-guard";
 
 export async function GET(request: Request) {
+  const ip = getClientIp(request);
+  const rate = checkIpRateLimit(`geocode:${ip}`, 60, 15 * 60 * 1000);
+  if (!rate.allowed) {
+    return NextResponse.json({ error: "Too many requests" }, { status: 429 });
+  }
+
   const { searchParams } = new URL(request.url);
   const action = searchParams.get("action");
 

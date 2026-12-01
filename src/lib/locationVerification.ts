@@ -1,4 +1,4 @@
-import { calcDistance, haversineDistanceMiles, geocodeAddress } from "./maps";
+import { calcDistance, routingProvider, isValidMACoordinate, geocodeAddress } from "./maps";
 
 export interface VerifiedLocation {
   street: string;
@@ -124,10 +124,17 @@ export async function verifyAndCalculateRoute(
     }
   }
 
-  // 3. Compute mileage
+  // 3. Compute actual driving mileage ($2.00/mi from mile 1, 0 free miles)
+  if (!isValidMACoordinate(pLat, pLng)) {
+    return {
+      error: "LOCATION_OUT_OF_RANGE",
+      message: "Primary event location must be within our Massachusetts service area.",
+    };
+  }
+
   let totalDist = 0;
-  const freeMiles = 10;
-  const ratePerMile = 2.25;
+  const freeMiles = 0;
+  const ratePerMile = 2.0;
 
   if (locationMode === "SINGLE_LOCATION") {
     totalDist = (await calcDistance(pLat, pLng, freeMiles, ratePerMile))
@@ -142,14 +149,20 @@ export async function verifyAndCalculateRoute(
     let lastLng = pLng;
     for (const stop of verifiedStops) {
       if (stop.latitude !== null && stop.longitude !== null) {
-        const straight = haversineDistanceMiles(
+        if (!isValidMACoordinate(stop.latitude, stop.longitude)) {
+          return {
+            error: "LOCATION_OUT_OF_RANGE",
+            message: `Stop location (${stop.city || stop.street}) is outside our service area.`,
+          };
+        }
+        const legMiles = await routingProvider.getDrivingDistanceMiles(
           lastLat,
           lastLng,
           stop.latitude,
           stop.longitude,
         );
-        const driving = Math.round(straight * 1.35 * 10) / 10;
-        totalDist += driving;
+        const driving = Math.round(Math.min(legMiles, 200) * 10) / 10;
+        totalDist = Math.round((totalDist + driving) * 10) / 10;
         lastLat = stop.latitude;
         lastLng = stop.longitude;
       }
@@ -159,14 +172,25 @@ export async function verifyAndCalculateRoute(
       .drivingMiles;
     for (const stop of verifiedStops) {
       if (stop.latitude !== null && stop.longitude !== null) {
-        totalDist += (
-          await calcDistance(
-            stop.latitude,
-            stop.longitude,
-            freeMiles,
-            ratePerMile,
-          )
-        ).drivingMiles;
+        if (!isValidMACoordinate(stop.latitude, stop.longitude)) {
+          return {
+            error: "LOCATION_OUT_OF_RANGE",
+            message: `Stop location (${stop.city || stop.street}) is outside our service area.`,
+          };
+        }
+        totalDist =
+          Math.round(
+            (totalDist +
+              (
+                await calcDistance(
+                  stop.latitude,
+                  stop.longitude,
+                  freeMiles,
+                  ratePerMile,
+                )
+              ).drivingMiles) *
+              10,
+          ) / 10;
       }
     }
   }

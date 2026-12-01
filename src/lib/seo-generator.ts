@@ -1,3 +1,5 @@
+import { BUSINESS_CONFIG } from "./config";
+
 // ─── PRNG Utilities ──────────────────────────────────────────────
 function cyrb128(str: string) {
   let h1 = 1779033703,
@@ -168,7 +170,7 @@ const FAQS = (city: string) => [
   },
   {
     q: `Do you have a minimum guest count for ${city} events?`,
-    a: `Our packages start at 50 guests, but we're happy to discuss options for smaller events in ${city}. Custom packages are available for any size.`,
+    a: `Our packages start at 30 servings ($210 Quick Scoop Van or $270 Sweet Star Truck) with flexible extra-guest options, and custom packages are available for events of 200+ guests in ${city}.`,
   },
   {
     q: `How long does the ice cream truck stay at my ${city} event?`,
@@ -198,20 +200,20 @@ const FAQS = (city: string) => [
 
 const PACKAGES_SUMMARY = (city: string) => [
   {
-    name: "Classic Birthday Package",
-    desc: `Perfect for birthday parties in ${city} — 50 guests, 60 minutes of service, unlimited smiles.`,
+    name: "Quick Scoop Van ($210) & Sweet Star Truck ($270)",
+    desc: `Perfect for birthday parties and smaller gatherings in ${city} — 30 premium servings, 40–45 minutes of service, and friendly uniformed staff.`,
   },
   {
-    name: "Corporate Package",
-    desc: `Ideal for company events and team days in ${city} — 100 guests, 90 minutes, premium setup.`,
+    name: "Classic & Signature Celebration Packages ($360–$445)",
+    desc: `Ideal for school celebrations and mid-size events in ${city} — 50 to 75 servings, 45 minutes of service, full novelty selection.`,
   },
   {
-    name: "Community Festival Package",
-    desc: `Built for large outdoor events in ${city} — 150 guests, 2 hours, full novelty menu.`,
+    name: "Elite & Platinum Celebration Packages ($745–$970)",
+    desc: `Built for large corporate events and festivals in ${city} — 150 to 200 servings, 60 to 90 minutes of premium ice cream catering.`,
   },
   {
-    name: "Custom Event Package",
-    desc: `Planning a major event in ${city} with 200+ guests? We'll build a custom quote around your needs.`,
+    name: "Custom Event Package (200+ Guests)",
+    desc: `Planning a major event in ${city}? We'll build a multi-vehicle custom quote tailored to your guest count and schedule.`,
   },
 ];
 
@@ -306,14 +308,13 @@ export function generateCitySEOData(slug: string) {
     "@graph": [
       {
         "@type": "LocalBusiness",
-        name: "WE Ice Cream Truck",
+        name: BUSINESS_CONFIG.name,
         description: `Professional ice cream truck rental service serving ${cityName}, MA and Greater Boston.`,
-        url: `https://www.bostonlegendicecreamtruck.com/cities/${slug}`,
-        telephone: "+17818247000",
-        email: "info@bostonlegendicecreamtruck.com",
-        image:
-          "https://cdn.prod.website-files.com/67dc601bc29781a5af1632a2/67e3936366827af4bed1d0d0_logo-boston-legend-ice-cream-truck.avif",
-        priceRange: "$$",
+        url: `${BUSINESS_CONFIG.domain}/cities/${slug}`,
+        telephone: BUSINESS_CONFIG.contact.phone1Formatted,
+        email: BUSINESS_CONFIG.contact.email,
+        image: `${BUSINESS_CONFIG.domain}/images/hero-cinematic.jpg`,
+        priceRange: BUSINESS_CONFIG.priceRange,
         servesCuisine: "Ice Cream",
         areaServed: {
           "@type": "City",
@@ -322,21 +323,22 @@ export function generateCitySEOData(slug: string) {
         },
         address: {
           "@type": "PostalAddress",
-          addressLocality: "Boston",
-          addressRegion: "MA",
-          postalCode: "02108",
-          addressCountry: "US",
+          streetAddress: BUSINESS_CONFIG.address.street,
+          addressLocality: BUSINESS_CONFIG.address.city,
+          addressRegion: BUSINESS_CONFIG.address.state,
+          postalCode: BUSINESS_CONFIG.address.zip,
+          addressCountry: BUSINESS_CONFIG.address.country,
         },
         geo: {
           "@type": "GeoCoordinates",
-          latitude: 42.3588,
-          longitude: -71.0638,
+          latitude: BUSINESS_CONFIG.geo.lat,
+          longitude: BUSINESS_CONFIG.geo.lng,
         },
-        openingHours: "Mo-Su 09:00-21:00",
+        openingHours: "Mo-Su 08:00-22:00",
         sameAs: [
-          "https://www.facebook.com/bostonlegendicecream",
-          "https://www.instagram.com/bostonlegendicecream",
-        ],
+          BUSINESS_CONFIG.social.facebook,
+          BUSINESS_CONFIG.social.instagram,
+        ].filter(Boolean),
       },
       {
         "@type": "FAQPage",

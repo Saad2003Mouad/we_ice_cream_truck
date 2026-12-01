@@ -3,6 +3,20 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { sendPushNotification } from "@/lib/services/pushNotify";
+import { sendOwnerRequiresApprovalEmail } from "@/lib/email";
+import { googleCalendarService } from "@/lib/google-calendar";
+import {
+  extractDateYMD,
+  getEventStartUtc,
+  isWeekendDate,
+} from "@/lib/event-time";
+import { z } from "zod";
+
+const EditBookingSchema = z.object({
+  eventDate: z.string().optional(),
+  startTime: z.string().trim().min(1).max(30).optional(),
+  notes: z.string().max(1000).optional(),
+});
 
 export async function PATCH(
   req: NextRequest,
@@ -15,22 +29,28 @@ export async function PATCH(
     }
 
     const { id } = await params;
-    const updates = await req.json();
+    const rawBody = await req.json();
+    const parsed = EditBookingSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: "Invalid update payload" },
+        { status: 400 },
+      );
+    }
 
     const booking = await prisma.booking.findUnique({
       where: { id },
-      include: { customer: true },
+      include: { customer: true, package: true },
     });
 
     if (!booking) {
       return NextResponse.json({ error: "Booking not found" }, { status: 404 });
     }
 
-    if (booking.customerId !== (session.user as any).id) {
+    if (booking.customerId !== (session.user as { id?: string }).id) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
     }
 
-    // Allow editing for PENDING, PENDING_REVIEW, CONFIRMED
     const allowedStatuses = ["PENDING", "PENDING_REVIEW", "CONFIRMED"];
     if (!allowedStatuses.includes(booking.status)) {
       return NextResponse.json(
@@ -39,11 +59,14 @@ export async function PATCH(
       );
     }
 
-    // Check 48 hour rule
+    // Check 48 hour rule using true Eastern Time event start
     const now = new Date();
-    const eventTime = new Date(booking.eventDate.getTime());
+    const currentStartUtc = getEventStartUtc(
+      booking.eventDate,
+      booking.startTime,
+    );
     const hoursUntilEvent =
-      (eventTime.getTime() - now.getTime()) / (1000 * 60 * 60);
+      (currentStartUtc.getTime() - now.getTime()) / (1000 * 60 * 60);
 
     if (hoursUntilEvent <= 48) {
       return NextResponse.json(
@@ -55,18 +78,23 @@ export async function PATCH(
       );
     }
 
-    // Allowed fields for customer edit
-    const allowedFields = ["eventDate", "startTime", "notes"];
-    const dataToUpdate: any = {};
-
-    for (const field of allowedFields) {
-      if (updates[field] !== undefined) {
-        if (field === "eventDate") {
-          dataToUpdate[field] = new Date(updates[field]);
-        } else {
-          dataToUpdate[field] = updates[field];
-        }
+    const dataToUpdate: Record<string, unknown> = {};
+    if (parsed.data.eventDate !== undefined) {
+      const dCheck = new Date(parsed.data.eventDate);
+      if (Number.isNaN(dCheck.getTime())) {
+        return NextResponse.json(
+          { error: "Invalid event date format." },
+          { status: 400 },
+        );
       }
+      const newYmd = extractDateYMD(parsed.data.eventDate);
+      dataToUpdate.eventDate = new Date(`${newYmd}T12:00:00.000Z`);
+    }
+    if (parsed.data.startTime !== undefined) {
+      dataToUpdate.startTime = parsed.data.startTime;
+    }
+    if (parsed.data.notes !== undefined) {
+      dataToUpdate.notes = parsed.data.notes;
     }
 
     if (Object.keys(dataToUpdate).length === 0) {
@@ -76,18 +104,36 @@ export async function PATCH(
       );
     }
 
-    // Recalculate price if date changed to/from weekend?
-    // Not explicitly required to calculate in backend now, but could flag for review
-    if (
-      dataToUpdate.eventDate &&
-      new Date(dataToUpdate.eventDate).getDay() !== booking.eventDate.getDay()
-    ) {
-      dataToUpdate.status = "PENDING_REVIEW"; // Re-evaluate pricing by admin
+    // Validate resulting date+time is not in the past or < 24h away
+    const targetDate =
+      (dataToUpdate.eventDate as Date | undefined) || booking.eventDate;
+    const targetTime =
+      (dataToUpdate.startTime as string | undefined) || booking.startTime;
+    const newStartUtc = getEventStartUtc(targetDate, targetTime);
+    if ((newStartUtc.getTime() - now.getTime()) / (1000 * 60 * 60) <= 24) {
+      return NextResponse.json(
+        {
+          error:
+            "Rescheduled event must be at least 24 hours in the future.",
+        },
+        { status: 400 },
+      );
+    }
+
+    // Moving date requires review if weekday <-> weekend fee or schedule changed
+    const movedWeekendStatus =
+      dataToUpdate.eventDate !== undefined &&
+      isWeekendDate(dataToUpdate.eventDate as Date) !==
+        isWeekendDate(booking.eventDate);
+
+    if (dataToUpdate.eventDate || dataToUpdate.startTime || movedWeekendStatus) {
+      dataToUpdate.status = "PENDING_REVIEW";
     }
 
     const updatedBooking = await prisma.booking.update({
       where: { id },
       data: dataToUpdate,
+      include: { customer: true, package: true },
     });
 
     await prisma.auditLog.create({
@@ -97,16 +143,36 @@ export async function PATCH(
         bookingId: id,
         action: "EDITED_BY_CUSTOMER",
         metadataJson: JSON.stringify(dataToUpdate),
-        actorId: (session.user as any).id,
+        actorId: (session.user as { id?: string }).id,
       },
     });
 
-    // Notify admins
+    // Keep Google Calendar in sync
+    try {
+      if (updatedBooking.status === "PENDING_REVIEW" && updatedBooking.googleEventId) {
+        await googleCalendarService.deleteBookingEvent(updatedBooking.googleEventId);
+        await prisma.booking.update({
+          where: { id },
+          data: { googleEventId: null },
+        });
+      } else if (updatedBooking.status === "CONFIRMED") {
+        if (updatedBooking.googleEventId) {
+          await googleCalendarService.updateBookingEvent(updatedBooking as any);
+        }
+      }
+    } catch (calErr) {
+      console.error("[Calendar] Failed during customer edit:", calErr);
+    }
+
     await sendPushNotification({
-      title: `Booking Edited by Customer`,
-      body: `${booking.customer.firstName} updated their booking #${booking.bookingNumber}.`,
+      title: "Booking Edited by Customer",
+      body: `${booking.customer.firstName} updated booking #${booking.bookingNumber}.`,
       url: `/admin/bookings/${booking.id}`,
     });
+
+    if (updatedBooking.status === "PENDING_REVIEW") {
+      await sendOwnerRequiresApprovalEmail(updatedBooking).catch(console.error);
+    }
 
     return NextResponse.json({ success: true, data: updatedBooking });
   } catch (error) {

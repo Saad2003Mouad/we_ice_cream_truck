@@ -27,6 +27,7 @@ const STATUS_COLORS: Record<string, string> = {
   PENDING_PAYMENT: "#2563EB",
   COMPLETED: "#64748B",
   CANCELLED: "#DC2626",
+  REJECTED: "#BE123C",
 };
 
 const STATUS_BG: Record<string, string> = {
@@ -35,6 +36,7 @@ const STATUS_BG: Record<string, string> = {
   PENDING_PAYMENT: "#EFF6FF",
   COMPLETED: "#F8FAFC",
   CANCELLED: "#FEF2F2",
+  REJECTED: "#FFF1F2",
 };
 
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -84,12 +86,9 @@ export default function CalendarPage() {
 
   const eventsForDay = (d: number) =>
     events.filter((e) => {
-      const ev = new Date(e.eventDate);
-      return (
-        ev.getFullYear() === year &&
-        ev.getMonth() === month &&
-        ev.getDate() === d
-      );
+      const ymd = String(e.eventDate).split("T")[0];
+      const [ey, em, ed] = ymd.split("-").map(Number);
+      return ey === year && em - 1 === month && ed === d;
     });
 
   const cells = [];

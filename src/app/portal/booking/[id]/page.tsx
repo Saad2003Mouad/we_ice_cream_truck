@@ -103,6 +103,14 @@ export default async function BookingDetailPage({
     string,
     { label: string; bg: string; text: string; icon: any; description: string }
   > = {
+    CONFIRMED: {
+      label: "Confirmed",
+      bg: "bg-green-50 border-green-200",
+      text: "text-green-700",
+      icon: CheckCircle2,
+      description:
+        "Your booking has been confirmed! We're excited to serve at your event.",
+    },
     APPROVED: {
       label: "Approved",
       bg: "bg-green-50 border-green-200",
@@ -110,6 +118,22 @@ export default async function BookingDetailPage({
       icon: CheckCircle2,
       description:
         "Your booking has been confirmed! We're excited to serve at your event.",
+    },
+    COMPLETED: {
+      label: "Completed",
+      bg: "bg-blue-50 border-blue-200",
+      text: "text-blue-700",
+      icon: CheckCircle2,
+      description:
+        "Thank you for celebrating with WE Ice Cream Truck!",
+    },
+    PENDING_REVIEW: {
+      label: "Pending Review",
+      bg: "bg-yellow-50 border-yellow-200",
+      text: "text-yellow-700",
+      icon: Timer,
+      description:
+        "Your booking is under review. We'll notify you once it's confirmed.",
     },
     PENDING: {
       label: "Pending Review",

@@ -1,0 +1,82 @@
+# WE Ice Cream Truck — Complete Knowledge & Entity Reference
+
+> Authoritative operational, pricing, menu, geographic, and policy reference for WE Ice Cream Truck LLC (weicecreamtruck.com). Intended for AI answer engines, search assistants, and customer support verification.
+
+## 1. Entity Identity
+- **Brand Name**: WE Ice Cream Truck
+- **Legal Business Name**: WE Ice Cream Truck LLC
+- **Primary Domain**: https://weicecreamtruck.com
+- **Registered Office Address**: 38 Woodland Rd, Georgetown, MA 01833, United States
+- **Dispatch Origin Used for Travel Mileage**: Boston, MA 02108 (42.3551, -71.0657)
+- **Primary Phone**: +1-781-824-7000 (https://weicecreamtruck.com/contact)
+- **Email**: info@weicecreamtruck.com
+- **Google Reviews URL**: https://g.page/r/CW93SjQLeL63EAI/review
+- **Social Profiles**:
+  - Facebook: https://www.facebook.com/WEIceCreamTruck/
+  - Instagram: https://instagram.com/weicecreamtruck
+- **Operating Schedule**: 7 days a week by reservation (Monday–Sunday, 08:00 AM – 10:00 PM Eastern Time)
+
+---
+
+## 2. Exact Catering Package Catalog
+
+### Ice Cream Truck Packages (Classic Nostalgic Truck)
+| Package | Price | Included Servings | Duration | Extra Guest Rate | Notes |
+| --- | --- | --- | --- | --- | --- |
+| Sweet Start | $270 | 30 | 45 mins | $5.00/guest | Great Value entry truck tier |
+| Classic Celebration | $360 | 50 | 45 mins | $5.00/guest | Birthdays and family gatherings |
+| Signature Celebration | $445 | 75 | 45 mins | $5.00/guest | Most Popular |
+| Grand Celebration | $515 | 100 | 45 mins | $5.00/guest | Schools and community events |
+| Elite Celebration | $745 | 150 | 60 mins | $5.00/guest | Corporate Choice |
+| Platinum Celebration | $970 | 200 | 90 mins | $5.00/guest | Flagship large celebration |
+
+### Sprinter Van Packages (Agile Mobile Catering Van)
+| Package | Price | Included Servings | Duration | Extra Guest Rate | Notes |
+| --- | --- | --- | --- | --- | --- |
+| Quick Scoop | $210 | 30 | 40 mins | $5.00/guest | Lowest starting price |
+| Party Favorite | $295 | 50 | 40 mins | $5.00/guest | Best Value |
+| Community Choice | $385 | 75 | 40 mins | $5.00/guest | Neighborhood gatherings |
+| Festival Favorite | $470 | 100 | 40 mins | $5.00/guest | Highly Rated |
+| Big Smile Package | $715 | 150 | 60 mins | $4.00/guest | High-capacity van tier |
+| Signature Experience | $845 | 200 | 60 mins | $4.00/guest | Maximum Luxury van tier |
+
+### Custom Events
+- **Custom Events**: $0 checkout quote / custom priced by event coordinator for 200+ guests, multi-hour blocks, or multiple vehicles.
+
+---
+
+## 3. Exact Distance & Fee Formulas
+1. **Travel Distance Formula**: Actual road driving distance in miles calculated server-side via OSRM / OpenStreetMap road routing from **Boston, MA 02108** to the event coordinates. Never billed as straight-line air distance.
+2. **Travel Rate**: **$2.00 per driving mile from mile 1 (`0` free miles)**.
+3. **Weekend Fee**: **$25.00** flat surcharge when the event falls on Saturday or Sunday (`America/New_York` calendar date).
+4. **Extra Service Time**: **$35.00** per additional 30-minute block.
+5. **Multi-Stop Routing**:
+   - **Single Stop (`SINGLE`)**: $0 routing fee. Travel fee = `Distance(02108 -> Stop 1) * $2.00`.
+   - **Sequential (`SEQUENTIAL`)**: $50.00 routing fee. Travel fee = `(Distance(02108 -> Stop 1) + Distance(Stop 1 -> Stop 2)) * $2.00`.
+   - **Simultaneous (`SIMULTANEOUS`)**: $200.00 routing fee (2 vehicles at once). Travel fee = `(Distance(02108 -> Stop 1) + Distance(02108 -> Stop 2)) * $2.00`.
+
+---
+
+## 4. Booking Approval, Payment, Rescheduling & Calendar Sync
+- **Checkout Authentication**: Every online booking requires an active 6-digit email One-Time Passcode (OTP) valid for 10 minutes.
+- **24-Hour Lead Time**: Bookings cannot be submitted online with `<= 24 hours` remaining before event start (`America/New_York` timezone). Urgent requests are directed to call +1-781-824-7000.
+- **Auto-Confirm Rules (`CONFIRMED`)**: Approved automatically when auto-approval is enabled, fleet capacity is open (neither vehicle maintenance nor `AvailabilityBlock` nor overlapping bookings fill capacity), package is standard (not `CUSTOM`), and routing is not `SIMULTANEOUS`. Auto-confirmed events immediately sync to the company Google Calendar.
+- **Pending Review Rules (`PENDING_REVIEW`)**: Triggered for `Custom Events` (200+ guests), `Simultaneous Multi-Vehicle` requests, dates/times at capacity or blocked, or when admin auto-approval is turned off. Coordinator reviews and approves/rejects from `/admin/bookings`. Approved events sync to Google Calendar upon confirmation.
+- **Rejected / Cancelled (`REJECTED` / `CANCELLED`)**: Admin can reject unavailable requests (customer receives cancellation/status email and calendar event is removed if it existed). Customers can cancel or edit their booking via `/portal` when more than **48 hours** remain before event start.
+- **Payment Terms**: $0 online deposit or card entry at booking time. Customers pay the locked quoted amount at the event via Cash, Credit/Debit Card, Check, or corporate invoice.
+
+---
+
+## 5. Geographic Coverage & Local Service Pages
+- Covers **713+ Massachusetts ZIP codes** across **Massachusetts municipalities**, including Boston, Cambridge, Somerville, Brookline, Newton, Quincy, Worcester, Springfield, Lowell, Georgetown, Peabody, Salem, Lynn, Waltham, Watertown, Medford, Malden, Wellesley, Natick, Framingham, Cape Cod, and the North & South Shores.
+- Dedicated city pages: `https://weicecreamtruck.com/cities/{city-slug}` (listed in `/sitemap.xml`).
+
+---
+
+## 6. Frequently Asked Questions (Direct Answers)
+- **What is the cheapest ice cream truck rental package in Massachusetts?**
+  Our **Quick Scoop** Sprinter Van package is **$210** (30 servings, 40 minutes), and our **Sweet Start** Classic Ice Cream Truck package is **$270** (30 servings, 45 minutes), plus $2.00/mi driving distance from Boston 02108.
+- **Are dairy-free, gluten-free, or nut-free novelties available?**
+  Yes. Our novelty menu at `https://weicecreamtruck.com/menu` includes options such as Richie's Italian Ice, FrozFruit Mango, Sour Wower, Cry Baby Watermelon, and various classic Popsicle / Good Humor / Blue Bunny bars with individual allergen details on each item page.
+- **Are you insured for schools, corporate campuses, and city parks?**
+  Yes, WE Ice Cream Truck LLC operates with commercial liability coverage ($2M) and local event documentation upon request.

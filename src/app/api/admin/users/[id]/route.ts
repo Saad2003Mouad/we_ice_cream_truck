@@ -2,6 +2,33 @@ export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requirePermission } from "@/lib/rbac";
+import { z } from "zod";
+
+const VALID_ROLES = [
+  "OWNER",
+  "ADMIN",
+  "DISPATCHER",
+  "DRIVER",
+  "SUPPORT",
+  "VIEWER",
+] as const;
+
+const UpdateUserSchema = z.object({
+  name: z.string().trim().min(2).max(100).optional(),
+  role: z.enum(VALID_ROLES).optional(),
+  permissions: z.array(z.string()).optional(),
+  active: z.boolean().optional(),
+});
+
+function parsePermissions(raw: string | null | undefined): string[] {
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
 
 export async function PATCH(
   req: NextRequest,
@@ -19,7 +46,7 @@ export async function PATCH(
     const { id } = await params;
 
     const targetUser = await prisma.user.findUnique({ where: { id } });
-    if (!targetUser) {
+    if (!targetUser || targetUser.deletedAt) {
       return NextResponse.json(
         { success: false, error: "User not found" },
         { status: 404 },
@@ -32,23 +59,44 @@ export async function PATCH(
       );
     }
 
-    const body = await req.json();
-    const { name, role, permissions, active } = body;
+    const rawBody = await req.json();
+    const parsed = UpdateUserSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { success: false, error: "Invalid update payload" },
+        { status: 400 },
+      );
+    }
+
+    const { name, role, permissions, active } = parsed.data;
 
     if (
-      (role === "OWNER" || targetUser.role === "OWNER") &&
+      (role === "OWNER" || role === "ADMIN" || targetUser.role === "OWNER") &&
       loggedInUser.role !== "OWNER"
     ) {
       return NextResponse.json(
-        { success: false, error: "Only an OWNER can change OWNER roles." },
+        {
+          success: false,
+          error: "Only an OWNER can assign or modify OWNER/ADMIN roles.",
+        },
         { status: 403 },
+      );
+    }
+
+    if (id === loggedInUser.id && (active === false || (role && role !== loggedInUser.role))) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "You cannot deactivate or demote your own account.",
+        },
+        { status: 400 },
       );
     }
 
     const data: Record<string, unknown> = {};
     if (name !== undefined) data.name = name;
     if (role !== undefined) data.role = role;
-    if (permissions !== undefined) data.permissions = permissions;
+    if (permissions !== undefined) data.permissions = JSON.stringify(permissions);
     if (active !== undefined) data.active = active;
 
     const updatedUser = await prisma.user.update({
@@ -61,6 +109,7 @@ export async function PATCH(
         role: true,
         permissions: true,
         active: true,
+        createdAt: true,
       },
     });
 
@@ -74,7 +123,13 @@ export async function PATCH(
       },
     });
 
-    return NextResponse.json({ success: true, data: updatedUser });
+    return NextResponse.json({
+      success: true,
+      data: {
+        ...updatedUser,
+        permissions: parsePermissions(updatedUser.permissions),
+      },
+    });
   } catch (error) {
     console.error("Failed to update user", error);
     return NextResponse.json(
@@ -105,14 +160,17 @@ export async function DELETE(
     }
 
     const target = await prisma.user.findUnique({ where: { id } });
-    if (!target)
+    if (!target || target.deletedAt)
       return NextResponse.json(
         { success: false, error: "User not found" },
         { status: 404 },
       );
-    if (target.role === "OWNER" && auth.user!.role !== "OWNER") {
+    if (
+      (target.role === "OWNER" || target.role === "ADMIN") &&
+      auth.user!.role !== "OWNER"
+    ) {
       return NextResponse.json(
-        { success: false, error: "Only OWNER can delete OWNER accounts." },
+        { success: false, error: "Only OWNER can delete OWNER or ADMIN accounts." },
         { status: 403 },
       );
     }

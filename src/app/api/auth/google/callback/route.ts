@@ -1,12 +1,15 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { getOAuth2Client } from "@/lib/google-calendar";
 import { prisma } from "@/lib/prisma";
 
-export async function GET(request: Request) {
+export async function GET(request: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session || !["ADMIN", "OWNER"].includes((session.user as any)?.role)) {
+  if (
+    !session ||
+    !["ADMIN", "OWNER"].includes((session.user as { role?: string })?.role || "")
+  ) {
     return NextResponse.redirect(
       new URL("/admin/settings?error=unauthorized", request.url),
     );
@@ -15,6 +18,17 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const code = searchParams.get("code");
   const error = searchParams.get("error");
+  const returnedState = searchParams.get("state");
+  const expectedState = request.cookies.get("gcal_oauth_state")?.value;
+
+  if (!returnedState || !expectedState || returnedState !== expectedState) {
+    return NextResponse.redirect(
+      new URL(
+        "/admin/settings?tab=integrations&error=invalid_state",
+        request.url,
+      ),
+    );
+  }
 
   if (error) {
     console.error("Google OAuth error:", error);

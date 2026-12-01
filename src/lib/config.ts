@@ -254,8 +254,8 @@ export const BUSINESS_CONFIG = {
   cuisine: ["Ice Cream", "Frozen Desserts", "Soft Serve", "Novelties"],
 
   // Price range
-  priceRange: "$$",
-  startingPrice: 190,
+  priceRange: "$210 - $970",
+  startingPrice: 210,
   currency: "USD",
 } as const;
 

@@ -19,7 +19,8 @@ export async function GET(req: Request) {
       include: {
         _count: { select: { bookings: true } },
         bookings: {
-          select: { quote: { select: { totalAmount: true } } },
+          where: { status: { notIn: ["CANCELLED", "REJECTED"] } },
+          select: { totalAmount: true, quote: { select: { totalAmount: true } } },
         },
       },
       orderBy: { createdAt: "desc" },
@@ -35,7 +36,8 @@ export async function GET(req: Request) {
       createdAt: c.createdAt,
       bookingsCount: c._count.bookings,
       totalSpent: c.bookings.reduce(
-        (sum: number, b: any) => sum + (b.quote?.totalAmount ?? 0),
+        (sum: number, b: any) =>
+          sum + (b.quote?.totalAmount ?? b.totalAmount ?? 0),
         0,
       ),
     }));

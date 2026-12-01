@@ -369,6 +369,14 @@ export default function BookingDetailPage() {
               label="Address"
               value={`${booking.address || ""}, ${booking.city || ""} ${booking.zip || ""}`}
             />
+            {Array.isArray(booking.stops) &&
+              booking.stops.map((stop: any) => (
+                <InfoRow
+                  key={stop.id}
+                  label={stop.label || `Stop ${stop.stopOrder}`}
+                  value={`${stop.street || ""}, ${stop.city || ""} ${stop.zipCode || ""}`}
+                />
+              ))}
             <InfoRow label="Package" value={booking.package?.name} />
             <InfoRow label="Vehicle" value={booking.vehicle?.code} />
             {booking.notes && <InfoRow label="Notes" value={booking.notes} />}
@@ -395,6 +403,7 @@ export default function BookingDetailPage() {
               const extraGuestsFee =
                 snap.additionalGuestsFee ?? extraGuestsCount * extraGuestPrice;
               const travelFee = snap.travelFee ?? booking.quote.travelFee ?? 0;
+              const distanceFee2 = snap.distanceFee2 ?? 0;
               const weekendFee = snap.weekendFee ?? 0;
               const additionalServiceFee =
                 snap.additionalServiceFee ??
@@ -402,7 +411,8 @@ export default function BookingDetailPage() {
                 0;
               const additionalServiceMins = snap.additionalServiceMins ?? 0;
               const extraTimeFee = snap.extraTimeFee ?? 0;
-              const additionalStopsFee = snap.additionalStopsFee ?? 0;
+              const additionalStopsFee =
+                snap.additionalStopsFee ?? snap.routingFee ?? 0;
               const additionalVehicleFee = snap.additionalVehicleSetupFee ?? 0;
               const total =
                 snap.estimatedTotal ??
@@ -444,10 +454,20 @@ export default function BookingDetailPage() {
                   )}
                   {travelFee > 0 && (
                     <InfoRow
-                      label="Travel Fee"
+                      label={distanceFee2 > 0 ? "Travel Fee (Stop 1)" : "Travel Fee"}
                       value={
                         <span className="text-amber-600">
                           +${travelFee.toFixed(2)}
+                        </span>
+                      }
+                    />
+                  )}
+                  {distanceFee2 > 0 && (
+                    <InfoRow
+                      label="Travel Fee (Stop 2)"
+                      value={
+                        <span className="text-amber-600">
+                          +${distanceFee2.toFixed(2)}
                         </span>
                       }
                     />

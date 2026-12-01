@@ -131,7 +131,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question: "How much does an ice cream truck rental cost in Boston?",
         answer:
-          "Our Boston packages start at $190 for the Lumière (Sprinter Van, up to 30 guests) and go up to $825 for The Grand (200 guests, 3 hours). Custom quotes are available for larger events. Call 781-824-7000 or request a free quote online.",
+          "Our Boston packages start at $210 for the Quick Scoop (Sprinter Van, up to 30 servings) and go up to $970 for Platinum Celebration (200 servings, 90 minutes). Custom quotes are available for larger events. Call 781-824-7000 or request a free quote online.",
       },
       {
         question: "Can you park an ice cream truck at a Boston venue or park?",
@@ -200,7 +200,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question: "How much does an ice cream truck cost in Cambridge, MA?",
         answer:
-          "Cambridge packages start at $190 for The Lumière (up to 30 guests) and scale up based on guest count and duration. Request a free quote online or call 781-824-7000.",
+          "Cambridge packages start at $210 for Quick Scoop Van (up to 30 servings) and scale up based on guest count and duration. Request a free quote online or call 781-824-7000.",
       },
       {
         question: "Do you serve all Cambridge neighborhoods?",
@@ -274,7 +274,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question: "How much does an ice cream truck cost in Worcester?",
         answer:
-          "Worcester packages start at $190 for The Lumière (up to 30 guests). Request a free quote online or call 781-824-7000 for personalized pricing.",
+          "Worcester packages start at $210 for Quick Scoop Van (up to 30 servings). Request a free quote online or call 781-824-7000 for personalized pricing.",
       },
       {
         question: "Can you serve large school events in Worcester?",
@@ -329,7 +329,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question: "How much does an ice cream truck cost in Somerville?",
         answer:
-          "Packages start at $190. Request a free quote online or call 781-824-7000.",
+          "Packages start at $210. Request a free quote online or call 781-824-7000.",
       },
       {
         question: "Can you serve Assembly Row events in Somerville?",
@@ -384,7 +384,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question: "How much does ice cream truck catering cost in Newton?",
         answer:
-          "Packages start at $190. Request a free quote online or call 781-824-7000.",
+          "Packages start at $210. Request a free quote online or call 781-824-7000.",
       },
       {
         question: "Do you serve school events in Newton?",
@@ -444,7 +444,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question: "How much does an ice cream truck cost in Quincy, MA?",
         answer:
-          "Packages start at $190. Request a free quote online or call 781-824-7000.",
+          "Packages start at $210. Request a free quote online or call 781-824-7000.",
       },
       {
         question: "How far in advance should I book for a Quincy event?",
@@ -492,7 +492,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question: "How much does ice cream truck catering cost in Brookline?",
         answer:
-          "Packages start at $190. Request a free quote online or call 781-824-7000.",
+          "Packages start at $210. Request a free quote online or call 781-824-7000.",
       },
       {
         question: "Do you serve Brookline school events?",
@@ -551,7 +551,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question: "How much does an ice cream truck cost in Salem, MA?",
         answer:
-          "Packages start at $190. Request a free quote or call 781-824-7000.",
+          "Packages start at $210. Request a free quote or call 781-824-7000.",
       },
       {
         question: "Can you serve outdoor events near Salem Common?",
@@ -598,7 +598,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question: "How much does an ice cream truck cost in Medford?",
         answer:
-          "Packages start at $190 for up to 30 guests. Get a free quote online.",
+          "Packages start at $210 for up to 30 guests. Get a free quote online.",
       },
       {
         question: "What events do you serve in Medford?",
@@ -647,7 +647,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does an ice cream truck cost in Waltham?",
-        answer: "Packages start at $190. Get a free quote online or call us.",
+        answer: "Packages start at $210. Get a free quote online or call us.",
       },
       {
         question: "How far in advance should I book in Waltham?",
@@ -685,7 +685,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question: "How much does ice cream truck catering cost in Lynn?",
         answer:
-          "Packages start at $190 for up to 30 guests. Request a free quote.",
+          "Packages start at $210 for up to 30 guests. Request a free quote.",
       },
       {
         question: "What events do you serve in Lynn?",
@@ -735,7 +735,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question: "How much does ice cream truck catering cost in Lowell?",
         answer:
-          "Packages start at $190. Travel fees may apply — request a free custom quote.",
+          "Packages start at $210. Travel fees may apply — request a free custom quote.",
       },
       {
         question: "What events do you serve in Lowell?",
@@ -807,7 +807,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question: "How much does ice cream truck catering cost in Springfield?",
         answer:
-          "Packages start at $190 plus travel fee. Request a free quote online or call 781-824-7000.",
+          "Packages start at $210 plus travel fee. Request a free quote online or call 781-824-7000.",
       },
       {
         question: "What events do you serve in Springfield?",
@@ -857,7 +857,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Framingham?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "Do you serve corporate events in Framingham?",
@@ -901,7 +901,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Brockton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Brockton?",
@@ -947,7 +947,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question: "How much does ice cream truck catering cost in Plymouth?",
         answer:
-          "Packages start at $190. Travel fees may apply — request a free custom quote.",
+          "Packages start at $210. Travel fees may apply — request a free custom quote.",
       },
       {
         question: "Can you serve outdoor events near Plymouth Harbor?",
@@ -1005,7 +1005,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question: "How much does ice cream truck catering cost in Revere?",
         answer:
-          "Packages start at $190 with no travel fee for Revere events. Request a free quote.",
+          "Packages start at $210 with no travel fee for Revere events. Request a free quote.",
       },
       {
         question: "What events do you serve in Revere?",
@@ -1045,7 +1045,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Agawam?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Agawam?",
@@ -1084,7 +1084,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Amherst?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Amherst?",
@@ -1122,7 +1122,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Barre?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Barre?",
@@ -1160,7 +1160,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Belchertown?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Belchertown?",
@@ -1199,7 +1199,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Blandford?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Blandford?",
@@ -1238,7 +1238,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Bondsville?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Bondsville?",
@@ -1277,7 +1277,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Brimfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Brimfield?",
@@ -1316,7 +1316,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Chester?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Chester?",
@@ -1357,7 +1357,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Chesterfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Chesterfield?",
@@ -1396,7 +1396,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Chicopee?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Chicopee?",
@@ -1435,7 +1435,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Cummington?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Cummington?",
@@ -1474,7 +1474,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Easthampton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Easthampton?",
@@ -1516,7 +1516,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in East Longmeadow?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in East Longmeadow?",
@@ -1555,7 +1555,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in East Otis?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in East Otis?",
@@ -1596,7 +1596,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Feeding Hills?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Feeding Hills?",
@@ -1637,7 +1637,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Gilbertville?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Gilbertville?",
@@ -1675,7 +1675,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Goshen?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Goshen?",
@@ -1713,7 +1713,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Granby?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Granby?",
@@ -1752,7 +1752,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Granville?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Granville?",
@@ -1790,7 +1790,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Hadley?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Hadley?",
@@ -1829,7 +1829,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Hampden?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Hampden?",
@@ -1868,7 +1868,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Hardwick?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Hardwick?",
@@ -1907,7 +1907,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Hatfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Hatfield?",
@@ -1946,7 +1946,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Haydenville?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Haydenville?",
@@ -1985,7 +1985,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Holyoke?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Holyoke?",
@@ -2024,7 +2024,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Huntington?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Huntington?",
@@ -2062,7 +2062,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Leeds?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Leeds?",
@@ -2100,7 +2100,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Leverett?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Leverett?",
@@ -2138,7 +2138,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Ludlow?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Ludlow?",
@@ -2176,7 +2176,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Monson?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Monson?",
@@ -2217,7 +2217,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in North Amherst?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in North Amherst?",
@@ -2256,7 +2256,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Northampton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Northampton?",
@@ -2295,7 +2295,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Florence?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Florence?",
@@ -2337,7 +2337,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in North Hatfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in North Hatfield?",
@@ -2375,7 +2375,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Oakham?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Oakham?",
@@ -2413,7 +2413,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Palmer?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Palmer?",
@@ -2452,7 +2452,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Plainfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Plainfield?",
@@ -2491,7 +2491,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Russell?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Russell?",
@@ -2530,7 +2530,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Shutesbury?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Shutesbury?",
@@ -2569,7 +2569,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Southampton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Southampton?",
@@ -2608,7 +2608,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in South Barre?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in South Barre?",
@@ -2649,7 +2649,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in South Hadley?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in South Hadley?",
@@ -2688,7 +2688,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Southwick?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Southwick?",
@@ -2727,7 +2727,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Thorndike?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Thorndike?",
@@ -2768,7 +2768,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Three Rivers?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Three Rivers?",
@@ -2806,7 +2806,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Wales?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Wales?",
@@ -2843,7 +2843,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Ware?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Ware?",
@@ -2880,7 +2880,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Warren?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Warren?",
@@ -2922,7 +2922,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in West Chesterfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in West Chesterfield?",
@@ -2961,7 +2961,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Westfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Westfield?",
@@ -3002,7 +3002,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in West Hatfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in West Hatfield?",
@@ -3044,7 +3044,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in West Springfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in West Springfield?",
@@ -3083,7 +3083,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in West Warren?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in West Warren?",
@@ -3122,7 +3122,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Whately?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Whately?",
@@ -3161,7 +3161,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Wheelwright?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Wheelwright?",
@@ -3200,7 +3200,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Wilbraham?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Wilbraham?",
@@ -3241,7 +3241,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Williamsburg?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Williamsburg?",
@@ -3280,7 +3280,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Woronoco?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Woronoco?",
@@ -3319,7 +3319,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Worthington?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Worthington?",
@@ -3358,7 +3358,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Longmeadow?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Longmeadow?",
@@ -3400,7 +3400,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Indian Orchard?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Indian Orchard?",
@@ -3439,7 +3439,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Pittsfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Pittsfield?",
@@ -3477,7 +3477,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Adams?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Adams?",
@@ -3517,7 +3517,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Ashley Falls?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Ashley Falls?",
@@ -3555,7 +3555,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Becket?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Becket?",
@@ -3594,7 +3594,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Berkshire?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Berkshire?",
@@ -3633,7 +3633,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Cheshire?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Cheshire?",
@@ -3671,7 +3671,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Dalton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Dalton?",
@@ -3710,7 +3710,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Glendale?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Glendale?",
@@ -3752,7 +3752,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Great Barrington?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Great Barrington?",
@@ -3791,7 +3791,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Hinsdale?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Hinsdale?",
@@ -3830,7 +3830,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Housatonic?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Housatonic?",
@@ -3869,7 +3869,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Lanesboro?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Lanesboro?",
@@ -3907,7 +3907,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Lee?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Lee?",
@@ -3944,7 +3944,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Lenox?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Lenox?",
@@ -3982,7 +3982,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Lenox Dale?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Lenox Dale?",
@@ -4021,7 +4021,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Middlefield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Middlefield?",
@@ -4060,7 +4060,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Mill River?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Mill River?",
@@ -4099,7 +4099,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Monterey?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Monterey?",
@@ -4138,7 +4138,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in North Adams?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in North Adams?",
@@ -4180,7 +4180,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in North Egremont?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in North Egremont?",
@@ -4218,7 +4218,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Otis?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Otis?",
@@ -4256,7 +4256,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Richmond?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Richmond?",
@@ -4295,7 +4295,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Sandisfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Sandisfield?",
@@ -4333,7 +4333,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Savoy?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Savoy?",
@@ -4371,7 +4371,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Sheffield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Sheffield?",
@@ -4413,7 +4413,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in South Egremont?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in South Egremont?",
@@ -4452,7 +4452,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Southfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Southfield?",
@@ -4491,7 +4491,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in South Lee?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in South Lee?",
@@ -4530,7 +4530,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Stockbridge?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Stockbridge?",
@@ -4569,7 +4569,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Tyringham?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Tyringham?",
@@ -4611,7 +4611,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in West Stockbridge?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in West Stockbridge?",
@@ -4652,7 +4652,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Williamstown?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Williamstown?",
@@ -4691,7 +4691,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Windsor?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Windsor?",
@@ -4730,7 +4730,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Greenfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Greenfield?",
@@ -4769,7 +4769,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Ashfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Ashfield?",
@@ -4807,7 +4807,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Athol?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Athol?",
@@ -4845,7 +4845,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Bernardston?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Bernardston?",
@@ -4884,7 +4884,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Buckland?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Buckland?",
@@ -4923,7 +4923,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Charlemont?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Charlemont?",
@@ -4962,7 +4962,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Colrain?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Colrain?",
@@ -5000,7 +5000,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Conway?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Conway?",
@@ -5039,7 +5039,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Deerfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Deerfield?",
@@ -5077,7 +5077,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Drury?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Drury?",
@@ -5114,7 +5114,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Erving?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Erving?",
@@ -5152,7 +5152,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Heath?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Heath?",
@@ -5192,7 +5192,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Lake Pleasant?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Lake Pleasant?",
@@ -5233,7 +5233,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Turners Falls?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Turners Falls?",
@@ -5274,7 +5274,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Monroe Bridge?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Monroe Bridge?",
@@ -5313,7 +5313,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Montague?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Montague?",
@@ -5352,7 +5352,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Northfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Northfield?",
@@ -5391,7 +5391,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in New Salem?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in New Salem?",
@@ -5429,7 +5429,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Orange?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Orange?",
@@ -5468,7 +5468,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Petersham?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Petersham?",
@@ -5506,7 +5506,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Rowe?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Rowe?",
@@ -5544,7 +5544,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Royalston?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Royalston?",
@@ -5584,7 +5584,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Shattuckville?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Shattuckville?",
@@ -5626,7 +5626,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Shelburne Falls?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Shelburne Falls?",
@@ -5668,7 +5668,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in South Deerfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in South Deerfield?",
@@ -5707,7 +5707,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Sunderland?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Sunderland?",
@@ -5746,7 +5746,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Warwick?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Warwick?",
@@ -5785,7 +5785,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Wendell?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Wendell?",
@@ -5826,7 +5826,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Wendell Depot?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Wendell Depot?",
@@ -5865,7 +5865,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Fitchburg?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Fitchburg?",
@@ -5904,7 +5904,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Ashburnham?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Ashburnham?",
@@ -5942,7 +5942,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Ashby?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Ashby?",
@@ -5979,7 +5979,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Ayer?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Ayer?",
@@ -6019,7 +6019,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Baldwinville?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Baldwinville?",
@@ -6061,7 +6061,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in East Templeton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in East Templeton?",
@@ -6100,7 +6100,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Gardner?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Gardner?",
@@ -6139,7 +6139,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Westminster?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Westminster?",
@@ -6177,7 +6177,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Groton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Groton?",
@@ -6216,7 +6216,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Harvard?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Harvard?",
@@ -6255,7 +6255,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Hubbardston?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Hubbardston?",
@@ -6294,7 +6294,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Leominster?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Leominster?",
@@ -6333,7 +6333,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Littleton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Littleton?",
@@ -6372,7 +6372,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Lunenburg?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Lunenburg?",
@@ -6411,7 +6411,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Pepperell?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Pepperell?",
@@ -6450,7 +6450,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Shirley?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Shirley?",
@@ -6489,7 +6489,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Still River?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Still River?",
@@ -6528,7 +6528,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Templeton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Templeton?",
@@ -6567,7 +6567,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Townsend?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Townsend?",
@@ -6606,7 +6606,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in West Groton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in West Groton?",
@@ -6647,7 +6647,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in West Townsend?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in West Townsend?",
@@ -6686,7 +6686,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Winchendon?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Winchendon?",
@@ -6728,7 +6728,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Winchendon Springs?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Winchendon Springs?",
@@ -6766,7 +6766,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Auburn?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Auburn?",
@@ -6804,7 +6804,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Berlin?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Berlin?",
@@ -6843,7 +6843,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Blackstone?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Blackstone?",
@@ -6882,7 +6882,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Boylston?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Boylston?",
@@ -6921,7 +6921,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Brookfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Brookfield?",
@@ -6960,7 +6960,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Charlton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Charlton?",
@@ -7001,7 +7001,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Charlton City?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Charlton City?",
@@ -7043,7 +7043,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Charlton Depot?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Charlton Depot?",
@@ -7082,7 +7082,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Clinton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Clinton?",
@@ -7124,7 +7124,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in East Brookfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in East Brookfield?",
@@ -7163,7 +7163,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Douglas?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Douglas?",
@@ -7205,7 +7205,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in East Princeton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in East Princeton?",
@@ -7244,7 +7244,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Fiskdale?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Fiskdale?",
@@ -7283,7 +7283,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Grafton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Grafton?",
@@ -7321,7 +7321,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Holden?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Holden?",
@@ -7360,7 +7360,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Holland?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Holland?",
@@ -7399,7 +7399,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Jefferson?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Jefferson?",
@@ -7438,7 +7438,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Lancaster?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Lancaster?",
@@ -7477,7 +7477,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Leicester?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Leicester?",
@@ -7516,7 +7516,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Linwood?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Linwood?",
@@ -7555,7 +7555,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Manchaug?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Manchaug?",
@@ -7594,7 +7594,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Millbury?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Millbury?",
@@ -7633,7 +7633,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Millville?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Millville?",
@@ -7674,7 +7674,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in New Braintree?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in New Braintree?",
@@ -7715,7 +7715,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Northborough?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Northborough?",
@@ -7754,7 +7754,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Northbridge?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Northbridge?",
@@ -7796,7 +7796,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in North Brookfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in North Brookfield?",
@@ -7837,7 +7837,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in North Grafton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in North Grafton?",
@@ -7878,7 +7878,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in North Oxford?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in North Oxford?",
@@ -7920,7 +7920,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in North Uxbridge?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in North Uxbridge?",
@@ -7958,7 +7958,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Oxford?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Oxford?",
@@ -7997,7 +7997,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Princeton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Princeton?",
@@ -8036,7 +8036,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Rochdale?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Rochdale?",
@@ -8075,7 +8075,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Rutland?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Rutland?",
@@ -8114,7 +8114,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Shrewsbury?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Shrewsbury?",
@@ -8153,7 +8153,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Southbridge?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Southbridge?",
@@ -8194,7 +8194,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in South Grafton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in South Grafton?",
@@ -8236,7 +8236,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in South Lancaster?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in South Lancaster?",
@@ -8275,7 +8275,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Spencer?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Spencer?",
@@ -8314,7 +8314,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Sterling?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Sterling?",
@@ -8353,7 +8353,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Sturbridge?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Sturbridge?",
@@ -8391,7 +8391,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Upton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Upton?",
@@ -8429,7 +8429,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Uxbridge?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Uxbridge?",
@@ -8468,7 +8468,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Webster?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Webster?",
@@ -8506,7 +8506,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Dudley?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Dudley?",
@@ -8545,7 +8545,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Westborough?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Westborough?",
@@ -8586,7 +8586,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in West Boylston?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in West Boylston?",
@@ -8628,7 +8628,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in West Brookfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in West Brookfield?",
@@ -8669,7 +8669,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in West Millbury?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in West Millbury?",
@@ -8710,7 +8710,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Whitinsville?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Whitinsville?",
@@ -8748,7 +8748,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Sutton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Sutton?",
@@ -8789,7 +8789,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Cherry Valley?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Cherry Valley?",
@@ -8827,7 +8827,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Paxton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Paxton?",
@@ -8869,7 +8869,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Village Of Nagog Woods?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Village Of Nagog Woods?",
@@ -8908,7 +8908,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Boxborough?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Boxborough?",
@@ -8946,7 +8946,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Acton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Acton?",
@@ -8984,7 +8984,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Ashland?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Ashland?",
@@ -9023,7 +9023,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Bedford?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Bedford?",
@@ -9062,7 +9062,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Hanscom Afb?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Hanscom Afb?",
@@ -9100,7 +9100,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Bolton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Bolton?",
@@ -9139,7 +9139,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Carlisle?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Carlisle?",
@@ -9178,7 +9178,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Concord?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Concord?",
@@ -9217,7 +9217,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Fayville?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Fayville?",
@@ -9256,7 +9256,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Holliston?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Holliston?",
@@ -9295,7 +9295,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Hopedale?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Hopedale?",
@@ -9334,7 +9334,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Hopkinton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Hopkinton?",
@@ -9372,7 +9372,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Hudson?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Hudson?",
@@ -9411,7 +9411,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Marlborough?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Marlborough?",
@@ -9450,7 +9450,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Maynard?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Maynard?",
@@ -9488,7 +9488,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Mendon?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Mendon?",
@@ -9527,7 +9527,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Milford?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Milford?",
@@ -9565,7 +9565,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Natick?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Natick?",
@@ -9604,7 +9604,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Sherborn?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Sherborn?",
@@ -9645,7 +9645,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Southborough?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Southborough?",
@@ -9684,7 +9684,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Lincoln?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Lincoln?",
@@ -9722,7 +9722,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Stow?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Stow?",
@@ -9760,7 +9760,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Sudbury?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Sudbury?",
@@ -9799,7 +9799,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Wayland?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Wayland?",
@@ -9838,7 +9838,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Woodville?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Woodville?",
@@ -9876,7 +9876,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Woburn?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Woburn?",
@@ -9915,7 +9915,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Burlington?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Burlington?",
@@ -9954,7 +9954,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Andover?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Andover?",
@@ -9993,7 +9993,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Billerica?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Billerica?",
@@ -10032,7 +10032,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Chelmsford?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Chelmsford?",
@@ -10070,7 +10070,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Dracut?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Dracut?",
@@ -10109,7 +10109,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Dunstable?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Dunstable?",
@@ -10148,7 +10148,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Haverhill?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Haverhill?",
@@ -10187,7 +10187,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Georgetown?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Georgetown?",
@@ -10226,7 +10226,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Groveland?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Groveland?",
@@ -10265,7 +10265,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Lawrence?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Lawrence?",
@@ -10304,7 +10304,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Methuen?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Methuen?",
@@ -10345,7 +10345,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in North Andover?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in North Andover?",
@@ -10384,7 +10384,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Merrimac?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Merrimac?",
@@ -10426,7 +10426,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in North Billerica?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in North Billerica?",
@@ -10468,7 +10468,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in North Chelmsford?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in North Chelmsford?",
@@ -10509,7 +10509,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in North Reading?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in North Reading?",
@@ -10550,7 +10550,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Nutting Lake?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Nutting Lake?",
@@ -10589,7 +10589,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Pinehurst?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Pinehurst?",
@@ -10628,7 +10628,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Reading?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Reading?",
@@ -10667,7 +10667,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Tewksbury?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Tewksbury?",
@@ -10706,7 +10706,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Tyngsboro?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Tyngsboro?",
@@ -10745,7 +10745,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Wakefield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Wakefield?",
@@ -10786,7 +10786,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in West Boxford?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in West Boxford?",
@@ -10825,7 +10825,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Westford?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Westford?",
@@ -10864,7 +10864,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Wilmington?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Wilmington?",
@@ -10903,7 +10903,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Winchester?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Winchester?",
@@ -10941,7 +10941,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Saugus?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Saugus?",
@@ -10980,7 +10980,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Swampscott?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Swampscott?",
@@ -11018,7 +11018,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Nahant?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Nahant?",
@@ -11057,7 +11057,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Amesbury?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Amesbury?",
@@ -11096,7 +11096,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Beverly?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Beverly?",
@@ -11135,7 +11135,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Boxford?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Boxford?",
@@ -11174,7 +11174,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Byfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Byfield?",
@@ -11213,7 +11213,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Danvers?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Danvers?",
@@ -11251,7 +11251,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Essex?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Essex?",
@@ -11289,7 +11289,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Gloucester?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Gloucester?",
@@ -11328,7 +11328,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Hamilton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Hamilton?",
@@ -11367,7 +11367,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Hathorne?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Hathorne?",
@@ -11406,7 +11406,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Ipswich?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Ipswich?",
@@ -11445,7 +11445,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Lynnfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Lynnfield?",
@@ -11484,7 +11484,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Manchester?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Manchester?",
@@ -11523,7 +11523,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Marblehead?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Marblehead?",
@@ -11562,7 +11562,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Middleton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Middleton?",
@@ -11601,7 +11601,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Newburyport?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Newburyport?",
@@ -11640,7 +11640,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Newbury?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Newbury?",
@@ -11679,7 +11679,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Salisbury?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Salisbury?",
@@ -11718,7 +11718,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Peabody?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Peabody?",
@@ -11760,7 +11760,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Prides Crossing?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Prides Crossing?",
@@ -11799,7 +11799,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Rockport?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Rockport?",
@@ -11837,7 +11837,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Rowley?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Rowley?",
@@ -11879,7 +11879,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in South Hamilton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in South Hamilton?",
@@ -11918,7 +11918,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Topsfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Topsfield?",
@@ -11956,7 +11956,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Wenham?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Wenham?",
@@ -11997,7 +11997,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in West Newbury?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in West Newbury?",
@@ -12035,7 +12035,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Accord?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Accord?",
@@ -12074,7 +12074,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Bellingham?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Bellingham?",
@@ -12113,7 +12113,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Brant Rock?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Brant Rock?",
@@ -12151,7 +12151,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Canton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Canton?",
@@ -12190,7 +12190,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Cohasset?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Cohasset?",
@@ -12228,7 +12228,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Dedham?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Dedham?",
@@ -12266,7 +12266,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Dover?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Dover?",
@@ -12306,7 +12306,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in East Mansfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in East Mansfield?",
@@ -12347,7 +12347,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in East Walpole?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in East Walpole?",
@@ -12386,7 +12386,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Foxboro?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Foxboro?",
@@ -12425,7 +12425,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Franklin?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Franklin?",
@@ -12464,7 +12464,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Greenbush?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Greenbush?",
@@ -12505,7 +12505,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Green Harbor?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Green Harbor?",
@@ -12544,7 +12544,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Hingham?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Hingham?",
@@ -12582,7 +12582,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Hull?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Hull?",
@@ -12620,7 +12620,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Humarock?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Humarock?",
@@ -12659,7 +12659,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Mansfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Mansfield?",
@@ -12698,7 +12698,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Marshfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Marshfield?",
@@ -12740,7 +12740,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Marshfield Hills?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Marshfield Hills?",
@@ -12779,7 +12779,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Medfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Medfield?",
@@ -12817,7 +12817,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Medway?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Medway?",
@@ -12855,7 +12855,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Millis?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Millis?",
@@ -12893,7 +12893,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Minot?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Minot?",
@@ -12931,7 +12931,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Norfolk?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Norfolk?",
@@ -12973,7 +12973,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in North Marshfield?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in North Marshfield?",
@@ -13015,7 +13015,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in North Scituate?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in North Scituate?",
@@ -13054,7 +13054,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Norwell?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Norwell?",
@@ -13093,7 +13093,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Norwood?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Norwood?",
@@ -13132,7 +13132,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Ocean Bluff?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Ocean Bluff?",
@@ -13171,7 +13171,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Scituate?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Scituate?",
@@ -13209,7 +13209,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Sharon?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Sharon?",
@@ -13250,7 +13250,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Sheldonville?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Sheldonville?",
@@ -13291,7 +13291,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in South Walpole?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in South Walpole?",
@@ -13330,7 +13330,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Stoughton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Stoughton?",
@@ -13369,7 +13369,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Walpole?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Walpole?",
@@ -13408,7 +13408,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Westwood?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Westwood?",
@@ -13447,7 +13447,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Wrentham?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Wrentham?",
@@ -13486,7 +13486,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Mattapan?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Mattapan?",
@@ -13525,7 +13525,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Charlestown?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Charlestown?",
@@ -13566,7 +13566,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Jamaica Plain?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Jamaica Plain?",
@@ -13605,7 +13605,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Roslindale?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Roslindale?",
@@ -13646,7 +13646,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in West Roxbury?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in West Roxbury?",
@@ -13685,7 +13685,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Allston?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Allston?",
@@ -13724,7 +13724,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Brighton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Brighton?",
@@ -13763,7 +13763,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Hyde Park?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Hyde Park?",
@@ -13802,7 +13802,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Readville?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Readville?",
@@ -13840,7 +13840,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Malden?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Malden?",
@@ -13879,7 +13879,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Everett?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Everett?",
@@ -13918,7 +13918,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Chelsea?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Chelsea?",
@@ -13957,7 +13957,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Winthrop?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Winthrop?",
@@ -13998,7 +13998,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in West Medford?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in West Medford?",
@@ -14037,7 +14037,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Melrose?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Melrose?",
@@ -14076,7 +14076,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Stoneham?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Stoneham?",
@@ -14115,7 +14115,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Braintree?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Braintree?",
@@ -14153,7 +14153,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Milton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Milton?",
@@ -14195,7 +14195,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Milton Village?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Milton Village?",
@@ -14234,7 +14234,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Weymouth?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Weymouth?",
@@ -14273,7 +14273,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in East Boston?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in East Boston?",
@@ -14311,7 +14311,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Avon?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Avon?",
@@ -14349,7 +14349,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Bridgewater?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Bridgewater?",
@@ -14388,7 +14388,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Bryantville?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Bryantville?",
@@ -14426,7 +14426,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Carver?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Carver?",
@@ -14465,7 +14465,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Duxbury?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Duxbury?",
@@ -14507,7 +14507,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in East Bridgewater?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in East Bridgewater?",
@@ -14545,7 +14545,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Easton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Easton?",
@@ -14584,7 +14584,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Elmwood?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Elmwood?",
@@ -14623,7 +14623,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Halifax?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Halifax?",
@@ -14662,7 +14662,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Hanover?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Hanover?",
@@ -14700,7 +14700,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Hanson?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Hanson?",
@@ -14739,7 +14739,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Holbrook?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Holbrook?",
@@ -14778,7 +14778,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Middleboro?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Middleboro?",
@@ -14817,7 +14817,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Manomet?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Manomet?",
@@ -14856,7 +14856,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Lakeville?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Lakeville?",
@@ -14895,7 +14895,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Monponsett?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Monponsett?",
@@ -14934,7 +14934,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Abington?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Abington?",
@@ -14975,7 +14975,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in North Carver?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in North Carver?",
@@ -15016,7 +15016,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in North Easton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in North Easton?",
@@ -15058,7 +15058,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in North Pembroke?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in North Pembroke?",
@@ -15097,7 +15097,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Pembroke?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Pembroke?",
@@ -15136,7 +15136,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Kingston?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Kingston?",
@@ -15177,7 +15177,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in South Carver?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in South Carver?",
@@ -15216,7 +15216,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Plympton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Plympton?",
@@ -15255,7 +15255,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Randolph?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Randolph?",
@@ -15294,7 +15294,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Rockland?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Rockland?",
@@ -15335,7 +15335,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in South Easton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in South Easton?",
@@ -15377,7 +15377,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in West Bridgewater?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in West Bridgewater?",
@@ -15419,7 +15419,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in White Horse Beach?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in White Horse Beach?",
@@ -15458,7 +15458,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Whitman?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Whitman?",
@@ -15497,7 +15497,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Lexington?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Lexington?",
@@ -15539,7 +15539,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Brookline Village?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Brookline Village?",
@@ -15580,7 +15580,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in North Waltham?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in North Waltham?",
@@ -15619,7 +15619,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in New Town?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in New Town?",
@@ -15658,7 +15658,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Babson Park?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Babson Park?",
@@ -15699,7 +15699,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Newton Center?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Newton Center?",
@@ -15738,7 +15738,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Newtonville?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Newtonville?",
@@ -15780,7 +15780,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Newton Highlands?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Newton Highlands?",
@@ -15822,7 +15822,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Newton Lower Falls?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Newton Lower Falls?",
@@ -15864,7 +15864,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Newton Upper Falls?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Newton Upper Falls?",
@@ -15903,7 +15903,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in West Newton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in West Newton?",
@@ -15942,7 +15942,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Auburndale?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Auburndale?",
@@ -15983,7 +15983,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Chestnut Hill?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Chestnut Hill?",
@@ -16021,7 +16021,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Waban?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Waban?",
@@ -16059,7 +16059,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Watertown?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Watertown?",
@@ -16098,7 +16098,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Arlington?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Arlington?",
@@ -16140,7 +16140,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Arlington Heights?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Arlington Heights?",
@@ -16179,7 +16179,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Belmont?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Belmont?",
@@ -16218,7 +16218,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Waverley?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Waverley?",
@@ -16260,7 +16260,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Wellesley Hills?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Wellesley Hills?",
@@ -16299,7 +16299,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Wellesley?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Wellesley?",
@@ -16338,7 +16338,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Needham?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Needham?",
@@ -16376,7 +16376,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Weston?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Weston?",
@@ -16418,7 +16418,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Needham Heights?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Needham Heights?",
@@ -16457,7 +16457,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Nonantum?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Nonantum?",
@@ -16498,7 +16498,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Buzzards Bay?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Buzzards Bay?",
@@ -16537,7 +16537,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Cataumet?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Cataumet?",
@@ -16576,7 +16576,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Chilmark?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Chilmark?",
@@ -16617,7 +16617,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in East Falmouth?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in East Falmouth?",
@@ -16658,7 +16658,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in East Sandwich?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in East Sandwich?",
@@ -16699,7 +16699,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in East Wareham?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in East Wareham?",
@@ -16738,7 +16738,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Edgartown?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Edgartown?",
@@ -16777,7 +16777,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Falmouth?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Falmouth?",
@@ -16816,7 +16816,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Woods Hole?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Woods Hole?",
@@ -16855,7 +16855,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Menemsha?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Menemsha?",
@@ -16897,7 +16897,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Monument Beach?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Monument Beach?",
@@ -16936,7 +16936,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Nantucket?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Nantucket?",
@@ -16978,7 +16978,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in North Falmouth?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in North Falmouth?",
@@ -17017,7 +17017,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Oak Bluffs?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Oak Bluffs?",
@@ -17055,7 +17055,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Onset?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Onset?",
@@ -17093,7 +17093,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Pocasset?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Pocasset?",
@@ -17132,7 +17132,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Sagamore?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Sagamore?",
@@ -17174,7 +17174,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Sagamore Beach?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Sagamore Beach?",
@@ -17213,7 +17213,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Sandwich?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Sandwich?",
@@ -17252,7 +17252,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Siasconset?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Siasconset?",
@@ -17293,7 +17293,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Silver Beach?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Silver Beach?",
@@ -17335,7 +17335,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Vineyard Haven?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Vineyard Haven?",
@@ -17374,7 +17374,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Wareham?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Wareham?",
@@ -17413,7 +17413,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in West Chop?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in West Chop?",
@@ -17454,7 +17454,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in West Falmouth?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in West Falmouth?",
@@ -17495,7 +17495,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in West Tisbury?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in West Tisbury?",
@@ -17536,7 +17536,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in West Wareham?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in West Wareham?",
@@ -17575,7 +17575,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Hyannis?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Hyannis?",
@@ -17614,7 +17614,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Barnstable?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Barnstable?",
@@ -17653,7 +17653,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Brewster?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Brewster?",
@@ -17692,7 +17692,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Centerville?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Centerville?",
@@ -17731,7 +17731,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Chatham?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Chatham?",
@@ -17769,7 +17769,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Cotuit?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Cotuit?",
@@ -17808,7 +17808,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Cummaquid?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Cummaquid?",
@@ -17846,7 +17846,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Dennis?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Dennis?",
@@ -17885,7 +17885,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Dennis Port?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Dennis Port?",
@@ -17924,7 +17924,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in East Dennis?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in East Dennis?",
@@ -17963,7 +17963,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Eastham?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Eastham?",
@@ -18004,7 +18004,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in East Orleans?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in East Orleans?",
@@ -18043,7 +18043,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Forestdale?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Forestdale?",
@@ -18082,7 +18082,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Harwich?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Harwich?",
@@ -18123,7 +18123,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Harwich Port?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Harwich Port?",
@@ -18164,7 +18164,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Hyannis Port?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Hyannis Port?",
@@ -18206,7 +18206,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Marstons Mills?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Marstons Mills?",
@@ -18245,7 +18245,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Mashpee?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Mashpee?",
@@ -18286,7 +18286,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in North Chatham?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in North Chatham?",
@@ -18327,7 +18327,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in North Eastham?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in North Eastham?",
@@ -18366,7 +18366,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in North Truro?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in North Truro?",
@@ -18405,7 +18405,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Orleans?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Orleans?",
@@ -18444,7 +18444,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Osterville?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Osterville?",
@@ -18485,7 +18485,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Provincetown?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Provincetown?",
@@ -18526,7 +18526,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in South Chatham?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in South Chatham?",
@@ -18567,7 +18567,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in South Dennis?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in South Dennis?",
@@ -18608,7 +18608,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in South Harwich?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in South Harwich?",
@@ -18649,7 +18649,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in South Orleans?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in South Orleans?",
@@ -18691,7 +18691,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in South Wellfleet?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in South Wellfleet?",
@@ -18733,7 +18733,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in South Yarmouth?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in South Yarmouth?",
@@ -18771,7 +18771,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Truro?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Truro?",
@@ -18809,7 +18809,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Wellfleet?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Wellfleet?",
@@ -18851,7 +18851,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in West Barnstable?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in West Barnstable?",
@@ -18892,7 +18892,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in West Chatham?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in West Chatham?",
@@ -18931,7 +18931,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in West Dennis?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in West Dennis?",
@@ -18972,7 +18972,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in West Harwich?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in West Harwich?",
@@ -19014,7 +19014,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in West Hyannisport?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in West Hyannisport?",
@@ -19055,7 +19055,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in West Yarmouth?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in West Yarmouth?",
@@ -19096,7 +19096,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Yarmouth Port?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Yarmouth Port?",
@@ -19135,7 +19135,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Assonet?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Assonet?",
@@ -19174,7 +19174,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Attleboro?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Attleboro?",
@@ -19213,7 +19213,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Chartley?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Chartley?",
@@ -19252,7 +19252,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Cuttyhunk?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Cuttyhunk?",
@@ -19291,7 +19291,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Dartmouth?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Dartmouth?",
@@ -19330,7 +19330,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Dighton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Dighton?",
@@ -19371,7 +19371,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in East Freetown?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in East Freetown?",
@@ -19412,7 +19412,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in East Taunton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in East Taunton?",
@@ -19451,7 +19451,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Fairhaven?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Fairhaven?",
@@ -19490,7 +19490,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Fall River?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Fall River?",
@@ -19529,7 +19529,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Somerset?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Somerset?",
@@ -19567,7 +19567,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Marion?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Marion?",
@@ -19608,7 +19608,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Mattapoisett?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Mattapoisett?",
@@ -19647,7 +19647,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in New Bedford?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in New Bedford?",
@@ -19686,7 +19686,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Acushnet?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Acushnet?",
@@ -19728,7 +19728,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in North Dartmouth?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in North Dartmouth?",
@@ -19770,7 +19770,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in South Dartmouth?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in South Dartmouth?",
@@ -19812,7 +19812,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in North Attleboro?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in North Attleboro?",
@@ -19851,7 +19851,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Plainville?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Plainville?",
@@ -19893,7 +19893,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Attleboro Falls?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Attleboro Falls?",
@@ -19934,7 +19934,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in North Dighton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in North Dighton?",
@@ -19972,7 +19972,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Norton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Norton?",
@@ -20011,7 +20011,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Raynham?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Raynham?",
@@ -20053,7 +20053,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Raynham Center?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Raynham Center?",
@@ -20092,7 +20092,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Rehoboth?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Rehoboth?",
@@ -20131,7 +20131,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Rochester?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Rochester?",
@@ -20170,7 +20170,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Seekonk?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Seekonk?",
@@ -20209,7 +20209,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Swansea?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Swansea?",
@@ -20248,7 +20248,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Berkley?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Berkley?",
@@ -20287,7 +20287,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Taunton?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Taunton?",
@@ -20326,7 +20326,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       },
       {
         question: "How much does ice cream truck catering cost in Westport?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Westport?",
@@ -20368,7 +20368,7 @@ export const MASSACHUSETTS_CITIES: CityData[] = [
       {
         question:
           "How much does ice cream truck catering cost in Westport Point?",
-        answer: "Packages start at $190. Request a free quote online.",
+        answer: "Packages start at $210. Request a free quote online.",
       },
       {
         question: "What events do you serve in Westport Point?",

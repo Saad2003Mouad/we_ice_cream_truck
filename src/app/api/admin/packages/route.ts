@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requirePermission } from "@/lib/rbac";
 
@@ -57,18 +58,22 @@ export async function POST(req: Request) {
         name: data.name,
         slug: slug,
         description: data.description || "",
-        serviceType: data.serviceType || "AMERICANO_TRUCK",
+        serviceType: data.serviceType || "TRUCK",
         price: parseFloat(data.price || "0"),
-        servings: parseInt(data.servings || "0"),
+        servings: parseInt(data.servings || "0", 10),
+        durationMins: parseInt(data.durationMins || "45", 10),
+        extraGuestPrice: parseFloat(data.extraGuestPrice || "5"),
         extraPiecePrice: parseFloat(data.extraPiecePrice || "0"),
-        features: JSON.stringify(data.features || []),
-        imageUrl:
-          data.image ||
-          "https://cdn.prod.website-files.com/67dc601bc29781a5af1632a2/67dc601bc29781a5af163351_image-01-products-boston-legend-ice-cream-truck.webp",
+        features: JSON.stringify(Array.isArray(data.features) ? data.features : []),
+        imageUrl: data.image || data.imageUrl || "/images/classic-truck.jpg",
         isActive: data.isActive !== false,
         sortOrder: data.sortOrder,
       },
     });
+
+    revalidatePath("/");
+    revalidatePath("/packages");
+    revalidatePath("/book");
 
     return NextResponse.json({ success: true, data: newPkg });
   } catch (error: any) {

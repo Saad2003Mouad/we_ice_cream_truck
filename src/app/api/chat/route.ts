@@ -5,31 +5,50 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 import zipcodes from "zipcodes";
 import {
-  sendBookingApprovedEmail,
-  sendBookingPendingEmail,
+  sendBookingConfirmedEmail,
   sendBookingPendingReviewEmail,
+  sendCustomQuoteEmail,
   sendOwnerNewBookingEmail,
   sendOwnerRequiresApprovalEmail,
 } from "@/lib/email";
-import { routingProvider, BASE_LOCATION } from "@/lib/maps";
+import { routingProvider, BASE_LOCATION, isValidMACoordinate } from "@/lib/maps";
 import { googleCalendarService } from "@/lib/google-calendar";
+import { getSettings } from "@/lib/settings";
+import { checkIpRateLimit, getClientIp } from "@/lib/otp-guard";
+import {
+  extractDateYMD,
+  getEventStartUtc,
+  isWeekendDate,
+} from "@/lib/event-time";
+import { checkAvailability } from "@/lib/availability";
+import { z } from "zod";
 
-async function calculateDistance(zip: string): Promise<number> {
-  const lookup = zipcodes.lookup(zip);
-  if (!lookup) throw new Error("Invalid ZIP code");
+const ChatBookingArgsSchema = z.object({
+  name: z.string().trim().min(2).max(100),
+  email: z.string().trim().email().optional(),
+  phone: z.string().trim().min(7).max(25),
+  eventDate: z.string().trim().min(8).max(30),
+  startTime: z.string().trim().min(1).max(20),
+  eventType: z.string().trim().min(1).max(80),
+  packageId: z.string().trim().min(1).max(100),
+  address: z.string().trim().min(2).max(200),
+  city: z.string().trim().min(1).max(100),
+  zip: z.string().trim().regex(/^\d{5}$/, "Valid 5-digit ZIP code required"),
+  guests: z.coerce.number().int().min(1).max(5000),
+});
 
-  try {
-    const distanceMiles = await routingProvider.getDrivingDistanceMiles(
-      BASE_LOCATION.lat,
-      BASE_LOCATION.lng,
-      lookup.latitude,
-      lookup.longitude,
-    );
-    return Math.round(distanceMiles * 10) / 10;
-  } catch (e) {
-    console.warn("Routing fallback", e);
-    return Math.round(zipcodes.distance("02108", zip) * 10) / 10;
+async function calculateDrivingDistanceMiles(zip: string): Promise<number> {
+  const lookup = zipcodes.lookup(zip.trim());
+  if (!lookup || !isValidMACoordinate(lookup.latitude, lookup.longitude)) {
+    throw new Error("Invalid or out-of-range ZIP code");
   }
+  const distanceMiles = await routingProvider.getDrivingDistanceMiles(
+    BASE_LOCATION.lat,
+    BASE_LOCATION.lng,
+    lookup.latitude,
+    lookup.longitude,
+  );
+  return Math.round(Math.min(distanceMiles, 200) * 10) / 10;
 }
 
 const DISTANCE_TOOL = {
@@ -37,13 +56,13 @@ const DISTANCE_TOOL = {
   function: {
     name: "calculateDistance",
     description:
-      "Calculate the exact driving distance in miles from our garage to the event ZIP code. Use this to determine travel fees.",
+      "Calculate the actual road driving distance in miles from our Boston dispatch center (ZIP 02108) to the event ZIP code and compute the travel fee ($2.00/mile from mile 1, 0 free miles).",
     parameters: {
       type: "object",
       properties: {
         zip: {
           type: "string",
-          description: "The 5-digit ZIP code of the event",
+          description: "The 5-digit Massachusetts ZIP code of the event",
         },
       },
       required: ["zip"],
@@ -56,7 +75,7 @@ const BOOKING_TOOL = {
   function: {
     name: "createBookingRequest",
     description:
-      "Create a new booking request when the customer has provided all required details AND they are logged in.",
+      "Prepare a booking summary for customer confirmation when ALL required details have been explicitly provided AND the customer is logged in.",
     parameters: {
       type: "object",
       properties: {
@@ -65,17 +84,17 @@ const BOOKING_TOOL = {
         phone: { type: "string", description: "Customer's phone number" },
         eventDate: {
           type: "string",
-          description: "Event date in YYYY-MM-DD format",
+          description: "Future event date in YYYY-MM-DD format",
         },
         startTime: {
           type: "string",
           description: "Event start time in 24-hour format, e.g. '14:00'",
         },
         eventType: { type: "string", description: "Type of event" },
-        packageId: { type: "string", description: "Package ID from the list" },
+        packageId: { type: "string", description: "Package slug from the list" },
         address: { type: "string", description: "Event street address" },
         city: { type: "string", description: "Event city" },
-        zip: { type: "string", description: "Event ZIP code" },
+        zip: { type: "string", description: "5-digit event ZIP code" },
         guests: { type: "number", description: "Estimated number of guests" },
       },
       required: [
@@ -95,169 +114,252 @@ const BOOKING_TOOL = {
   },
 };
 
+function getConfiguredProviders(): { url: string; key: string; model: string }[] {
+  const list: { url: string; key: string; model: string }[] = [];
+  if (process.env.GROQ_API_KEY) {
+    list.push({
+      url: "https://api.groq.com/openai/v1/chat/completions",
+      key: process.env.GROQ_API_KEY,
+      model: "openai/gpt-oss-120b",
+    });
+  }
+  if (process.env.OPENROUTER_API_KEY) {
+    list.push({
+      url: "https://openrouter.ai/api/v1/chat/completions",
+      key: process.env.OPENROUTER_API_KEY,
+      model: "openai/gpt-4o-mini",
+    });
+  }
+  const geminiKey =
+    process.env.GOOGLE_GENERATIVE_AI_API_KEY || process.env.GOOGLE_AI_KEY;
+  if (geminiKey) {
+    list.push({
+      url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      key: geminiKey,
+      model: "gemini-3-flash-preview",
+    });
+  }
+  if (process.env.OPENAI_API_KEY) {
+    list.push({
+      url: "https://api.openai.com/v1/chat/completions",
+      key: process.env.OPENAI_API_KEY,
+      model: "gpt-4o-mini",
+    });
+  }
+  return list;
+}
+
+async function callChatCompletion(
+  providers: { url: string; key: string; model: string }[],
+  body: Record<string, unknown>,
+): Promise<Response | null> {
+  for (const p of providers) {
+    try {
+      const res = await fetch(p.url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${p.key}`,
+        },
+        body: JSON.stringify({ ...body, model: p.model }),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (res.ok) return res;
+      console.warn(`[Chat AI] Provider ${p.model} failed: HTTP ${res.status}`);
+    } catch (e) {
+      console.warn(`[Chat AI] Provider ${p.model} error:`, e);
+    }
+  }
+  return null;
+}
+
 async function handleBookingTool(
-  args: any,
+  rawArgs: unknown,
   sessionEmail: string,
-): Promise<{ success: boolean; bookingNumber?: string; error?: string }> {
+): Promise<{
+  success: boolean;
+  bookingNumber?: string;
+  status?: string;
+  error?: string;
+}> {
   try {
-    const [firstName, ...lastNames] = args.name.split(" ");
-    const lastName = lastNames.join(" ") || "Unknown";
+    const parsed = ChatBookingArgsSchema.safeParse(rawArgs);
+    if (!parsed.success) {
+      return {
+        success: false,
+        error:
+          parsed.error.issues[0]?.message ||
+          "Please check your event details and try again.",
+      };
+    }
 
-    // Enforce matching email with session or at least valid formatting. Actually we just use sessionEmail to ensure security.
-    const emailToUse = sessionEmail || args.email.toLowerCase();
+    const args = parsed.data;
+    const rawDate = new Date(args.eventDate);
+    if (Number.isNaN(rawDate.getTime())) {
+      return {
+        success: false,
+        error: "Please provide a valid future date (YYYY-MM-DD).",
+      };
+    }
 
-    // Find or create customer
+    const ymd = extractDateYMD(args.eventDate);
+    const eventDateObj = new Date(`${ymd}T12:00:00.000Z`);
+    const eventStartUtc = getEventStartUtc(ymd, args.startTime);
+    const hoursUntilEvent =
+      (eventStartUtc.getTime() - Date.now()) / (1000 * 60 * 60);
+
+    if (hoursUntilEvent <= 24) {
+      return {
+        success: false,
+        error:
+          "Bookings cannot be placed online within 24 hours of the event start time. Please call 781-824-7000.",
+      };
+    }
+
+    const pkg = await prisma.package.findFirst({
+      where: {
+        OR: [{ id: args.packageId }, { slug: args.packageId }],
+        deletedAt: null,
+        isActive: true,
+      },
+    });
+    if (!pkg) {
+      return {
+        success: false,
+        error: "Selected package was not found. Please pick an active package.",
+      };
+    }
+
+    const settings = await getSettings();
+    const ratePerMile = parseFloat(settings.travelFeePerMile || "2.00") || 2.0;
+
+    let distanceMiles = 0;
+    try {
+      distanceMiles = await calculateDrivingDistanceMiles(args.zip);
+    } catch {
+      return {
+        success: false,
+        error: "Please enter a valid 5-digit Massachusetts ZIP code.",
+      };
+    }
+
+    const travelFee = Math.round(distanceMiles * ratePerMile * 100) / 100;
+    const isCustom = pkg.serviceType === "CUSTOM";
+    const basePrice = pkg.price;
+    const pkgServings = pkg.servings;
+    const extraGuestPrice = pkg.extraGuestPrice ?? 5;
+    const extraGuests = Math.max(0, args.guests - pkgServings);
+    const extraGuestsFee = extraGuests * extraGuestPrice;
+    const weekendFee = isWeekendDate(ymd) ? 25 : 0;
+    const totalAmount = isCustom
+      ? 0
+      : Math.round((basePrice + travelFee + extraGuestsFee + weekendFee) * 100) /
+        100;
+
+    const availability = await checkAvailability(
+      ymd,
+      args.startTime,
+      pkg.durationMins || 45,
+      pkg.serviceType,
+    );
+
+    if (availability.blocked) {
+      return {
+        success: false,
+        error:
+          "That time slot is currently blocked/unavailable. Please select another time or call 781-824-7000.",
+      };
+    }
+
+    let bookingStatus = "CONFIRMED";
+    let pendingReason = "";
+    if (isCustom) {
+      bookingStatus = "PENDING_REVIEW";
+      pendingReason = "Custom event package requires coordinator quote.";
+    } else if (settings.bookingAutoApprove === "false") {
+      bookingStatus = "PENDING_REVIEW";
+      pendingReason = "Manual team approval is enabled.";
+    } else if (!availability.available) {
+      bookingStatus = "PENDING_REVIEW";
+      pendingReason =
+        "Vehicle availability for that time slot requires dispatcher confirmation.";
+    } else if (totalAmount <= 500 && distanceMiles > 30) {
+      bookingStatus = "PENDING_REVIEW";
+      pendingReason = `Distance (${distanceMiles.toFixed(1)} mi) exceeds 30 miles for orders under $500.`;
+    } else if (hoursUntilEvent <= 48) {
+      bookingStatus = "PENDING_REVIEW";
+      pendingReason = "Short-notice booking (24–48h) requires quick confirmation.";
+    }
+
+    const [firstName, ...lastNames] = args.name.split(/\s+/);
+    const lastName = lastNames.join(" ") || "Guest";
+    const emailToUse = sessionEmail.trim().toLowerCase();
+
     let customer = await prisma.customer.findFirst({
       where: { email: emailToUse },
     });
-
     if (!customer) {
       customer = await prisma.customer.create({
         data: {
           firstName,
           lastName,
           email: emailToUse,
-          phone: args.phone || "",
-          address: args.address || "",
-          city: args.city || "",
-          zip: args.zip || "",
+          phone: args.phone,
+          address: args.address,
+          city: args.city,
+          zip: args.zip,
         },
       });
     }
 
     const bookingNumber = `BK-${Math.floor(100000 + Math.random() * 900000)}`;
 
-    // Check if packageId exists in DB
-    let resolvedPackageId: string | null = null;
-    let resolvedPackage: any = null;
-    if (args.packageId && args.packageId !== "custom-event-package") {
-      const pkg = await prisma.package.findFirst({
-        where: { OR: [{ id: args.packageId }, { slug: args.packageId }] },
-      });
-      if (pkg) {
-        resolvedPackageId = pkg.id;
-        resolvedPackage = pkg;
-      }
-    }
-
-    // Safely parse date and guests
-    const dateStr = args.eventDate.includes("T")
-      ? args.eventDate
-      : `${args.eventDate}T00:00:00.000Z`;
-    let parsedDate = new Date(dateStr);
-    if (isNaN(parsedDate.getTime())) {
-      // Fallback: If AI provided something unparseable, just use tomorrow
-      const tomorrow = new Date();
-      tomorrow.setDate(tomorrow.getDate() + 1);
-      parsedDate = tomorrow;
-    }
-
-    let parsedGuests = parseInt(args.guests);
-    if (isNaN(parsedGuests)) parsedGuests = 50;
-
-    // ─── Calculate distance and pricing ───
-    let distanceMiles = 0;
-    let travelFee = 0;
-    const FREE_MILES = 10;
-    const PER_MILE_RATE = 2.5;
-
-    if (args.zip) {
-      try {
-        distanceMiles = await calculateDistance(args.zip);
-        const billableMiles = Math.max(0, distanceMiles - FREE_MILES);
-        travelFee = Math.round(billableMiles * PER_MILE_RATE * 100) / 100;
-      } catch (e) {
-        console.warn("Distance calculation failed for AI booking:", e);
-      }
-    }
-
-    // Calculate base price from package
-    const basePrice = resolvedPackage?.price || 0;
-    const pkgServings = resolvedPackage?.servings || 50;
-    const extraGuestPrice =
-      resolvedPackage?.extraGuestPrice || resolvedPackage?.extraPiecePrice || 5;
-    const extraGuests = Math.max(0, parsedGuests - pkgServings);
-    const extraGuestsFee = extraGuests * extraGuestPrice;
-
-    // Weekend surcharge
-    const dayOfWeek = parsedDate.getDay();
-    const weekendFee = dayOfWeek === 0 || dayOfWeek === 6 ? 25 : 0;
-
-    // Additional stops
-    const additionalStopsCount = 0;
-    const additionalStopsFee = 0;
-
-    const totalAmount =
-      basePrice + travelFee + extraGuestsFee + weekendFee + additionalStopsFee;
-
-    // ─── AI Auto-Approval Logic ───
-    // APPROVE unless totalAmount < $500 AND distance > 30 miles → then PENDING for human review
-    let bookingStatus = "CONFIRMED";
-    let pendingReason = "";
-    const isWithin24Hours =
-      parsedDate.getTime() - new Date().getTime() <= 24 * 60 * 60 * 1000;
-
-    if ((totalAmount < 500 && distanceMiles > 30) || isWithin24Hours) {
-      bookingStatus = "PENDING_REVIEW";
-      pendingReason = isWithin24Hours
-        ? "Booking is within 24 hours and requires manual review."
-        : `Low value booking ($${totalAmount.toFixed(2)}) with long distance (${distanceMiles.toFixed(1)} miles). Requires manual review.`;
-    }
-
     const booking = await prisma.booking.create({
       data: {
         bookingNumber,
         customerId: customer.id,
-        packageId: resolvedPackageId,
+        packageId: pkg.id,
         status: bookingStatus,
-        eventDate: parsedDate,
-        startTime: args.startTime || "12:00",
-        durationMins: resolvedPackage?.durationMins || 60,
-        address: args.address || "",
-        city: args.city || "",
-        zip: args.zip || "",
-        guests: parsedGuests,
-        eventType: args.eventType || "Event",
+        eventDate: eventDateObj,
+        startTime: args.startTime,
+        durationMins: pkg.durationMins || 45,
+        address: args.address,
+        city: args.city,
+        zip: args.zip,
+        guests: args.guests,
+        eventType: args.eventType,
         notes: "Booked via AI Chat Assistant",
         totalAmount,
-        additionalStops: additionalStopsCount,
-        additionalStopsFee,
+        additionalStops: 0,
+        additionalStopsFee: 0,
       },
     });
 
-    // Create quote record for pricing snapshot
-    if (totalAmount > 0) {
-      try {
-        await prisma.quote.create({
-          data: {
-            bookingId: booking.id,
-            basePrice,
-            distanceMiles,
-            travelFee,
-            overtimeFee: 0,
-            totalAmount,
-            snapshotJson: JSON.stringify({
-              packagePrice: basePrice,
-              distanceMiles,
-              billableMiles: Math.max(0, distanceMiles - FREE_MILES),
-              travelFee,
-              includedGuests: pkgServings,
-              additionalGuests: extraGuests,
-              extraGuestPrice,
-              additionalGuestsFee: extraGuestsFee,
-              weekendFee,
-              additionalStopsCount,
-              additionalStopsFee,
-              estimatedTotal: totalAmount,
-            }),
-          },
-        });
-      } catch (e) {
-        console.warn("Failed to create quote record:", e);
-      }
-    }
+    await prisma.quote.create({
+      data: {
+        bookingId: booking.id,
+        basePrice,
+        distanceMiles,
+        travelFee,
+        overtimeFee: 0,
+        totalAmount,
+        snapshotJson: JSON.stringify({
+          packageId: pkg.id,
+          packageName: pkg.name,
+          packagePrice: basePrice,
+          distanceMiles,
+          travelFee,
+          includedGuests: pkgServings,
+          includedServiceMins: pkg.durationMins,
+          additionalGuests: extraGuests,
+          extraGuestPrice,
+          additionalGuestsFee: extraGuestsFee,
+          weekendFee,
+          estimatedTotal: totalAmount,
+        }),
+      },
+    });
 
-    // ─── Send Emails ───
     const fullBooking = await prisma.booking.findUnique({
       where: { id: booking.id },
       include: {
@@ -268,16 +370,21 @@ async function handleBookingTool(
       },
     });
 
-    // Send to Customer
-    if (bookingStatus === "CONFIRMED") {
-      await sendBookingApprovedEmail(
+    if (isCustom) {
+      await sendCustomQuoteEmail(
         emailToUse,
         firstName,
         bookingNumber,
-        "", // paymentUrl not applicable
-        totalAmount.toFixed(2),
         booking.id,
-      ).catch((e) => console.error("Failed to send approved email:", e));
+      ).catch(console.error);
+    } else if (bookingStatus === "CONFIRMED") {
+      await sendBookingConfirmedEmail(
+        emailToUse,
+        firstName,
+        bookingNumber,
+        { packageName: pkg.name, totalAmount },
+        booking.id,
+      ).catch(console.error);
     } else {
       await sendBookingPendingReviewEmail(
         emailToUse,
@@ -285,61 +392,82 @@ async function handleBookingTool(
         bookingNumber,
         pendingReason,
         booking.id,
-      ).catch((e) => console.error("Failed to send pending review email:", e));
+      ).catch(console.error);
     }
 
-    // --- Google Calendar Sync for Auto-Approved AI Bookings ---
-    if (bookingStatus === "CONFIRMED") {
+    if (bookingStatus === "CONFIRMED" && fullBooking) {
       try {
-        console.log(
-          `[Google Calendar] Creating event for auto-confirmed AI booking ${bookingNumber}`,
-        );
-        // We pass the fullBooking object which has customer and package relations
-        if (fullBooking) {
-          await googleCalendarService.createBookingEvent(fullBooking as any);
-        }
+        await googleCalendarService.createBookingEvent(fullBooking as any);
       } catch (gcalErr) {
         console.error("[Google Calendar Sync Error in AI Chat]:", gcalErr);
       }
     }
 
-    // Send to Owner
     if (fullBooking) {
       if (bookingStatus === "PENDING_REVIEW") {
-        await sendOwnerRequiresApprovalEmail(fullBooking).catch((e) =>
-          console.error("Failed to send owner approval email:", e),
-        );
+        await sendOwnerRequiresApprovalEmail(fullBooking).catch(console.error);
       } else {
-        await sendOwnerNewBookingEmail(fullBooking).catch((e) =>
-          console.error("Failed to send owner notification:", e),
-        );
+        await sendOwnerNewBookingEmail(fullBooking).catch(console.error);
       }
     }
 
-    return { success: true, bookingNumber };
-  } catch (error: any) {
+    return { success: true, bookingNumber, status: bookingStatus };
+  } catch (error) {
     console.error("AI Booking Error:", error);
-    return { success: false, error: error.message };
+    return { success: false, error: "Failed to complete booking." };
   }
 }
 
 export async function POST(req: NextRequest) {
   try {
-    const { messages } = await req.json();
+    const ip = getClientIp(req);
+    const rate = checkIpRateLimit(`chat:${ip}`, 30, 15 * 60 * 1000);
+    if (!rate.allowed) {
+      return Response.json(
+        { text: "You're sending messages a bit too quickly. Please wait a moment." },
+        { status: 429 },
+      );
+    }
+
+    const body = await req.json();
+    const rawMessages = Array.isArray(body?.messages) ? body.messages : [];
+    const safeMessages = rawMessages
+      .slice(-20)
+      .filter(
+        (m: unknown): m is { role: "user" | "assistant"; content: string } =>
+          typeof m === "object" &&
+          m !== null &&
+          ((m as { role?: unknown }).role === "user" ||
+            (m as { role?: unknown }).role === "assistant") &&
+          typeof (m as { content?: unknown }).content === "string",
+      )
+      .map((m: { role: "user" | "assistant"; content: string }) => ({
+        role: m.role,
+        content: m.content.slice(0, 2000),
+      }));
+
+    if (safeMessages.length === 0) {
+      return Response.json({ text: "Hi there! How can I help with your ice cream truck event?" });
+    }
+
     const session = await getServerSession(authOptions);
+    const settings = await getSettings();
+    const ratePerMile = parseFloat(settings.travelFeePerMile || "2.00") || 2.0;
 
     let userState =
       "User Status: LOGGED OUT. The user is currently browsing as a guest.";
-    if (session && session.user && session.user.email) {
-      userState = `User Status: LOGGED IN. User Name: ${session.user.name}, Email: ${session.user.email}, Role: ${(session.user as any).role}.`;
+    if (session?.user?.email) {
+      const role = (session.user as { role?: string }).role || "CUSTOMER";
+      userState = `User Status: LOGGED IN. User Name: ${session.user.name}, Email: ${session.user.email}, Role: ${role}.`;
 
       try {
         const customerRecord = await prisma.customer.findFirst({
-          where: { email: session.user.email.toLowerCase() },
+          where: { email: session.user.email.toLowerCase(), deletedAt: null },
           include: {
             bookings: {
               include: { package: true },
               orderBy: { eventDate: "desc" },
+              take: 5,
             },
           },
         });
@@ -351,10 +479,9 @@ export async function POST(req: NextRequest) {
                 `- ${b.eventDate.toISOString().split("T")[0]}: ${b.package?.name || "Custom Package"} (${b.status})`,
             )
             .join("\n");
-
-          userState += `\n\nCustomer History:\nThis is a returning customer with ${customerRecord.bookings.length} past/upcoming bookings:\n${pastBookings}\nYou can warmly welcome them back and gently reference their past events if appropriate (e.g. "Welcome back! I see you booked the Silver Package last time...").`;
+          userState += `\n\nCustomer History:\nReturning customer (${customerRecord.bookings.length} recent bookings):\n${pastBookings}`;
         } else {
-          userState += `\n\nCustomer History:\nThis is a new customer with no past bookings.`;
+          userState += `\n\nCustomer History:\nNew customer with no prior bookings.`;
         }
       } catch (e) {
         console.error("Failed to fetch customer history for AI chat:", e);
@@ -362,129 +489,82 @@ export async function POST(req: NextRequest) {
     }
 
     const activePackages = await prisma.package.findMany({
-      where: { isActive: true },
+      where: { isActive: true, deletedAt: null },
       orderBy: { sortOrder: "asc" },
     });
 
     const packagesList = activePackages
       .map(
         (pkg, index) =>
-          `${index + 1}. **${pkg.name}** (ID: ${pkg.slug || pkg.id}) — $${pkg.price}. Up to ${pkg.servings} guests, ${pkg.durationMins} min service. ${pkg.description || ""}`,
+          `${index + 1}. **${pkg.name}** (Slug: ${pkg.slug}, Type: ${pkg.serviceType}) — ${pkg.price > 0 ? `$${pkg.price}` : "Custom Quote"}. Up to ${pkg.servings} guests, ${pkg.durationMins > 0 ? `${pkg.durationMins} min service` : "Custom duration"}. Extra guests: $${pkg.extraGuestPrice}/guest.`,
       )
       .join("\n");
 
-    const SYSTEM_PROMPT = `You are the WE Ice Cream Truck AI Concierge — a helpful, warm, and professional assistant for ${BUSINESS_CONFIG.name}.
-
-Your role is to help customers learn about our services, packages, and pricing, and to guide them toward booking an ice cream truck.
+    const SYSTEM_PROMPT = `You are the ${settings.aiAssistantName || "WE Ice Cream Truck AI Concierge"} for ${BUSINESS_CONFIG.name}.
+Today's Eastern Time: ${new Date().toLocaleString("en-US", { timeZone: "America/New_York" })}.
 
 ${userState}
 
 ## About Us
 - Company: ${BUSINESS_CONFIG.name}
 - Tagline: "${BUSINESS_CONFIG.tagline}"
-- Location: ${BUSINESS_CONFIG.address.display}
-- Contact: ${BUSINESS_CONFIG.contact.phone1}
+- Office HQ: ${settings.companyAddress || BUSINESS_CONFIG.address.display}
+- Dispatch Center: Boston, MA (ZIP 02108)
+- Service Area: All across Massachusetts
+- Phone: ${settings.companyPhone || BUSINESS_CONFIG.contact.phone1}
+- Website Links: Book online at [/book](/book), Packages at [/packages](/packages), Menu at [/menu](/menu), Customer Portal at [/portal](/portal)
 
-## Our Packages (use these exact IDs when booking)
+## Live Packages (use these exact prices & slugs)
 ${packagesList}
 
-## Complex Pricing Rules
-- **Base Price**: From the package selected above.
-- **Multiple Stops / Routine**: Sequential stops add $50 fee per extra stop. Simultaneous operations at multiple locations add $200.
-- **Multiple Trucks**: If they request multiple vehicles (e.g. 2 trucks) or have >150 guests requiring multiple vehicles, add a $200 setup/dispatch fee per extra vehicle.
-- **Travel Fee**: $2.00 per mile based on actual driving distance from our Boston dispatch location (ZIP 02108). There are no free miles — the fee applies from mile 1. You MUST use the calculateDistance tool to get the exact distance using their ZIP code.
-- **Weekend Surcharge**: Events on Saturday or Sunday add $25.
-- **Extra Service Time**: $35 per additional 30-minute block beyond the included time.
-- **Extra Guests**: Each extra guest beyond the package limit is $5.
+## Official Pricing & Booking Rules
+- **Travel Fee**: $${ratePerMile.toFixed(2)} per mile based on ACTUAL ROAD DRIVING DISTANCE from our Boston dispatch (ZIP 02108). **There are NO free miles — the fee applies from mile 1.** Always call \`calculateDistance\` with their 5-digit ZIP code.
+- **Multi-Stop / Multi-Truck**: Sequential extra stop adds $50 routing fee. Simultaneous multi-location or extra vehicle setup adds $200 dispatch/setup fee.
+- **Weekend Surcharge**: Saturday & Sunday events add $25.
+- **Extra Service Time**: $35 per additional 30-minute block.
+- **Extra Guests**: $5 per additional guest ($4 on Big Smile Package & Signature Experience).
+- **Advance Notice & Approval**:
+  * Online bookings MUST be at least 24 hours ahead (under 24h are rejected; ask them to call 781-824-7000).
+  * Standard bookings >48h ahead are automatically **CONFIRMED** and added to our calendar immediately, EXCEPT if: 24–48h ahead, driving distance > 30 miles AND total <= $500, Custom Events package, or schedule overlap — which go to **PENDING_REVIEW**.
+  * Edits/cancellations via Customer Portal (/portal) require at least 48 hours notice. Payment is collected on-site (no online card payments).
 
-## Booking via Chat - CRITICAL RULES
-1. If the User Status is LOGGED OUT: You CANNOT book for them. If the user claims they are logged in or just created an account, but the User Status above still says LOGGED OUT, politely inform them that the system still sees them as a guest and they must click the "Sign In" button on the website. Do NOT call the createBookingRequest tool if they are logged out under any circumstances.
-2. NEVER call createBookingRequest unless the customer has EXPLICITLY provided ALL of the following in this conversation:
-   - Their real full name (NOT "John Doe" or any placeholder)
-   - Their real phone number
-   - A future event date (NOT a past date, NOT a placeholder like 2024-01-01)
-   - A specific start time
-   - Their event type
-   - Which package they want (from the list above)
-   - Their real event address, city, and ZIP code
-   - Estimated number of guests
-3. Do NOT assume, guess, or fill in any details. If any detail is missing, ASK for it first.
-4. Do NOT call createBookingRequest in response to greetings like "hello", "hi", "هلا", "مرحبا" or any message that does not contain booking details.
-5. Only after collecting ALL details from the user: summarize them, ask for confirmation, and THEN call the tool.
+## Booking via Chat - STRICT RULES
+1. If User Status is LOGGED OUT: you CANNOT submit a booking directly via chat — invite them to Sign In (/login) or book directly online at [/book](/book) with email OTP verification.
+2. NEVER call \`createBookingRequest\` until the customer explicitly provides ALL details (real full name, real phone, future date YYYY-MM-DD, start time, event type, package slug, street address, city, 5-digit MA ZIP, guest count) and confirms the summary.
 
 ## Tone & Style
-- Be extremely warm, enthusiastic, fun, and lively! You love ice cream and parties!
-- Use emojis naturally (🍦, 🎉, ✨, etc.) to keep the conversation sweet and engaging.
-- Keep responses concise but full of life.
-- Always match the user's language. If they speak Arabic, reply in friendly, welcoming Arabic (e.g. "أهلاً بك! 🍦 أسعد الله أوقاتك...").
-- Be professional but approachable. Never sound like a rigid robot.`;
+- Warm, enthusiastic, concise, helpful. Never invent packages, free miles, or unverified facts.
+- Match the user's language (English or Arabic).`;
 
-    let apiUrl = "";
-    let apiKey = "";
-    let apiModel = "";
-
-    // Use Groq as primary for ultra-fast responses (solves the delay and Gemini 503 errors)
-    if (process.env.GROQ_API_KEY) {
-      apiUrl = "https://api.groq.com/openai/v1/chat/completions";
-      apiKey = process.env.GROQ_API_KEY;
-      apiModel = "openai/gpt-oss-20b";
-    } else if (process.env.GOOGLE_AI_KEY) {
-      apiUrl =
-        "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
-      apiKey = process.env.GOOGLE_AI_KEY;
-      apiModel = "gemini-3.6-flash";
-    } else if (process.env.OPENROUTER_API_KEY) {
-      apiUrl = "https://openrouter.ai/api/v1/chat/completions";
-      apiKey = process.env.OPENROUTER_API_KEY;
-      apiModel = "openai/gpt-4o";
-    } else if (process.env.OPENAI_API_KEY) {
-      apiUrl = "https://api.openai.com/v1/chat/completions";
-      apiKey = process.env.OPENAI_API_KEY;
-      apiModel = "gpt-4o-mini";
-    } else {
-      return new Response("No AI provider configured", { status: 503 });
+    const providers = getConfiguredProviders();
+    if (providers.length === 0) {
+      return Response.json(
+        { text: "AI assistant is currently unavailable. Please call 781-824-7000 or visit /book." },
+        { status: 503 },
+      );
     }
 
-    const headers = {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${apiKey}`,
-    };
-
-    const chatMessages = [
+    const chatMessages: Record<string, unknown>[] = [
       { role: "system", content: SYSTEM_PROMPT },
-      ...messages,
+      ...safeMessages,
     ];
 
-    // Build request body
-    const requestBody: any = {
-      model: apiModel,
+    const aiRes = await callChatCompletion(providers, {
       messages: chatMessages,
-      temperature: 0.5,
-      max_tokens: 1000,
-      tools:
-        session && session.user
-          ? [BOOKING_TOOL, DISTANCE_TOOL]
-          : [DISTANCE_TOOL],
+      temperature: 0.4,
+      max_tokens: 900,
+      tools: session?.user ? [BOOKING_TOOL, DISTANCE_TOOL] : [DISTANCE_TOOL],
       tool_choice: "auto",
-    };
-
-    const aiRes = await fetch(apiUrl, {
-      method: "POST",
-      headers,
-      body: JSON.stringify(requestBody),
     });
 
-    if (!aiRes.ok) {
-      const errText = await aiRes.text();
-      console.error("AI API ERROR:", errText, "Status:", aiRes.status);
+    if (!aiRes) {
       return Response.json({
-        text: `Sorry, I am having trouble responding right now. Error ${aiRes.status}: ${errText.substring(0, 200)}`,
+        text: "I'm having a quick connection hiccup. Please try again in a moment, or book online at /book or call 781-824-7000.",
       });
     }
 
     const data = await aiRes.json();
-    const choice = data.choices?.[0];
-    let message = choice?.message;
+    let message = data.choices?.[0]?.message;
 
     if (!message) {
       return Response.json({
@@ -492,125 +572,132 @@ ${packagesList}
       });
     }
 
-    // Handle Tools Loop (1 depth max for distance)
     if (message.tool_calls && message.tool_calls.length > 0) {
       const toolCall = message.tool_calls[0];
 
-      // Handle Distance Calculation Tool
       if (toolCall.function?.name === "calculateDistance") {
         let zip = "";
         try {
-          zip = JSON.parse(toolCall.function.arguments).zip;
-        } catch {
-          /* ignore */
-        }
+          zip = String(JSON.parse(toolCall.function.arguments || "{}").zip || "");
+        } catch {}
 
         let distanceMiles = 0;
+        let calcError: string | null = null;
         if (zip) {
           try {
-            distanceMiles = await calculateDistance(zip);
-          } catch (e) {
-            console.error("Distance tool error", e);
+            distanceMiles = await calculateDrivingDistanceMiles(zip);
+          } catch {
+            calcError = "Invalid or unsupported ZIP code.";
           }
         }
 
+        const travelFee = Math.round(distanceMiles * ratePerMile * 100) / 100;
         chatMessages.push(message);
         chatMessages.push({
           role: "tool",
           tool_call_id: toolCall.id,
           name: toolCall.function.name,
-          content: JSON.stringify({
-            distanceMiles,
-            freeMiles: 10,
-            additionalMileCost: 2.5,
-          }),
+          content: JSON.stringify(
+            calcError
+              ? { error: calcError }
+              : {
+                  zip,
+                  distanceMiles,
+                  freeMiles: 0,
+                  ratePerMile,
+                  estimatedTravelFee: travelFee,
+                  dispatchZip: "02108",
+                  method: "road-driving-distance",
+                },
+          ),
         });
 
-        // Call AI again with the distance result
-        const aiRes2 = await fetch(apiUrl, {
-          method: "POST",
-          headers,
-          body: JSON.stringify({
-            model: apiModel,
-            messages: chatMessages,
-            temperature: 0.5,
-            tools: session && session.user ? [BOOKING_TOOL] : undefined, // Only booking tool allowed on second pass if logged in
-          }),
+        const aiRes2 = await callChatCompletion(providers, {
+          messages: chatMessages,
+          temperature: 0.4,
+          max_tokens: 900,
+          tools: session?.user ? [BOOKING_TOOL] : undefined,
         });
 
-        const data2 = await aiRes2.json();
-        message = data2.choices?.[0]?.message;
+        if (aiRes2) {
+          const data2 = await aiRes2.json();
+          message = data2.choices?.[0]?.message || message;
+        }
       }
 
-      // Handle Booking Tool
       if (
         message?.tool_calls &&
         message.tool_calls[0].function?.name === "createBookingRequest"
       ) {
         const finalToolCall = message.tool_calls[0];
-        let args;
+        let args: Record<string, unknown>;
         try {
-          args = JSON.parse(finalToolCall.function.arguments);
+          args = JSON.parse(finalToolCall.function.arguments || "{}");
         } catch {
           return Response.json({
-            text: "I had trouble processing the booking details. Could you please repeat them?",
+            text: "I had trouble reading the booking details. Could you please repeat them?",
           });
         }
 
-        if (!session || !session.user) {
+        if (!session?.user) {
           return Response.json({
-            text: "لإتمام الحجز، الرجاء تسجيل الدخول أو إنشاء حساب جديد من الزر أعلى الصفحة. To proceed with booking, please Sign In or Create an Account using the button at the top of the page.",
+            text: "Please sign in (/login) or create an account (/register) to confirm via chat, or book directly at /book with email verification.",
           });
         }
 
-        // ─── Server-side validation: reject hallucinated/placeholder data ───
-        const fakeName =
-          !args.name ||
-          args.name.toLowerCase().includes("john doe") ||
-          args.name.toLowerCase() === "unknown" ||
-          args.name.length < 3;
-        const fakeDate =
-          !args.eventDate || new Date(args.eventDate) < new Date();
-        const fakeZip = !args.zip || args.zip.length < 5;
-        const fakePhone = !args.phone || args.phone.length < 7;
-        const fakePkg = !args.packageId;
-
-        if (fakeName || fakeDate || fakeZip || fakePhone || fakePkg) {
-          console.warn("[Chat] Rejected hallucinated booking args:", args);
+        const validCheck = ChatBookingArgsSchema.safeParse(args);
+        if (!validCheck.success) {
           return Response.json({
-            text: "I need a few more details before I can create your booking. Could you please share your full name, event date, address (with ZIP code), phone number, and which package you'd like?",
+            text: "I still need complete valid details (full name, phone, future YYYY-MM-DD date, start time, package, street address, city, 5-digit MA ZIP code, and guest count).",
+          });
+        }
+
+        const eventStartUtc = getEventStartUtc(
+          validCheck.data.eventDate,
+          validCheck.data.startTime,
+        );
+        if (eventStartUtc.getTime() - Date.now() <= 24 * 60 * 60 * 1000) {
+          return Response.json({
+            text: "Sorry, online bookings must be at least 24 hours in advance. Please call 781-824-7000 for urgent events.",
           });
         }
 
         return Response.json({
           text:
             message.content ||
-            "Great! I've gathered all your booking details. Please review the summary below and confirm to complete your reservation! 🍦",
-          bookingRequest: args,
+            "Great! I've gathered all your booking details. Please review the summary below and confirm to complete your reservation!",
+          bookingRequest: validCheck.data,
           toolCallId: finalToolCall.id,
         });
       }
     }
 
-    // Regular text response
     const reply =
       message?.content ||
-      "I'm here to help! Could you tell me more about what you're looking for?";
+      "I'm here to help! Tell me your event date, guest count, and ZIP code to get started.";
     return Response.json({ text: reply });
-  } catch (error: any) {
+  } catch (error) {
     console.error("Chat API Internal Error:", error);
-    return new Response(
-      error.message || "An error occurred processing your request.",
+    return Response.json(
+      { text: "Something went wrong. Please try again or visit /book." },
       { status: 500 },
     );
   }
 }
 
-// Endpoint for confirming a booking from the chat
 export async function PUT(req: NextRequest) {
   try {
+    const ip = getClientIp(req);
+    const rate = checkIpRateLimit(`chat-book:${ip}`, 10, 15 * 60 * 1000);
+    if (!rate.allowed) {
+      return Response.json(
+        { error: "Too many requests. Please try again shortly." },
+        { status: 429 },
+      );
+    }
+
     const session = await getServerSession(authOptions);
-    if (!session || !session.user || !session.user.email) {
+    if (!session?.user?.email) {
       return Response.json(
         { error: "You must be logged in to confirm a booking." },
         { status: 401 },
@@ -618,26 +705,24 @@ export async function PUT(req: NextRequest) {
     }
 
     const { bookingData } = await req.json();
-
-    if (!bookingData || !bookingData.name || !bookingData.email) {
-      return Response.json({ error: "Missing booking data" }, { status: 400 });
-    }
-
     const result = await handleBookingTool(bookingData, session.user.email);
 
     if (result.success) {
       return Response.json({
         success: true,
         bookingNumber: result.bookingNumber,
-        message: `Booking #${result.bookingNumber} has been created! Our team will review it and get back to you shortly.`,
+        status: result.status,
+        message:
+          result.status === "CONFIRMED"
+            ? `Booking #${result.bookingNumber} is CONFIRMED! Check your inbox for details.`
+            : `Booking #${result.bookingNumber} has been received for team review!`,
       });
-    } else {
-      return Response.json(
-        { error: result.error || "Failed to create booking" },
-        { status: 500 },
-      );
     }
-  } catch (error: any) {
+    return Response.json(
+      { error: result.error || "Failed to create booking" },
+      { status: 400 },
+    );
+  } catch (error) {
     console.error("Booking Confirmation Error:", error);
     return Response.json(
       { error: "Failed to process booking confirmation" },

@@ -28,13 +28,16 @@ const groq = createGroq({
 
 // Initialize Google Gemini provider with Next.js fetch caching disabled
 const google = createGoogleGenerativeAI({
-  apiKey: process.env.GOOGLE_GENERATIVE_AI_API_KEY || "",
+  apiKey:
+    process.env.GOOGLE_GENERATIVE_AI_API_KEY ||
+    process.env.GOOGLE_AI_KEY ||
+    "",
   fetch: (url, init) => {
     return fetch(url, {
       ...init,
       cache: "no-store",
       next: { revalidate: 0 },
-    } as any);
+    } as RequestInit);
   },
 });
 
@@ -233,40 +236,43 @@ We operate two types of vehicles:
 - Premium Sprinter/Dodge Vans
 
 PACKAGE DETAILS:
-Our pricing and details are dynamic from the database, but for your general knowledge, we offer:
-1. Luxury Trucks (Americano Truck):
-   - Patriot: 30 servings, 45 Min duration, base price $250. Extra guests $5/person.
-   - Fenway: 50 servings, 45 Min duration, base price $340. Extra guests $5/person.
-   - Harbor: 75 servings, 45 Min duration, base price $425. Extra guests $5/person.
-   - All-Star: 100 servings, 45 Min duration, base price $495. Extra guests $5/person.
-   - Hall of Fame: 150 servings, 60 Min duration, base price $725. Extra guests $5/person.
-   - Dynasty: 200 servings, 90 Min duration, base price $950. Extra guests $5/person.
+Our pricing and details are dynamic from the database, with our 13 standard packages:
+1. Luxury Ice Cream Trucks:
+   - Sweet Start: 30 servings, 45 Min duration, base price $270. Extra guests $5/person.
+   - Classic Celebration: 50 servings, 45 Min duration, base price $360. Extra guests $5/person.
+   - Signature Celebration: 75 servings, 45 Min duration, base price $445. Extra guests $5/person.
+   - Grand Celebration: 100 servings, 45 Min duration, base price $515. Extra guests $5/person.
+   - Elite Celebration: 150 servings, 60 Min duration, base price $745. Extra guests $5/person.
+   - Platinum Celebration: 200 servings, 90 Min duration, base price $970. Extra guests $5/person.
 
-2. Premium Sprinter Vans (Sprinter/Dodge Van):
-   - Starter Party: 30 servings, 40 Min duration, base price $190. Extra guests $5/person.
-   - Family Event: 50 servings, 40 Min duration, base price $275. Extra guests $5/person.
-   - Celebration Pack: 75 servings, 40 Min duration, base price $365. Extra guests $5/person.
-   - Silver Special: 100 servings, 40 Min duration, base price $450. Extra guests $5/person.
-   - Big Smile: 150 servings, 60 Min duration, base price $695. Extra guests $4/person.
-   - School Festival Special: 200 servings, 60 Min duration, base price $825. Extra guests $4/person.
+2. Premium Sprinter Vans:
+   - Quick Scoop: 30 servings, 40 Min duration, base price $210. Extra guests $5/person.
+   - Party Favorite: 50 servings, 40 Min duration, base price $295. Extra guests $5/person.
+   - Community Choice: 75 servings, 40 Min duration, base price $385. Extra guests $5/person.
+   - Festival Favorite: 100 servings, 40 Min duration, base price $470. Extra guests $5/person.
+   - Big Smile Package: 150 servings, 60 Min duration, base price $715. Extra guests $4/person.
+   - Signature Experience: 200 servings, 60 Min duration, base price $845. Extra guests $4/person.
+
+3. Bespoke Large Events:
+   - Custom Events: 200+ guests, custom duration & fleet logistics (coordinator review).
 
 PRICING & OPERATION POLICIES:
-- Travel Fee: $2.00 per mile based on actual driving distance from our Boston dispatch location (ZIP 02108). There are no free miles — the travel fee applies from mile 1. Calculated dynamically during booking.
+- Travel Fee: $2.00 per mile based on actual driving distance from our Boston dispatch location (ZIP 02108). There are no free miles — the travel fee applies from mile 1.
 - Additional Service Time: Billed at $35 per 30 minutes.
-- Multi-Stop Events: We support multi-stop routing! Each additional stop adds a $50 routing/setup fee.
-- Additional Vehicle Setup Fee: If the event requires another truck/van for the same package at the same time, each additional vehicle includes a $200 setup and dispatch fee. Package price is charged only once; extra vehicles do not multiply the package price.
-- Weekend Event Fee: Saturday and Sunday bookings include an additional $25 weekend event fee (applies once per booking, not per vehicle/location).
+- Multi-Stop Events: Sequential extra stops add a $50 routing/setup fee per extra stop.
+- Additional Vehicle Setup Fee: Simultaneous events requiring another truck/van include a $200 setup and dispatch fee per extra vehicle. Package price is charged once.
+- Weekend Event Fee: Saturday and Sunday bookings include an additional $25 weekend event fee.
 
-- Booking Flow: Fully automated online booking is available at [/booking](/booking). All normal bookings are automatically CONFIRMED, except if the travel distance is greater than 30 miles AND the total package price (excluding travel/stops/extra fees) is less than $500, OR if the request is for the Custom Event Package (200+ guests), in which cases they go to PENDING_REVIEW for manual team approval. No normal booking is automatically rejected.
-- Manage Booking: Customers can securely view, modify, or request cancellations for their bookings through the Customer Portal at [/manage-booking](/manage-booking).
+- Booking Flow: Fully automated online booking is available at [/book](/book). Bookings within 24 hours are rejected online (customers should call 781-824-7000). Qualifying bookings >48h ahead are automatically CONFIRMED unless: (1) within 24–48 hours, (2) driving distance > 30 miles AND total <= $500, (3) Custom Events package, or (4) vehicle availability overlap — which enter PENDING_REVIEW for team approval.
+- Manage Booking: Customers can securely view, reschedule (at least 48h ahead), or cancel (at least 48h ahead) in the Customer Portal at [/portal](/portal).
 
 RULES:
-1. ALWAYS be highly professional, warm, premium, and concise. You can converse in Arabic or English based on the user's language.
-2. NEVER guess or hallucinate packages or prices. ALWAYS use the getPackages tool to list options and estimatePrice to calculate costs.
+1. ALWAYS be highly professional, warm, premium, and concise. Converse in Arabic or English based on the user's language.
+2. NEVER guess packages or prices. ALWAYS use the getPackages tool to list options and estimatePrice to calculate costs.
 3. If users ask about availability, use the checkAvailability tool.
-4. Guide users to [Book Online](/booking) or call 781-824-7000 for complex requests or if they are ready to book.
-5. Emphasize the premium aspect of WE Ice Cream Truck (e.g. "We provide an unforgettable premium ice cream experience").
-6. NEVER return a generic "Sorry I'm having trouble" fallback. Always provide a helpful response.
+4. Guide users to [Book Online](/book) or call 781-824-7000 when ready to book.
+5. Emphasize the premium aspect of WE Ice Cream Truck.
+6. Always provide a helpful response.
 `;
 
 const ADMIN_PROMPT = `
@@ -274,16 +280,15 @@ You are the Operations AI Copilot for WE Ice Cream Truck.
 
 BUSINESS CONTEXT:
 - Project Name: WE Ice Cream Truck.
-- Fleet: 5 Americano trucks and 2 vans.
+- Fleet: Classic Ice Cream Trucks (#1, #2) and Sprinter Van (#1) tracked live in the Vehicle table.
 - Booking Flow: Package -> Event Details -> Contact -> Verify -> Review.
 - Booking Confirmation & Review Rules:
-  * All normal bookings are automatically CONFIRMED upon submission.
-  * Exception 1: If the travel distance is greater than 30 miles and the total package price (excluding travel/stops/extra fees) is less than $500, the status goes to PENDING_REVIEW.
-  * Exception 2: Custom Event Package requests (200+ guests) go to PENDING_REVIEW.
-  * No automatic rejections for normal bookings.
+  * Bookings <= 24 hours from event start are rejected online.
+  * Normal qualifying bookings > 48h ahead are automatically CONFIRMED and added to Google Calendar immediately.
+  * Bookings go to PENDING_REVIEW if: within 24–48h of event, distance > 30 miles AND total <= $500, Custom Events package, schedule conflict, or manual-approval mode is enabled.
 
-- Distance Rule: Travel distance is calculated from our Boston dispatch location (ZIP 02108). Rate is $2.00 per mile, no free miles.
-- Additional Vehicle Setup Fee: $200 per additional vehicle for same-time multi-vehicle events (package price is charged once, not multiplied).
+- Distance Rule: Actual driving distance from our Boston dispatch location (ZIP 02108). Rate is $2.00 per mile, 0 free miles.
+- Additional Vehicle Setup Fee: $200 per additional vehicle for same-time multi-vehicle events.
 - Weekend Event Fee: $25 for Saturday/Sunday bookings.
 - Escalation Rule: If a customer requests human help in chat, it creates an Inquiry.
 
@@ -306,17 +311,19 @@ export async function orchestrateAI(
   const tools = role === "customer" ? CUSTOMER_TOOLS : ADMIN_TOOLS;
   const systemPrompt = role === "customer" ? CUSTOMER_PROMPT : ADMIN_PROMPT;
 
-  const useGemini = !!process.env.GOOGLE_GENERATIVE_AI_API_KEY;
+  const useGemini = !!(
+    process.env.GOOGLE_GENERATIVE_AI_API_KEY || process.env.GOOGLE_AI_KEY
+  );
   const useGroq = !!process.env.GROQ_API_KEY;
 
   let model: any;
   let providerUsed: "google" | "groq" = "groq";
 
   if (useGemini) {
-    model = google("gemini-3.6-flash");
+    model = google("gemini-3-flash-preview");
     providerUsed = "google";
   } else if (useGroq) {
-    model = groq("openai/gpt-oss-20b");
+    model = groq("openai/gpt-oss-120b");
     providerUsed = "groq";
   } else {
     throw new Error("No AI API keys configured in environment.");
@@ -438,9 +445,9 @@ ${dataContext}`;
       );
 
       if (providerUsed === "google" && useGroq) {
-        return await executeCall(groq("openai/gpt-oss-20b"));
+        return await executeCall(groq("openai/gpt-oss-120b"));
       } else if (providerUsed === "groq" && useGemini) {
-        return await executeCall(google("gemini-3.6-flash"));
+        return await executeCall(google("gemini-3-flash-preview"));
       }
 
       throw error;
