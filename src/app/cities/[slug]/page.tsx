@@ -137,7 +137,7 @@ const THEMES = [
 ];
 
 export const dynamicParams = true;
-export const revalidate = 86400; // 24 hours
+export const revalidate = 300; // 5 minutes (synced with home & packages)
 
 // Generate static params for top cities at build time to prevent DB connection exhaustion
 export async function generateStaticParams() {
@@ -195,7 +195,7 @@ export default async function CityPage({ params }: Props) {
     city.name,
   );
 
-  // Cache packages fetch to prevent connection exhaustion during static generation of 500+ cities
+  // Cache packages fetch briefly to prevent connection exhaustion across city pages
   const getPackages = unstable_cache(
     async () => {
       try {
@@ -208,8 +208,8 @@ export default async function CityPage({ params }: Props) {
         return [];
       }
     },
-    ["active-packages"],
-    { revalidate: 3600, tags: ["packages"] },
+    ["active-packages-v2"],
+    { revalidate: 300, tags: ["packages"] },
   );
 
   const dbPackages = await getPackages();
@@ -235,6 +235,7 @@ export default async function CityPage({ params }: Props) {
       name: pkg.name,
       tagline: pkg.description || "The perfect ice cream experience",
       description: pkg.description || "",
+      imageUrl: pkg.imageUrl,
       vehicleType: pkg.serviceType,
       vehicleLabel:
         pkg.serviceType === "TRUCK"

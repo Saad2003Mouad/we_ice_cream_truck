@@ -74,6 +74,7 @@ export async function POST(req: Request) {
     revalidatePath("/");
     revalidatePath("/packages");
     revalidatePath("/book");
+    revalidatePath("/cities/[slug]", "page");
 
     return NextResponse.json({ success: true, data: newPkg });
   } catch (error: any) {

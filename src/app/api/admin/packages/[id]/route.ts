@@ -51,6 +51,7 @@ export async function PATCH(
     revalidatePath("/");
     revalidatePath("/packages");
     revalidatePath("/book");
+    revalidatePath("/cities/[slug]", "page");
 
     return NextResponse.json({ success: true, data: updated });
   } catch (error: any) {
@@ -94,6 +95,7 @@ export async function DELETE(
     revalidatePath("/");
     revalidatePath("/packages");
     revalidatePath("/book");
+    revalidatePath("/cities/[slug]", "page");
 
     return NextResponse.json({ success: true });
   } catch (error: any) {
